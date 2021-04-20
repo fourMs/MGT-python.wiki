@@ -8,8 +8,10 @@ For standard use you only need to install the package from Pypi. You can also cl
 
 ## Installation
 
-1. Install via Pypi: `pip3 install musicalgestures`
-2. [Download FFmpeg.](https://ffmpeg.org/download.html) Make sure that the FFmpeg binaries - ffmpeg, ffplay and ffprobe - are added to your system path. If you download FFmpeg as a compressed folder, after you extract it you can find the binaries in the _/path/to/extracted_folder/bin_ folder. On Windows make sure you download the git-version, not the release version, as the latter has [a problem with the normalize filter](https://github.com/fourMs/MGT-python/issues/145).
+1. Install [Anaconda](https://www.anaconda.com/products/individual). This install Python and all the libraries needed to run MGT. 
+2. Install [FFmpeg](https://ffmpeg.org/download.html), the multimedia toolbox that MGT builds on. Make sure that the FFmpeg binaries - ffmpeg, ffplay and ffprobe - are added to your system path. If you download FFmpeg as a compressed folder, after you extract it you can find the binaries in the _/path/to/extracted_folder/bin_ folder. On Windows make sure you download the git-version, not the release version, as the latter has [a problem with the normalize filter](https://github.com/fourMs/MGT-python/issues/145).
+3. Install the official version of MGT using pip: `pip install musicalgestures`. You can also try to install the [latest pre-release version](https://github.com/fourMs/MGT-python/releases) like this: `pip install -i c musicalgestures==1.0.99` 
+4. Run the Jupyter Notebook that came with MGT to test that things work.
 
 ### Linux
 
@@ -23,7 +25,7 @@ Due to some [problems with the Tkinter package](https://stackoverflow.com/questi
 
 ## Functions
 
-The Musical Gestures Toolbox contains functions to analyze and visualize a video, audio, and motion capture data. There are three categories of functions:
+The Musical Gestures Toolbox contains functions to analyze and visualize video, audio, and motion capture data. There are three categories of functions:
 
 - Preprocesses (time-period extraction, time dilation, color management, etc)
 - Processes (motion, history, optical flow, pose estimation, etc)
