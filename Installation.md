@@ -29,3 +29,10 @@ If there is an error with creating symbolic links during the installation, try f
 Additionally, you need to install wget to be able to download the [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) models:
 
 `brew install wget`
+
+## Import
+
+After you successfully installed `musicalgestures` and its dependencies, you can import it in Python:
+```python
+import musicalgestures
+```
