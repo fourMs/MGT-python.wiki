@@ -42,7 +42,7 @@ The Musical Gestures Toolbox contains functions to analyze and visualize video, 
 - Processes (motion, history, optical flow, pose estimation, etc)
 - Visualization functions (video playback, image display, plotting)
 
-Look at the [MusicalGesturesToolbox.ipynb](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) to get an idea about how to use the toolbox. (Note that it might not display successfully online on GitHub due to its large size.)
+Look at the [MusicalGesturesToolbox.ipynb](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) to get an idea about how to use the toolbox. (Note that it might not display successfully online on GitHub due to its large size.) You can also run the notebook [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb).
 
 ## Problems
 
