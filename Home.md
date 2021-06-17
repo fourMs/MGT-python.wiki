@@ -30,7 +30,7 @@ On Mac OS, you can install FFmpeg via [Homebrew](https://brew.sh/):
 `brew install ffmpeg`
 
 If there is an error with creating symbolic links during the installation, try fixing it via `brew unlink vde`.
-Additionally, you need to install wget to be able to download the OpenPose models:
+Additionally, you need to install wget to be able to download the [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) models:
 
 `brew install wget`
 
