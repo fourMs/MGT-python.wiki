@@ -16,7 +16,7 @@ The important thing to understand here is that a digital video file can be seen 
 
 This is a typical file dialogue with information about a file:
 
-![Video file information](fig/video_info_320.png)
+![Video file information](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/video_info_320.png)
 
 Here we can see the dimensions (640 pixels wide, 480 pixels tall) and framerate (30 frames per second).
 
@@ -26,14 +26,13 @@ The video file's properties above show that the video stream has been compressed
 
 For analysis, we often prefer to use MJPEG (Motion JPEG), a format that stores a complete image for each frame. This leads to larger video files but faster and easier processing.
 
-When dealing with video files in Matlab, we have found that the good old .AVI container format is the most reliable. Matlab can handle other formats too, but .AVI files are the only ones that work on all platforms (Linux, Mac, Windows).
-
+In the musicalgestures package we rely on the fast and versatile [FFmpeg](https://ffmpeg.org/) that enables us to work with basically any kind of video encoders or containers. For some functions that either rely more on computer vision techniques, or render text-based analysis from a video we rely on [OpenCV](https://github.com/opencv/opencv). Since the latter works best with MJPEG encoding and .AVI containers, your videos will automatically get converted to this format in case you use those functions.
 
 ## Video as a stream of numbers
 
 As this figure illustrates, a video file is just a series of matrices with numbers:
 
-![A video file is just a collection of numbers](fig/digital-video.png)
+![A video file is just a collection of numbers](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/digital-video.png)
 
 Each pixel is stored in a normal video file with a number between 0 and 255, where 0 means black and 255 means white. Colour files have four planes, while greyscale images only need one plane.
 
@@ -53,16 +52,3 @@ Even though a controlled environment may be the best choice from a purely scient
 -   Image quality: it is always best to record at the highest possible spatial (number of pixels), temporal (frames per second) and compression (format and ratio) settings the camera allows for. However, the most important is to find a balance between image quality, file size and processing time.
 
 As mentioned earlier, a video recording can be used as the starting point for both qualitative and quantitative analysis. We will look at a couple of different possibilities, moving from more qualitative visualisation methods to advanced motion capture techniques.
-
-
-## Preparing video for analysis in Matlab
-
-You can use several different types of video for analysis, but if we highlighted a few things, these would be:
-
-- Video: use MJPEG (Motion JPEG) as the compression format. This compresses each frame individually. Use .AVI as the container, since this is the one that works best on all platforms.
-
-- Audio: use uncompressed audio (16-bit PCM), saved as .WAV files (.AIFF usually also works fine). If you need to use compression, MP3 compression (MPEG-1, Layer 3) is still more versatile than AAC (used in .MP4 files). If you use a bitrate of 192 Kbs or higher, you should not get too many artefacts.
-
-[FFMPEG](https://www.ffmpeg.org/) is a handy (free) tool for doing all sorts of audio/video manipulation and can be installed on most systems. It is somewhat intimidating for beginners, but the trick is to know what works. Here is a oneliner that will convert from an .MP4 file into a .AVI file with MJPEG and PCM audio:
-
-    FFmpeg -i input.mp4 -c:a pcm_s16le -c:v mjpeg -q:v 3 -huffman optimal output.avi
