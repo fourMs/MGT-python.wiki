@@ -31,9 +31,9 @@ These include:
 
 The video output of `motion` is meant to separate the movement from a static background. It is based on a widespread video analysis technique called "frame difference". Here we create a motion image by calculating the absolute pixel difference between subsequent frames in the video file:
 
-![A *motion image* is created by subtracting subsequent frames in a video file (Frame(2) - Frame(1)).](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-image_640.jpg)
-
-*frame(motion) = | frame(t<sub>1</sub>) - frame(t<sub>0</sub>) |*
+| ![A *motion image* is created by subtracting subsequent frames in a video file (Frame(2) - Frame(1)).](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-image_640.jpg) |
+| :-: |
+| A *motion image* is created by subtracting subsequent frames in a video file: frame(motion) = \| frame(t<sub>1</sub>) - frame(t<sub>0</sub>) \| |
 
 The result is an image where only the pixels that have changed between the frames are displayed. This can be interesting in itself, but motion images are also the starting point for many other video visualization and analysis techniques.
 
@@ -58,7 +58,9 @@ Note that `motionvideo` is considerably faster than `motion`. This is because we
 
 While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
 
-![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg)
+| ![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg) |
+| :-: |
+| *Sketch of the calculation of a motiongram.* |
 
 A motiongram is only a reduced display of a series of motion images, with no analysis being done. It might help to think of the motiongram as a display of a collapsed series of pictures, or “stripes,” where each “stripe” summarizes a whole motion image's content.
 
@@ -79,3 +81,36 @@ source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 motiongrams = source_video.motiongrams() # this renders only the motiongrams
 motiongrams.show() # show both motiongrams
 ```
+
+### Motion Data
+
+The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion for every frame in the source video. An example output would be something like this:
+
+| Time	| Qom	| ComX	| ComY |
+| :-: |:-:| :-:| :-:|
+| 0	| 40594	| 0.396997518399388	| 0.569179633120802 | 
+| 40	| 39526	| 0.414295487840433	| 0.567740902338451 |
+| 80	| 44931	| 0.411038460030247	| 0.572944284375055 |
+| 120	| 92115	| 0.442461771388249	| 0.579858356037211 |
+| 160	| 100738	| 0.449691337453403	| 0.586273213994621 |
+| 200	| 100569	| 0.431265652011483	| 0.597146585703134 |
+
+In this table every row corresponds to a frame in the video. The first column shows the time in milliseconds. (In the above example you can deduce that the video is was FPS since 1000 / 25 = 40.) The second column contains the quantity of motion (QoM), which is the sum of active pixels in the image. The two next columns include the x and y values for the centroid of motion. This data is also exported in a plot format:
+
+| ![A motion plot](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-plot-example.png) |
+| :-: |
+| *A motion plot* |
+
+The broad field of computer vision is concerned with extracting useful information from video recordings. Some basic motion features that are commonly used in music research are derived directly from the motion image. Since the motion image only shows pixels that have changed between the two last frames in a video sequence, the sum of all these individual pixels' values will give an estimate of the quantity of motion (QoM). Calculating the QoM for each frame will give a numeric series that can be plotted and used as an indicator of the activity.
+
+| ![A plot of the quantity of motion for a 5-minute long dance sequence. The grey line is a plot of the tracked data, and the black line is a filtered version of the same data set.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/quantity-of-motion_640.jpg) |
+| :-: |
+| *A plot of the quantity of motion for a 5-minute long dance sequence. The grey line is a plot of the tracked data, and the black line is a filtered version of the same data set.* |
+
+The centroid of motion (CoM) and area of motion (AoM) are other basic features that can easily be extracted from a motion image, and the differences between them are illustrated in Figure [fig:37-com]. The CoM and AoM features can be used to illustrate where in an image the motion occurs and the spatial displacement of motion over time.
+
+|![Illustrations of the area and centroid of body and motion.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/centroid-of-motion_640.jpg)|
+|:-:|
+|*Illustrations of the area and centroid of body and motion.*|
+
+
