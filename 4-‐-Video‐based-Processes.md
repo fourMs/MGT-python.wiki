@@ -107,7 +107,7 @@ The broad field of computer vision is concerned with extracting useful informati
 | :-: |
 | *A plot of the quantity of motion for a 5-minute long dance sequence. The grey line is a plot of the tracked data, and the black line is a filtered version of the same data set.* |
 
-The centroid of motion (CoM) and area of motion (AoM) are other basic features that can easily be extracted from a motion image, and the differences between them are illustrated in Figure [fig:37-com]. The CoM and AoM features can be used to illustrate where in an image the motion occurs and the spatial displacement of motion over time.
+The centroid of motion (CoM) and area of motion (AoM) are other basic features that can easily be extracted from a motion image. The CoM and AoM features can be used to illustrate where in an image the motion occurs and the spatial displacement of motion over time.
 
 |![Illustrations of the area and centroid of body and motion.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/centroid-of-motion_640.jpg)|
 |:-:|
