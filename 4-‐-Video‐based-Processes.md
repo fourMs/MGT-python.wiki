@@ -56,10 +56,26 @@ Note that `motionvideo` is considerably faster than `motion`. This is because we
 
 ### Motiongrams
 
-While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalised mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualising longer motion sequences.
+While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
 
 ![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg)
 
 A motiongram is only a reduced display of a series of motion images, with no analysis being done. It might help to think of the motiongram as a display of a collapsed series of pictures, or “stripes,” where each “stripe” summarizes a whole motion image's content.
 
-Dependent on the video file's frame rate, motiongrams can be created from recordings as short as a few seconds to several hours. Short recordings can follow detailed parts of a body, particularly if there are relevant colours in the image. In contrast, motiongrams of longer recordings will mainly reveal larger sections of motion. Motiongrams work well together with audio spectrograms and other types of temporal displays such as graphs of motion or sound features.
+Dependent on the video file's frame rate, motiongrams can be created from recordings as short as a few seconds to several hours. Short recordings can follow detailed parts of a body, particularly if there are relevant colors in the image. In contrast, motiongrams of longer recordings will mainly reveal larger sections of motion. Motiongrams work well together with audio spectrograms and other types of temporal displays such as graphs of motion or sound features.
+
+By default the `motion` method also generates both horizontal and vertical motiongrams.
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video.motion() # this renders the motiongrams as well
+source_video.show(key='mgx') # show horizontal motiongram
+source_video.show(key='mgy') # show vertical motiongram
+```
+
+There is also a shortcut to *only* render the motiongrams.
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+motiongrams = source_video.motiongrams() # this renders only the motiongrams
+motiongrams.show() # show both motiongrams
+```
