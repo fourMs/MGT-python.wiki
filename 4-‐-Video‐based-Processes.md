@@ -58,7 +58,7 @@ Note that `motionvideo` is considerably faster than `motion`. This is because we
 
 While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalised mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualising longer motion sequences.
 
-![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.png)
+![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg)
 
 A motiongram is only a reduced display of a series of motion images, with no analysis being done. It might help to think of the motiongram as a display of a collapsed series of pictures, or “stripes,” where each “stripe” summarizes a whole motion image's content.
 
