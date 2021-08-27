@@ -14,14 +14,14 @@ There are six types of preprocessing steps (listed in order of execution):
 You can trim the duration of the video like this:
 ```python
 # the numbers used for starttime and endtime represent time from the video's timeline in seconds
-trimmed = musicalgestures.MgObject('/path/to/video.mp4', starttime=5, endtime=15) # take the video content between the 5th and 15th seconds of the timeline
+trimmed = musicalgestures.MgObject('/path/to/video.avi', starttime=5, endtime=15) # take the video content between the 5th and 15th seconds of the timeline
 trimmed.show() # view the result
 ```
 
 ### Skipping
 In order to save time, skipping every other frame, or more, in the analysis can give you a faster analysis while still getting an idea of the motion. You can for example set this by adding `skip=2`, to skip two frames before including a frame in the analysis, then skipping two again.
 ```python
-shrunken = musicalgestures.MgObject('/path/to/video.mp4', skip=2)
+shrunken = musicalgestures.MgObject('/path/to/video.avi', skip=2)
 shrunken.show() # view the result
 ```
 
@@ -30,10 +30,10 @@ shrunken.show() # view the result
 Sometimes source videos are recorded with a slightly off horizon, or with the camera mounted sideways, therefore it is desirable to rotate the video by a few (or more) degrees. We can do this by simply specifying the angle we want to rotate with for the `rotate` parameter of our MgObject:
 ```python
 # rotate by 90 degrees
-rotated = musicalgestures.MgObject('/path/to/video.mp4', rotate=90)
+rotated = musicalgestures.MgObject('/path/to/video.avi', rotate=90)
 rotated.show()
 # or just a little bit...
-rotated_a_bit = musicalgestures.MgObject('/path/to/video.mp4', rotate=5.31)
+rotated_a_bit = musicalgestures.MgObject('/path/to/video.avi', rotate=5.31)
 rotated_a_bit.show()
 ```
 
@@ -41,7 +41,58 @@ rotated_a_bit.show()
 
 During preprocessing you can also add (or remove) some contrast and brightness of your video.
 ```python
-brighter = musicalgestures.MgObject('/path/to/video.mp4', contrast=100, brightness=20) # added +100 contrast and +20 brightness (0 means unchanged)
+brighter = musicalgestures.MgObject('/path/to/video.avi', contrast=100, brightness=20) # added +100 contrast and +20 brightness (0 means unchanged)
 brighter.show()
 ```
 
+### Cropping
+
+If the video frame has big areas with no motion occuring, a lot of time could be saved if only the area with motion was used in the analysis. One useful tool developed for the pre-analysis is the crop = 'auto' input, which automatically finds the area with significant motion in the input video. The movement occuring has to be above a low threshold, as to not include irrelevant background motion from shadows, dust etc. Another mode is crop = 'manual', where you can manually mark a rectangle around your area of interest.
+
+#### Automatic Cropping
+
+```python
+auto_cropped = musicalgestures.MgObject('/path/to/video.avi', crop='auto') # crop to the area of movement (assessed automatically)
+auto_cropped.show()
+```
+
+#### Manual Cropping
+
+```python
+manual_cropped = musicalgestures.MgObject('/path/to/video.avi', crop='manual') # crop manually by selecting the desired area in the cropping window
+manual_cropped.show()
+```
+
+### Grayscale mode
+
+At the final preprocessing stage we can also choose to convert the video to grayscale with specifying `color=False` (by default `color=True`). This will not only result in a grayscale version of our source video, but also informs all future processes to work in grayscale mode. The technical benefit of this can be slightly shorter processing times at most processes, since in grayscale mode we process a single color channel per frame (instead of three channels).
+
+```python
+gray = musicalgestures.MgObject('/path/to/video.avi', color=False) # convert to grayscale
+gray.show()
+```
+
+### Summary of preprocessing modules
+As we have seen, we can optionally apply six types of preprocessing to the video we load into our MgObject, they are (in order of execution):
+
+- trim: Trim contents of the video based on `starttime` and `endtime`.
+- skip: Skip every n frames, where n is determined by `skip`.
+- rotate: Rotate the video by an angle determined by `rotate`.
+- cb: Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
+- crop: Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
+- grayscale: Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgObject to function in grayscale mode.
+
+### Keep everything
+Notice that although we can optionally apply up to four preprocessing modules to our source video, normally we only keep the final result. If you would like to keep the results of all modules, set `keep_all=True`.
+
+```python
+preprocessed_video = musicalgestures.MgObject('/path/to/video.avi', starttime=5, endtime=15, skip=3, rotate=90, contrast=100, brightness=20, crop='auto', color=False, keep_all=True)
+```
+
+This will output six new video files:
+- *video_trim.avi*
+- *video_trim_skip.avi*
+- *video_trim_skip_rot.avi*
+- *video_trim_skip_rot_cb.avi*
+- *video_trim_skip_rot_cb_crop.avi*
+- *video_trim_skip_rot_cb_crop_gray.avi*
