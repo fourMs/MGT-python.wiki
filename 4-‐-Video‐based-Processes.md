@@ -28,6 +28,8 @@ These include:
 - *<input_filename>_motion_com_qom.png*: An image file with plots of centroid and quantity of motion
 - *<input_filename>_motion_csv*: A text file containing time, quantity of motion, and centroid for each frame in the video
 
+For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motion).
+
 ### Motion Video
 
 The video output of `motion` is meant to separate the movement from a static background. It is based on a widespread video analysis technique called "frame difference". Here we create a motion image by calculating the absolute pixel difference between subsequent frames in the video file:
@@ -55,6 +57,8 @@ motion_video = source_video.motionvideo() # only renders the video (faster!)
 ```
 Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use [and FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
 
+For more information about `motionvideo` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionvideo).
+
 ### Motiongrams
 
 While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
@@ -81,7 +85,11 @@ There is also a shortcut to *only* render the motiongrams.
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 motiongrams = source_video.motiongrams() # this renders only the motiongrams
 motiongrams.show() # show both motiongrams
+motiongrams[0].show() # show horizontal motiongram
+motiongrams[1].show() # show vertical motiongram
 ```
+
+For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motiongrams).
 
 ### Motion Data
 
@@ -116,6 +124,8 @@ source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 motiondata = source_video.motiondata() # this renders only the motion data, returns the path to the rendered data file
 ```
 
+For more information about `motiondata` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motiondata).
+
 ### Motion Plots
 
 Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data): the centroid and quantity of motion.
@@ -146,11 +156,11 @@ source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
 # view results
 videograms.show() # view both videograms
-videograms[0].show() # view vertical videogram
-videograms[1].show() # view horizontal videogram
+videograms[0].show() # view horizontal videogram
+videograms[1].show() # view vertical videogram
 # or get them from the source MgObject
-source_video.show(key='mgx') # view vertical videogram
-source_video.show(key='mgy') # view horizontal videogram
+source_video.show(key='mgx') # view horizontal videogram
+source_video.show(key='mgy') # view vertical videogram
 ```
 
 For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_videograms.md#videograms_ffmpeg).
@@ -196,3 +206,5 @@ Dense optical flow.
 ## Pose
 
 Pose.
+
+### OpenPose
