@@ -1,15 +1,15 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
-- `motion()`: The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
-- `motionvideo()`: A fast shortcut to only render the *_motion* video.
-- `motiongrams()`: A fast shortcut to `motion()` that only outputs the motiongrams.
-- `motiondata()`: A shortcut to only output the motion data as a csv file.
-- `motionplots()`: A shortcut to only output the motion plots.
-- `videograms()`: Outputs the videograms.
-- `history()`: Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
-- `average()`: Renders an *_average* image of all frames in the video.
-- `flow.sparse()`: Renders a *_sparse* optical flow video.
-- `flow.dense()`: Renders a *_dense* optical flow video.
-- `pose()`: Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
+- `motion`: The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
+- `motionvideo`: A fast shortcut to only render the *_motion* video.
+- `motiongrams`: A fast shortcut to `motion` that only outputs the motiongrams.
+- `motiondata`: A shortcut to only output the motion data as a csv file.
+- `motionplots`: A shortcut to only output the motion plots.
+- `videograms`: Outputs the videograms.
+- `history`: Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
+- `average`: Renders an *_average* image of all frames in the video.
+- `flow.sparse`: Renders a *_sparse* optical flow video.
+- `flow.dense`: Renders a *_dense* optical flow video.
+- `pose`: Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 
 ## The workflow: Classes, methods, results
 The above mentioned tools are in fact all class methods of the `MgObject` class. The usual workflow with MGT is to
@@ -19,7 +19,7 @@ The above mentioned tools are in fact all class methods of the `MgObject` class.
 
 ## Motion analysis
 
-By calling the `motion()` method, we will generate a number of files from the input video, in the same location as the source file.
+By calling the `motion` method, we will generate a number of files from the input video, in the same location as the source file.
 
 These include:
 - *<input_filename>_motion.avi*: The motion video that is used as the source for the rest of the analysis.
