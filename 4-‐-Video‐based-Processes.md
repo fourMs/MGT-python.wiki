@@ -33,7 +33,7 @@ The video output of `motion` is meant to separate the movement from a static bac
 
 | ![A *motion image* is created by subtracting subsequent frames in a video file (Frame(2) - Frame(1)).](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-image_640.jpg) |
 | :-: |
-| A *motion image* is created by subtracting subsequent frames in a video file: frame(motion) = \| frame(t<sub>1</sub>) - frame(t<sub>0</sub>) \| |
+| <i>A motion image is created by subtracting subsequent frames in a video file: <br/>frame(motion) = \| frame(t<sub>1</sub>) - frame(t<sub>0</sub>) \| <i/>|
 
 The result is an image where only the pixels that have changed between the frames are displayed. This can be interesting in itself, but motion images are also the starting point for many other video visualization and analysis techniques.
 
