@@ -220,7 +220,7 @@ For more information about `average` visit the [documentation](https://github.co
 
 ### Motion Average
 
-Motion average.
+Motion average is - like motion history - is a combination: a `motionvideo` chained into an `average`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms] and [motiongrams].
 
 ## Optical Flow
 
