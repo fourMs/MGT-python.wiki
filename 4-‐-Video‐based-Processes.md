@@ -174,6 +174,10 @@ For more information about `videograms` visit the [documentation](https://github
 
 With the `history` method you can create video delay: the last n frames overlaid on top of the current one. You can optionally set the `history_length` parameter to the number of past frames you want to see on the current frame (ie. the length of the delay).
 
+| ![History video with overlaying frames](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/history_example.png) |
+| :-: |
+| *History video with overlaying frames* |
+
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 history = source_video.history(history_length=20) # returns an MgObject with the history video
@@ -187,6 +191,10 @@ For more information about `history` visit the [documentation](https://github.co
 ### Motion History
 
 To expressively visualize the trajectory of a moving content in a video, you can apply the history process on a motion video. You can do this by chaining `motionvideo` into `history`. (More about chaining [here]().)
+
+| <img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motionhistory_back_and_forth.gif" alt="motion history" width="500">  |
+| :-: |
+| *Motion history* |
 
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
