@@ -220,7 +220,12 @@ For more information about `average` visit the [documentation](https://github.co
 
 ### Motion Average
 
-Motion average is - like motion history - is a combination: a `motionvideo` chained into an `average`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms] and [motiongrams].
+Motion average is - like motion history - is a combination: a `motionvideo` chained into an `average`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#videograms) and [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams).
+
+|<img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/average_example.png" alt="an average image" width="600">|
+|:-:|
+|<img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_average_example.png" alt="a motion average image" width="600">|
+|*An average image (upper) and a motion average image (lower) of the same video*|
 
 ## Optical Flow
 
