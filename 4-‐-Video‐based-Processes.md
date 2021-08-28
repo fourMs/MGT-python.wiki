@@ -115,6 +115,11 @@ The centroid of motion (CoM) and area of motion (AoM) are other basic features t
 
 ## Videograms
 
-Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams)
+Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams) except that the process is called on the *source video* instead of the motion video. Thus videograms do *not* remove the static (non-moving) parts of the video frames. In many cases videograms can be equally informative as motiongrams, and can offer a useful complementary image that shows a more complete overview of the whole scene.
 
-Creating motiongrams can give you a quick visual overview about the motion in your video. In many cases it can be equally informative to get the videograms of your video. These images can give you a more complete overview of the whole scene, and perhaps a useful comparision to the motiongrams, since it does not remove static (non-moving) parts of the image.
+
+|![A motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_mgy.png)|
+|:-:|
+|![A videogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_vgy.png)|
+|*Horizontal motiongram (upper) and videogram (lower) of the same video*|
+
