@@ -7,7 +7,7 @@ These include:
 - *<input_filename>_motion_com_qom.png*: An image file with plots of centroid and quantity of motion
 - *<input_filename>_motion_csv*: A text file containing time, quantity of motion, and centroid for each frame in the video
 
-### Motion Video
+## Motion Video
 
 The video output of `motion` is meant to separate the movement from a static background. It is based on a widespread video analysis technique called "frame difference". Here we create a motion image by calculating the absolute pixel difference between subsequent frames in the video file:
 
@@ -34,7 +34,7 @@ motion_video = source_video.motionvideo() # only renders the video (faster!)
 ```
 Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use [and FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
 
-### Motiongrams
+## Motiongrams
 
 While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
 
@@ -62,7 +62,7 @@ motiongrams = source_video.motiongrams() # this renders only the motiongrams
 motiongrams.show() # show both motiongrams
 ```
 
-### Motion Data
+## Motion Data
 
 The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion for every frame in the source video. An example output would be something like this:
 
