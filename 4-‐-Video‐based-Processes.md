@@ -139,7 +139,12 @@ As the motiongrams and motion data, by default the plots are also rendered along
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 motionplots = source_video.motionplots() # this renders only the motion plots (returns an MgImage)
+# view it
+motionplots.show() # directly from variable
+source_video.show(key='plot') # or from source MgObject
 ```
+
+For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionplots).
 
 ## Videograms
 
@@ -173,8 +178,8 @@ With the `history` method you can create video delay: the last n frames overlaid
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 history = source_video.history(history_length=20) # returns an MgObject with the history video
 # view result
-history.show()
-source_video.show(key='history') # this works as well
+history.show() # either like this
+source_video.show(key='history') # or like this (referenced from source MgObject)
 ```
 
 For more information about `history` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_history.md#history_ffmpeg).
