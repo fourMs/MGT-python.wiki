@@ -96,11 +96,7 @@ The `motion` function can also generate a text file containing time, quantity of
 | 160	| 100738	| 0.449691337453403	| 0.586273213994621 |
 | 200	| 100569	| 0.431265652011483	| 0.597146585703134 |
 
-In this table every row corresponds to a frame in the video. The first column shows the time in milliseconds. (In the above example you can deduce that the video is was FPS since 1000 / 25 = 40.) The second column contains the quantity of motion (QoM), which is the sum of active pixels in the image. The two next columns include the x and y values for the centroid of motion. This data is also exported in a plot format:
-
-| ![A motion plot](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-plot-example.png) |
-| :-: |
-| *A motion plot* |
+In this table every row corresponds to a frame in the video. The first column shows the time in milliseconds. (In the above example you can deduce that the video is was FPS since 1000 / 25 = 40.) The second column contains the quantity of motion (QoM), which is the sum of active pixels in the image. The two next columns include the x and y values for the centroid of motion. This data is also exported in a plot format.
 
 The broad field of computer vision is concerned with extracting useful information from video recordings. Some basic motion features that are commonly used in music research are derived directly from the motion image. Since the motion image only shows pixels that have changed between the two last frames in a video sequence, the sum of all these individual pixels' values will give an estimate of the quantity of motion (QoM). Calculating the QoM for each frame will give a numeric series that can be plotted and used as an indicator of the activity.
 
@@ -122,7 +118,11 @@ motiondata = source_video.motiondata() # this renders only the motion data, retu
 
 ### Motion Plots
 
-Motion plots.
+Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data): the quantity and centroid of motion.
+
+| ![A motion plot](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-plot-example.png) |
+| :-: |
+| *A motion plot* |
 
 ## Videograms
 
