@@ -186,11 +186,29 @@ For more information about `history` visit the [documentation](https://github.co
 
 ### Motion History
 
-Motion history.
+To expressively visualize the trajectory of a moving content in a video, you can apply the history process on a motion video. You can do this by chaining `motionvideo` into `history`. (More about chaining [here]().)
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+motionhistory = source_video.motionvideo().history() # chaining motionvideo into history
+# view result
+motionhistory.show() # either like this
+source_video.show(key='motionhistory') # or like this (referenced from source MgObject)
+```
 
 ## Average
 
-Average.
+You can also summarize the content of a video by showing the average of all frames in a single image.
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+average = source_video.average() # average image (returns an MgImage)
+# view result
+average.show() # either like this
+source_video.show(key='average') # or like this (referenced from source MgObject)
+```
+
+For more information about `average` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_average.md#mg_average_image).
 
 ### Motion Average
 
