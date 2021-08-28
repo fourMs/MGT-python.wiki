@@ -281,6 +281,23 @@ For more information about `flow.dense` visit the [documentation](https://github
 
 ## Pose
 
-Pose.
+This module uses a more advanced type of computer vision, that involves a deep neural network trained by a huge dataset of images of people (courtesy of [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)!) and tries to estimate their skeleton by tracking a set of "keypoints", which are joints on the body - for example "Head", "Left Shoulder", "Right Knee", etc. After the module runs you can take a look at the *_pose.csv* dataset, that contains the normalized XY pixel coordinates of each keypoint, and you can visualize the result with drawing a skeleton overlay over your video. You can choose from two trained models: the MPI (which is trained on the Multi-Person Dataset) or the COCO model (trained on the COCO Dataset). The module also supports GPU-acceleration, so if you have compiled openCV with CuDNN support, you can make the - otherwise rather slow - inference process run over 10 times faster!
 
-### OpenPose
+### The models
+Since both models are quite large (~200MB each) they do not "ship" with the musicalgestures package, but we do include some convenience bash/batch scripts do download them on the fly if you need them. If the `pose` module cannot find the model you asked for it will offer you to download it.
+
+### Downsampling
+Running inference on large neural networks to process every pixel of every frame of your video is quite a costly operation. There is a trick however to reduce the load and this is downsampling your input image. Often times a large part of the frame is redundant and the posture of the person in the video can easily be understood on a lower resolution image as well. Downsampling can greatly speed up `pose`, but of course it can also make its estimation less accurate if overused. The default value we use in `pose` is `downsampling_factor=4` which produces a video with one-fourth of its original resolution before feeding it to the network.
+
+### Confidence threshold
+The networks are not always equally confident about their guesses. Sometimes (especially with heavy downsampling) they can identify other objects in your scene as either of the keypoints of the human body we wish to track. Filtering out inconfident guesses can remove a lot of noise from the prediction. `pose` has a normalized `threshold` parameter that is set to `0.1`. This means the network has to be at least 10% sure about its guess for us to take that prediction into account.
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+pose = source_video.pose(downsampling_factor=1, threshold=0.05, model='coco', device='gpu')
+# view result
+flow_dense.show() # either like this
+source_video.show(key='pose') # or like this (referenced from source MgObject)
+```
+
+For more info about `pose` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_pose.md).
