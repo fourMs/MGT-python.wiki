@@ -292,6 +292,10 @@ Running inference on large neural networks to process every pixel of every frame
 ### Confidence threshold
 The networks are not always equally confident about their guesses. Sometimes (especially with heavy downsampling) they can identify other objects in your scene as either of the keypoints of the human body we wish to track. Filtering out inconfident guesses can remove a lot of noise from the prediction. `pose` has a normalized `threshold` parameter that is set to `0.1`. This means the network has to be at least 10% sure about its guess for us to take that prediction into account.
 
+| <img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pose_example.png" alt="pose estimation" width="500">  |
+| :-: |
+| *Pose estimation* |
+
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 pose = source_video.pose(downsampling_factor=1, threshold=0.05, model='coco', device='gpu')
