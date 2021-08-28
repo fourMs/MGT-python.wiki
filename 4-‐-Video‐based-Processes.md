@@ -227,17 +227,57 @@ Motion average is - like motion history - is a combination: a `motionvideo` chai
 |<img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_average_example.png" alt="a motion average image" width="600">|
 |*An average image (upper) and a motion average image (lower) of the same video*|
 
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+motion_average = source_video.motionvideo().average() # motionvideo chained into an average image
+motion_average.show() # view result
+```
+
 ## Optical Flow
 
-Optical flow.
+It is also possible to track the direction certain points - or all points - move in a video, this is called [optical flow](https://en.wikipedia.org/wiki/Optical_flow).
 
 ### Sparse Optical Flow
 
-Sparse optical flow.
+Sparse optical flow attempts to track a small (sparse) set of points. In `musicalgestures` the `flow.sparse` method will additionally visualize the tracking with an overlay of dots and lines drawing the trajectory of the chosen points as they move in the video.
+
+| ![Sparse optical flow](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/flow_sparse_example.png) |
+| :-: |
+| *Sparse optical flow* |
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+flow_sparse = source_video.flow.sparse() # sparse optical flow
+# view result
+flow_sparse.show() # either like this
+source_video.show(key='sparse') # or like this (referenced from source MgObject)
+```
+
+Note that sparse optical flow usually works well with slow and continuous movements, where the points to be tracked are not occluded by other objects throughout the course of motion.
+
+For more information about `flow.sparse` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_flow.md#flowsparse).
 
 ### Dense Optical Flow
 
-Dense optical flow.
+Where spare optical flow becomes less reliable, *dense optical flow* often yields more robust results. In dense optical flow the analysis attempts to track the movement of each pixel (or more precisely groups of pixels), color-coding them with a unique color for each unique direction.
+
+| <img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/flow_dense_example.gif" alt="dense optical flow" width="500">  |
+| :-: |
+| *Dense optical flow* |
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+flow_dense = source_video.flow.dense() # dense optical flow
+# view result
+flow_dense.show() # either like this
+source_video.show(key='dense') # or like this (referenced from source MgObject)
+```
+
+Sparse optical flow can get confused by too fast movement (ie. too big distance between the locations of a tracked point between two consecutive frames), so it is typically advised not to have a too high `skip` value in the preprocessing stage for it to work properly.
+Dense optical flow on the other hand has issues with very slow movement, which sometimes gets below the threshold of what is considered 'a movement' resulting in a blinking video, where the more-or-less idle moments are rendered completely black. If your source video contains such moments, you can try setting `skip_empty=True`, which will discard all the (completely) black frames, eliminating the blinking. 
+
+
+For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_flow.md#flowdense).
 
 ## Pose
 
