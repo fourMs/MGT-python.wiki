@@ -3,6 +3,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - `motionvideo()`: A fast shortcut to only render the *_motion* video.
 - `motiongrams()`: A fast shortcut to `motion()` that only outputs the motiongrams.
 - `motiondata()`: A shortcut to only output the motion data as a csv file.
+- `motionplots()`: A shortcut to only output the motion plots.
 - `videograms()`: Outputs the videograms.
 - `history()`: Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - `average()`: Renders an *_average* image of all frames in the video.
@@ -113,10 +114,19 @@ The centroid of motion (CoM) and area of motion (AoM) are other basic features t
 |:-:|
 |*Illustrations of the area and centroid of body and motion.*|
 
+By default the `motion` method also generates a csv file with the motion data, alongside the motion video, motiongrams and the motion plot. To *only* render the motion data use the `motiondata` shortcut.
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+motiondata = source_video.motiondata() # this renders only the motion data, returns the path to the rendered data file
+```
+
+### Motion Plots
+
+Motion plots.
+
 ## Videograms
 
 Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams) except that the process is called on the *source video* instead of the motion video. Thus videograms do *not* remove the static (non-moving) parts of the video frames. In many cases videograms can be equally informative as motiongrams, and can offer a useful complementary image that shows a more complete overview of the whole scene.
-
 
 |![A motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_mgy.png)|
 |:-:|
