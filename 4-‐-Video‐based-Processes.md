@@ -113,4 +113,8 @@ The centroid of motion (CoM) and area of motion (AoM) are other basic features t
 |:-:|
 |*Illustrations of the area and centroid of body and motion.*|
 
+## Videograms
 
+Videograms are based on the same technique as motiongrams
+
+Creating motiongrams can give you a quick visual overview about the motion in your video. In many cases it can be equally informative to get the videograms of your video. These images can give you a more complete overview of the whole scene, and perhaps a useful comparision to the motiongrams, since it does not remove static (non-moving) parts of the image.
