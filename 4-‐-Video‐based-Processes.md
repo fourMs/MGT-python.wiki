@@ -128,7 +128,7 @@ As the motiongrams and motion data, by default the plots are also rendered along
 
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
-motionplots = source_video.motionplots() # this renders only the motion plots
+motionplots = source_video.motionplots() # this renders only the motion plots (returns an MgImage)
 ```
 
 ## Videograms
@@ -140,3 +140,8 @@ Videograms are based on the same technique as [motiongrams](https://github.com/f
 |![A videogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_vgy.png)|
 |*Horizontal motiongram (upper) and videogram (lower) of the same video*|
 
+To create them use the `videograms` method:
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
+```
