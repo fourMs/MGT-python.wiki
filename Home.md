@@ -2,6 +2,10 @@ The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) 
 
 The toolbox was originally developed to analyze music-related body motion (musicians, dancers and perceivers), but is equally useful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
 
+## FFmpeg
+
+The speed and efficiency of the tools in `musicalgestures` is possible thanks to the amazing [FFmpeg](https://ffmpeg.org/) project. Many of the functions in `musicalgestures` are in fact our Python wrappers/bindings on FFmpeg (FFplay, and FFprobe) commands called in a subprocess.
+
 ## Functions
 
 The Musical Gestures Toolbox contains functions to analyze and visualize video, audio, and motion capture data. There are three categories of functions:
