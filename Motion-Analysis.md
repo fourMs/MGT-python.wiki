@@ -1,0 +1,94 @@
+By calling the `motion()` method, we will generate a number of files from the input video, in the same location as the source file.
+
+These include:
+- *<input_filename>_motion.avi*: The motion video that is used as the source for the rest of the analysis.
+- *<input_filename>_mgx.png*: A horizontal motiongram.
+- *<input_filename>_mgy.png*: A vertical motiongram.
+- *<input_filename>_motion_com_qom.png*: An image file with plots of centroid and quantity of motion
+- *<input_filename>_motion_csv*: A text file containing time, quantity of motion, and centroid for each frame in the video
+
+### Motion Video
+
+The video output of `motion` is meant to separate the movement from a static background. It is based on a widespread video analysis technique called "frame difference". Here we create a motion image by calculating the absolute pixel difference between subsequent frames in the video file:
+
+| ![A *motion image* is created by subtracting subsequent frames in a video file (Frame(2) - Frame(1)).](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-image_640.jpg) |
+| :-: |
+| <i>A motion image is created by subtracting subsequent frames in a video file: <br/>frame(motion) = \| frame(t<sub>1</sub>) - frame(t<sub>0</sub>) \| <i/>|
+
+The result is an image where only the pixels that have changed between the frames are displayed. This can be interesting in itself, but motion images are also the starting point for many other video visualization and analysis techniques.
+
+A motion video is a series of motion images, showing only the motion happening between the two last frames in the original video file.
+
+To render a motion video using `musicalgestures` consider the following:
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load the video
+motion_video = source_video.motion() # process the video
+motion_video.show() # view the result
+source_video.show(key='motion') # another way to view the result, since the rendered motion video is now also referenced at the source `MgObject`
+```
+
+By default the `motion` method also generates horizontal and vertical motiongrams, a motion plot, and a text file with the analyzed motion data. If you want to skip everything else and *just* want the video you can use the `motionvideo` shortcut:
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+motion_video = source_video.motionvideo() # only renders the video (faster!)
+```
+Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use [and FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
+
+### Motiongrams
+
+While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
+
+| ![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg) |
+| :-: |
+| *Sketch of the calculation of a motiongram.* |
+
+A motiongram is only a reduced display of a series of motion images, with no analysis being done. It might help to think of the motiongram as a display of a collapsed series of pictures, or “stripes,” where each “stripe” summarizes a whole motion image's content.
+
+Dependent on the video file's frame rate, motiongrams can be created from recordings as short as a few seconds to several hours. Short recordings can follow detailed parts of a body, particularly if there are relevant colors in the image. In contrast, motiongrams of longer recordings will mainly reveal larger sections of motion. Motiongrams work well together with audio spectrograms and other types of temporal displays such as graphs of motion or sound features.
+
+By default the `motion` method also generates both horizontal and vertical motiongrams.
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video.motion() # this renders the motiongrams as well
+source_video.show(key='mgx') # show horizontal motiongram
+source_video.show(key='mgy') # show vertical motiongram
+```
+
+There is also a shortcut to *only* render the motiongrams.
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+motiongrams = source_video.motiongrams() # this renders only the motiongrams
+motiongrams.show() # show both motiongrams
+```
+
+### Motion Data
+
+The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion for every frame in the source video. An example output would be something like this:
+
+| Time	| Qom	| ComX	| ComY |
+| :-: |:-:| :-:| :-:|
+| 0	| 40594	| 0.396997518399388	| 0.569179633120802 | 
+| 40	| 39526	| 0.414295487840433	| 0.567740902338451 |
+| 80	| 44931	| 0.411038460030247	| 0.572944284375055 |
+| 120	| 92115	| 0.442461771388249	| 0.579858356037211 |
+| 160	| 100738	| 0.449691337453403	| 0.586273213994621 |
+| 200	| 100569	| 0.431265652011483	| 0.597146585703134 |
+
+In this table every row corresponds to a frame in the video. The first column shows the time in milliseconds. (In the above example you can deduce that the video is was FPS since 1000 / 25 = 40.) The second column contains the quantity of motion (QoM), which is the sum of active pixels in the image. The two next columns include the x and y values for the centroid of motion. This data is also exported in a plot format:
+
+| ![A motion plot](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-plot-example.png) |
+| :-: |
+| *A motion plot* |
+
+The broad field of computer vision is concerned with extracting useful information from video recordings. Some basic motion features that are commonly used in music research are derived directly from the motion image. Since the motion image only shows pixels that have changed between the two last frames in a video sequence, the sum of all these individual pixels' values will give an estimate of the quantity of motion (QoM). Calculating the QoM for each frame will give a numeric series that can be plotted and used as an indicator of the activity.
+
+| ![A plot of the quantity of motion for a 5-minute long dance sequence. The grey line is a plot of the tracked data, and the black line is a filtered version of the same data set.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/quantity-of-motion_640.jpg) |
+| :-: |
+| *A plot of the quantity of motion for a 5-minute long dance sequence.<br/>The grey line is a plot of the tracked data, and the black line is a filtered version of the same data set.* |
+
+The centroid of motion (CoM) and area of motion (AoM) are other basic features that can easily be extracted from a motion image. The CoM and AoM features can be used to illustrate where in an image the motion occurs and the spatial displacement of motion over time.
+
+|![Illustrations of the area and centroid of body and motion.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/centroid-of-motion_640.jpg)|
+|:-:|
+|*Illustrations of the area and centroid of body and motion.*|
