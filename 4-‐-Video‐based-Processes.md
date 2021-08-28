@@ -144,11 +144,30 @@ To create them use the `videograms` method:
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
+# view results
+videograms.show() # view both videograms
+videograms[0].show() # view vertical videogram
+videograms[1].show() # view horizontal videogram
+# or get them from the source MgObject
+source_video.show(key='mgx') # view vertical videogram
+source_video.show(key='mgy') # view horizontal videogram
 ```
+
+For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_videograms.md#videograms_ffmpeg).
 
 ## History
 
-History.
+With the `history` method you can create video delay: the last n frames overlaid on top of the current one. You can optionally set the `history_length` parameter to the number of past frames you want to see on the current frame (ie. the length of the delay).
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+history = source_video.history(history_length=20) # returns an MgObject with the history video
+# view result
+history.show()
+source_video.show(key='history') # this works as well
+```
+
+For more information about `history` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_history.md#history_ffmpeg).
 
 ### Motion History
 
