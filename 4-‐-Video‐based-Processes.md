@@ -145,3 +145,35 @@ To create them use the `videograms` method:
 source_video = musicalgestures.MgObject('/path/to/source/video.avi')
 videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
 ```
+
+## History
+
+History.
+
+### Motion History
+
+Motion history.
+
+## Average
+
+Average.
+
+### Motion Average
+
+Motion average.
+
+## Optical Flow
+
+Optical flow.
+
+### Sparse Optical Flow
+
+Sparse optical flow.
+
+### Dense Optical Flow
+
+Dense optical flow.
+
+## Pose
+
+Pose.
