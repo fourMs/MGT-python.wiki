@@ -47,11 +47,35 @@ There is also an equivalent *function* that you can use: `mg_audio_spectrogram`.
 
 ```python
 from musicalgestures._audio import mg_audio_spectrogram # import function
-spectrogram = mg_audio_spacetrogram('/path/to/source/audio.mp3') # returns and MgFigure
+spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3') # returns and MgFigure
 ```
 
 For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_spectrogram).
 
 ## Tempograms
+
+Tempograms attempt to use the same technique (called [Fast Fourier Transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform)) as spectrograms to estimate musical tempo of the audio. In `tempogram` we analyze the onsets and their strengths throughout the audio track, and then estimate the global tempo based on those.
+
+| ![A tempogram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_tempogram.png) |
+| :-: |
+| *A tempogram* |
+
+Here is how you can use the `audio.tempogram` *method* of `MgObject`:
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+tempogram = source_video.audio.tempogram() # returns and MgFigure
+```
+
+For more information about `audio.tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiotempogram).
+
+There is also an equivalent *function* that you can use: `mg_audio_tempogram`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+
+```python
+from musicalgestures._audio import mg_audio_tempogram # import function
+tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigure
+```
+
+For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_tempogram).
 
 ## Descriptors
