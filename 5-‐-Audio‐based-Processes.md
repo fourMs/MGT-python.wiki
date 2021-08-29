@@ -2,6 +2,30 @@ The Musical Gestures Toolbox offers several tools to analyze the audio track of 
 
 ## Waveforms
 
+A [waveform](https://en.wikipedia.org/wiki/Waveform) is a plot of audio samples (y axis) against time (x axis). It can provide a basic description of the audio content.
+
+| ![A waveform](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_waveform.png) |
+| :-: |
+| *A waveform* |
+
+Here is how you can use the `audio.waveform` *method* of `MgObject`:
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+waveform = source_video.audio.waveform() # returns and MgFigure
+```
+
+For more information about `audio.waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiowaveform).
+
+There is also an equivalent *function* that you can use: `mg_audio_waveform`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+
+```python
+from musicalgestures._audio import mg_audio_waveform # import function
+waveform = mg_audio_waveform('/path/to/source/audio.mp3') # returns and MgFigure
+```
+
+For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_waveform).
+
 ## Spectrograms
 
 ## Tempograms
