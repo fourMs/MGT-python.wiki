@@ -60,6 +60,8 @@ Tempograms attempt to use the same technique (called [Fast Fourier Transform](ht
 | :-: |
 | *A tempogram* |
 
+Estimating musical tempo meaningfully is a tricky thing, as it is often a function of not just onsets (beats), but the underlying harmonic structure as well. `tempogram` only relies on onsets to make its estimation, which can in some cases identify the most common beat frequency as the "tempo" (rather than the _actual_ musical tempo).
+
 Here is how you can use the `audio.tempogram` *method* of `MgObject`:
 
 ```python
@@ -79,3 +81,34 @@ tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigu
 For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_tempogram).
 
 ## Descriptors
+
+Additionally to spectrograms and tempogams you can also get a collection of audio descriptors via `descriptors`. This collection includes:
+- RMS energy,
+- spectral flatness, 
+- spectral centroid, 
+- spectral bandwidth, 
+- and spectral rolloff.
+
+RMS energy is often used to get a perceived loudness of the audio signal. Spectral flatness indicates how _flat_ the graph of the spectrum is at a given point in time. Noisier signals are more flat than harmonic ones. The spectral centroid shows the centroid of the spectrum, spectral bandwidth marks the the frequency range where power drops by less than half (at most −3 dB). Spectral rolloff is the frequency below which a specified percentage of the total spectral energy, e.g. 85%, lies. `descriptors` draws two rolloff lines: one at 99% of the energy, and another at 1%.
+
+| ![Spectral descriptors](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_descriptors.png) |
+| :-: |
+| *Spectral descriptors* |
+
+Here is how you can use the `audio.descriptors` *method* of `MgObject`:
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+descriptors = source_video.audio.descriptors() # returns and MgFigure
+```
+
+For more information about `audio.descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiodescriptors).
+
+There is also an equivalent *function* that you can use: `mg_audio_descriptors`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+
+```python
+from musicalgestures._audio import mg_audio_descriptors # import function
+descriptors = mg_audio_descriptors('/path/to/source/audio.mp3') # returns and MgFigure
+```
+
+For more information about `mg_audio_descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_descriptors).
