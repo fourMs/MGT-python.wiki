@@ -117,4 +117,19 @@ print('everything:', everything) # everything: MgList('[MgImage('path/to/horizon
 
 ## Combining figures and images
 
-In this section we take a look at how we can compose time-aligned figures easily within the Musical Gestures Toolbox.
+One of the most useful methods of `MgList` is `as_figure`. It allows you to conveniently compose a stack of plots, time-aligned, and with a vertical order you specify.
+
+The workflow:
+1. Create the MgFigures and MgImages (or MgLists of these) you want to stack together,
+2. Collect all of them into an MgList,
+3. Call `as_figure`. The first element in the Mglist will correspond to the top figure in the stack, and the last element to the bottom figure.
+
+Here is an example (following the code above):
+
+```python
+fig_everything = everything.as_figure(title='Liszt - Mephisto Waltz No. 1')
+```
+
+| ![A time-aligned figure-stack](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_stacked_figures.png) |
+| :-: |
+| *A time-aligned figure-stack* |
