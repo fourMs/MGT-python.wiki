@@ -69,7 +69,51 @@ print(img.fex) # .png
 
 ### MgList
 
+Another versatile tool in our hands is [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist). It works more-or-less as an ordinary list, and it is specifically designed for working with objects of the `musicalgestures` package. Here is an example how to use it:
 
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+spectrogram = source_video.audio.spectrogram() # create a spectrogram (returns an MgFigure)
+tempogram = source_video.audio.tempogram() # create a tempogram (returns an MgFigure)
+my_list = MgList(spectrogram, tempogram) # create an MgList of the two MgFigures
+print(my_list) # MgList('[MgFigure(figure_type='audio.spectrogram'), MgFigure(figure_type='audio.tempogram')]')
+```
+
+`MgList` also implements many of the `list` feaures you already know:
+
+```python
+# how many objects are there?
+print(f'There are {len(my_list)} objects in this MgList!') # There are 2 objects in this MgList!
+
+# which one is the 2nd?
+print(f'The second object is a(n) {my_list[1]}.') # The second object is a(n) MgFigure(figure_type='audio.tempogram').
+
+# change the 2nd element to a descriptors figure instead:
+descriptors = source_video.audio.descriptors() # create an MgFigure with the audio descriptors
+my_list[1] = descriptors
+print(f'The second object is now {my_list[1]}.') # The second object is now MgFigure(figure_type='audio.descriptors').
+
+# add the tempogram figure to the list:
+my_list += tempogram
+print(f'Now there are {len(liszt_list)} objects in this MgList. These are:')
+for element in my_list:
+    print(element)
+# Now there are 3 objects in this MgList. These are:
+# MgFigure(figure_type='audio.spectrogram')
+# MgFigure(figure_type='audio.descriptors')
+# MgFigure(figure_type='audio.tempogram')
+
+# fun fact: videograms() returns an MgList with the horizontal and vertical videograms (as MgImages)
+videograms = source_video.videograms()
+print(videograms) # MgList('[MgImage('path/to/horizontal/videogram.png'), MgImage('path/to/vertical/videogram.png')]')
+
+# MgList.show() will call show() on all its objects in a succession
+videograms.show() # will show both videograms
+
+# add two MgLists
+everything = videograms + my_list
+print('everything:', everything) # everything: MgList('[MgImage('path/to/horizontal/videogram.png'), MgImage('path/to/vertical/videogram.png'), MgFigure(figure_type='audio.spectrogram'), MgFigure(figure_type='audio.descriptors'), MgFigure(figure_type='audio.tempogram')]')
+```
 
 ## Combining figures and images
 
