@@ -15,11 +15,43 @@ descriptors = source_video.audio.descriptors(title='My Video - Spectral Descript
 ## Helper classes: MgFigure, MgImage, and MgList
 
 When we work with video files in `musicalgestures` we almost always use `MgObject`s, [preprocess](https://github.com/fourMs/MGT-python/wiki/3-%E2%80%90-Preprocessing) the videos via the objects' arguments and apply further [processes](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes) via class methods.
-We use similar helper classes for working with [Matplotlib](https://matplotlib.org/) figures, and image files. [MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) is our way to make matplotlib figures reusable and modular, and [MgImage](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgimage) serves a similar purpose when it comes to images. Additionally, we also have our extended `list` implementation with [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist) that replicates more-or-less the same functionality as normal Python lists, but with some methods that make it easy to stack MgFigures, MgImages, or MgLists of these.
+We use similar helper classes for working with [Matplotlib](https://matplotlib.org/) figures, and image files. [MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) is our way to make matplotlib figures reusable and modular, and [MgImage](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgimage) serves a similar purpose when it comes to images. Additionally, we also have our extended `list` implementation with [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist) that replicates more-or-less the same functionality as normal Python lists, but with some methods that make it easy to [stack MgFigures, MgImages, or MgLists of these](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists#combining-figures-and-images).
 
 ### MgFigure
 
-As we have `MgObject` for videos and `MgImage` for images, we also use a dedicated data structure for `matplotlib` figures: the `MgFigure`. Normally, you don't need a custom data-structure to just deal with a figure, but `MgFigure` offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. First of all, it implements the `show()` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object:
+`MgFigure` offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. It implements the `show` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object.
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi') # source video as an MgObject
+spectrogram = source_video.audio.spectrogram() # spectrogram
+spectrogram.show() # show internal figure
+spectrogram.figure # this also works
+```
+
+What is more important is that each `MgFigure` has a `figure_type` attribute. This is what you see when you `print` (or in a notebook, evaluate) them:
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+spectrogram = source_video.audio.spectrogram()
+print(spectrogram) # MgFigure(figure_type='audio.spectrogram')
+```
+
+Each `MgFigure` object has a `data` attribute, where we store all the related data to be able to recreate the figure elsewhere. You never really have to interact with this attribute directly, unless you want to look under the hood:
+
+```python
+# see what kind of entries we have in our spectrogram figure
+print(spectrogram.data.keys())  # dict_keys(['hop_size', 'sr', 'of', 'S', 'length'])
+# see the length (in seconds) of the source file
+print(spectrogram.data['length']) # 97.62
+```
+
+You can also get the rendered image file corresponding to the `MgFigure` object.
+
+```python
+print(spectrogram.image) # MgImage('path/to/the/image.png')
+```
+
+Another attribute of `MgFigure` is called `layers`. We will get back to this [in a bit](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists#combining-figures-and-images), for now let's just say that when an `MgFigure` object is in fact a composition of other `MgFigure`, `MgImage` or `MgList` objects, we have access to all those in the `layers` of the "top-level" `MgFigure`.
 
 ### MgImage
 
