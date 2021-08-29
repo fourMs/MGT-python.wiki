@@ -28,6 +28,30 @@ For more information about `mg_audio_waveform` visit the [documentation](https:/
 
 ## Spectrograms
 
+A [spectrogram](https://en.wikipedia.org/wiki/Spectrogram) is a plot of frequency spectrum (y axis) against time (x axis). It can provide a much more descriptive representation of audio content than a waveform (which is in a way the sum of all frequencies with respect to their phases). 
+
+| ![A spectrogram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_spectrogram.png) |
+| :-: |
+| *A spectrogram* |
+
+Here is how you can use the `audio.spectrogram` *method* of `MgObject`:
+
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+spectrogram = source_video.audio.spectrogram() # returns and MgFigure
+```
+
+For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiospectrogram).
+
+There is also an equivalent *function* that you can use: `mg_audio_spectrogram`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+
+```python
+from musicalgestures._audio import mg_audio_spectrogram # import function
+spectrogram = mg_audio_spacetrogram('/path/to/source/audio.mp3') # returns and MgFigure
+```
+
+For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_spectrogram).
+
 ## Tempograms
 
 ## Descriptors
