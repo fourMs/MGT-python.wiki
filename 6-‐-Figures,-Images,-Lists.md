@@ -19,7 +19,7 @@ We use similar helper classes for working with [Matplotlib](https://matplotlib.o
 
 ### MgFigure
 
-`MgFigure` offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. It implements the `show` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object.
+[MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. It implements the `show` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object.
 
 ```python
 source_video = musicalgestures.MgObject('/path/to/source/video.avi') # source video as an MgObject
@@ -55,7 +55,19 @@ Another attribute of `MgFigure` is called `layers`. We will get back to this [in
 
 ### MgImage
 
+[MgImage](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgimage) is a simple class that takes a `filename` (path) on initialization, and implements the `show` method that is used across `musicalgestures`.
+
+```python
+img = MgImage('path/to/the/image.png') # create an MgImage object
+print(img) # MgImage('path/to/the/image.png')
+print(img.filename) # path/to/the/image.png
+print(img.of) # path/to/the/image
+print(img.fex) # .png
+```
+
 ### MgList
+
+
 
 ## Combining figures and images
 
