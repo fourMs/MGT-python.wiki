@@ -190,7 +190,7 @@ For more information about `history` visit the [documentation](https://github.co
 
 ### Motion History
 
-To expressively visualize the trajectory of a moving content in a video, you can apply the history process on a motion video. You can do this by chaining `motionvideo` into `history`. (More about chaining [here]().)
+To expressively visualize the trajectory of a moving content in a video, you can apply the history process on a motion video. You can do this by chaining `motionvideo` into `history`. (More about chaining [here](https://github.com/fourMs/MGT-python/wiki/8-%E2%80%90-Chaining).)
 
 | <img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motionhistory_back_and_forth.gif" alt="motion history" width="500">  |
 | :-: |
@@ -220,7 +220,7 @@ For more information about `average` visit the [documentation](https://github.co
 
 ### Motion Average
 
-Motion average is - like motion history - is a combination: a `motionvideo` chained into an `average`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#videograms) and [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams).
+Motion average is - like motion history - is a combination: a `motionvideo` [chained](https://github.com/fourMs/MGT-python/wiki/8-%E2%80%90-Chaining) into an `average`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#videograms) and [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams).
 
 |<img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/average_example.png" alt="an average image" width="600">|
 |:-:|
