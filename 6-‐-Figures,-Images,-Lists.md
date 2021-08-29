@@ -59,6 +59,7 @@ Another attribute of `MgFigure` is called `layers`. We will get back to this [in
 
 ```python
 img = MgImage('path/to/the/image.png') # create an MgImage object
+img.show() # shows the image in a separate window (via FFplay)
 print(img) # MgImage('path/to/the/image.png')
 print(img.filename) # path/to/the/image.png
 print(img.of) # path/to/the/image
