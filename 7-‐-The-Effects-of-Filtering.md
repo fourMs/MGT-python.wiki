@@ -14,4 +14,13 @@ motiongrams = source.motiongrams(thresh=0.0)
 |![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_nofilter_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, no threshold filter*|
 
+## Example 2 | `thresh=0.02`
+
+Adding just a little bit of thresholding (0.02 here) will drastically improve the final result.
+
+|![Vertical motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter02_mgx.png)|
+|:-:|
+|![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter02_mgy.png)|
+|*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
+
 
