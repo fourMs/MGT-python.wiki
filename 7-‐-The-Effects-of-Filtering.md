@@ -23,4 +23,21 @@ Adding just a little bit of thresholding (0.02 here) will drastically improve th
 |![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter02_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
 
+## Example 3 | `thresh=0.1`
 
+The standard threshold value (0.1) generally works well for many types of videos.
+
+|![Vertical motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter10_mgx.png)|
+|:-:|
+|![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter10_mgy.png)|
+|*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
+
+## Example 4 | `thresh=0.5`
+
+A more extreme value (for example 0.5) will remove quite a lot of the content, but may be useful in some cases with very noisy videos.
+
+
+|![Vertical motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter50_mgx.png)|
+|:-:|
+|![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter50_mgy.png)|
+|*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
