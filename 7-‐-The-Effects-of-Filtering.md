@@ -1,4 +1,8 @@
-When working with the `motion` method, there is an option to [filter](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_filter.md#filter_frame) the video frames _after_ calculating the [absolute difference](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-video) between subsequent frames. Finding the right `thresh`old value is crucial for accurate motion extraction. Let's see a few examples.
+When working with the `motion` method, there is an option to [filter](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_filter.md#filter_frame) the video frames _after_ calculating the [absolute difference](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-video) between subsequent frames.
+
+The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) basically "removes" pixels (ie. turns them to black) if their luminosity is under a defined threshold. In our implementation the `thresh` parameter works in a normalized space: 0 to 1 for 0% and 100% respectively, where 100% means white.
+
+Finding the right `thresh`old value is crucial for accurate motion extraction. Let's see a few examples.
 
 ## Example 1 | `thresh=0`
 
@@ -30,7 +34,7 @@ The standard threshold value (0.1) generally works well for many types of videos
 |![Vertical motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter10_mgx.png)|
 |:-:|
 |![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter10_mgy.png)|
-|*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
+|*Vertical (upper) and horizontal (lower) motiongrams, 10% threshold filter*|
 
 ## Example 4 | `thresh=0.5`
 
@@ -40,4 +44,6 @@ A more extreme value (for example 0.5) will remove quite a lot of the content, b
 |![Vertical motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter50_mgx.png)|
 |:-:|
 |![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_filter50_mgy.png)|
-|*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
+|*Vertical (upper) and horizontal (lower) motiongrams, 50% threshold filter*|
+
+As the above examples have shown, choosing the thresholding value is important for the final output result. While it often works to use the default value (0.1), you may improve the result by testing different thresholds.
