@@ -1,1 +1,17 @@
-The effects of filtering.
+When working with the `motion` method, there is an option to [filter](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_filter.md#filter_frame) the video frames _after_ calculating the [absolute difference](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-video) between subsequent frames. Finding the right `thresh`old value is crucial for accurate motion extraction. Let's see a few examples.
+
+## Example 1 | `thresh=0`
+
+Here is an example of extracting the motion without any threshold. This will result in a result in which much of the background noise will be visible, including traces of keyframes if the video file has been compressed.
+
+```python
+source = musicalgestures.MgObject('/path/to/source/video.avi', starttime=5, endtime=10, skip=0, contrast=100, brightness=20)
+motiongrams = source.motiongrams(thresh=0.0)
+```
+
+|![Vertical motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_nofilter_mgx.png)|
+|:-:|
+|![Horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/filtering_nofilter_mgy.png)|
+|*Vertical (upper) and horizontal (lower) motiongrams, no threshold filter*|
+
+
