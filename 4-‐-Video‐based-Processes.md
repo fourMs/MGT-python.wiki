@@ -5,6 +5,8 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - `motiondata`: A shortcut to only output the motion data as a csv file.
 - `motionplots`: A shortcut to only output the motion plots.
 - `videograms`: Outputs the videograms.
+- `directograms`: A shortcut to output the directograms.
+- `impacts`: A shortcut to output the impact envelopes and impact detection.
 - `history`: Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - `average`: Renders an *_average* image of all frames in the video.
 - `flow.sparse`: Renders a *_sparse* optical flow video.
@@ -169,6 +171,43 @@ source_video.show(key='mgy') # view vertical videogram
 ```
 
 For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_videograms.md#videograms_ffmpeg).
+
+## Directograms
+
+Directograms are useful to factor motion into different angles allowing to calculate per-direction deceleration as an analogue for spectral flux. As an example, directograms can be compared to spectrograms with the angles replacing the frequencies, and the magnitude of motion replacing the frequency strength. As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), each column of a directogram is computed as the weighted histogram of angles for the [optical flow](https://en.wikipedia.org/wiki/Optical_flow) field of an input frame. 
+
+|![A directogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/directogram.png)|
+| :-: |
+|*Directogram with binary filter type*|
+
+To create them use the `directograms` method:
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+directograms = source_video.directograms() # returns an MgFigure with the directogram as figure
+# view results
+directograms.show() # view directograms
+```
+For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_directograms.md#mg_directograms)
+
+## Impacts (envelopes and detection)
+
+Impacts or impact envelopes are visual analogue for an audio onset envelope. They are computed by summing over positive magnitudes of a [directogram](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#directograms) to compute deceleration, by applying a median filter to account for duplicated frames and removing outliers that may indicate transitions. To detect discrete impacts, we can calculate the local mean and local maxima using two short windows (0.1 and 0.15-second window) in order to define impacts as local maxima that are above their local mean by at least 10% of the envelope's global maximum.
+
+|![An impact envelope.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/impact_envelopes.png)|
+|:-:|
+|![An impact detection.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/impact_detection.png)|
+|*Impact envelopes and impact detection with adaptative gaussian-weighted filter type*|
+
+To create them use the `impacts` method:
+```python
+source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+impact_envelopes = source_video.impacts(detection=False) # returns an MgFigure with the impact envelopes
+impact_detection = source_video.impacts(detection=True, local_mean=0.1, local_maxima=0.15) # returns an MgFigure with the impact detection based on local mean and maxima
+# view results
+impact_envelopes.show() # view impact envelopes
+impact_detection.show() # view impact envelopes with impact detection
+```
+For more information about `impacts` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_impacts.md#mg_impacts)
 
 ## History
 
