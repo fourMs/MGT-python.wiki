@@ -5,7 +5,7 @@ The Musical Gestures Toolbox includes several tools to extract data from audio-v
 By default the figures rendered by the toolbox automatically get the title of the source file we analyzed. We can also change this by providing a title as an argument to the function or method we are using. Here are some examples:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # source video as an MgObject
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # source video as an MgVideo
 motionplots = source_video.motionplots(title='My Video - Motion Plots') # motion plots
 spectrogram = source_video.audio.spectrogram(title='My Video - Spectrogram') # spectrogram
 tempogram = source_video.audio.tempogram(title='My Video - Tempogram') # tempogram
@@ -14,7 +14,7 @@ descriptors = source_video.audio.descriptors(title='My Video - Spectral Descript
 
 ## Helper classes: MgFigure, MgImage, and MgList
 
-When we work with video files in `musicalgestures` we almost always use `MgObject`s, [preprocess](https://github.com/fourMs/MGT-python/wiki/3-%E2%80%90-Preprocessing) the videos via the objects' arguments and apply further [processes](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes) via class methods.
+When we work with video files in `musicalgestures` we almost always use `MgVideo`s, [preprocess](https://github.com/fourMs/MGT-python/wiki/3-%E2%80%90-Preprocessing) the videos via the objects' arguments and apply further [processes](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes) via class methods.
 We use similar helper classes for working with [Matplotlib](https://matplotlib.org/) figures, and image files. [MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) is our way to make matplotlib figures reusable and modular, and [MgImage](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgimage) serves a similar purpose when it comes to images. Additionally, we also have our extended `list` implementation with [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist) that replicates more-or-less the same functionality as normal Python lists, but with some methods that make it easy to [stack MgFigures, MgImages, or MgLists of these](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists#combining-figures-and-images).
 
 ### MgFigure
@@ -22,7 +22,7 @@ We use similar helper classes for working with [Matplotlib](https://matplotlib.o
 [MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. It implements the `show` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object.
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # source video as an MgObject
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # source video as an MgVideo
 spectrogram = source_video.audio.spectrogram() # spectrogram
 spectrogram.show() # show internal figure
 spectrogram.figure # this also works
@@ -31,7 +31,7 @@ spectrogram.figure # this also works
 What is more important is that each `MgFigure` has a `figure_type` attribute. This is what you see when you `print` (or in a notebook, evaluate) them:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 spectrogram = source_video.audio.spectrogram()
 print(spectrogram) # MgFigure(figure_type='audio.spectrogram')
 ```
@@ -72,7 +72,7 @@ print(img.fex) # .png
 Another versatile tool in our hands is [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist). It works more-or-less as an ordinary list, and it is specifically designed for working with objects of the `musicalgestures` package. Here is an example how to use it:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 spectrogram = source_video.audio.spectrogram() # create a spectrogram (returns an MgFigure)
 tempogram = source_video.audio.tempogram() # create a tempogram (returns an MgFigure)
 my_list = MgList(spectrogram, tempogram) # create an MgList of the two MgFigures
