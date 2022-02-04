@@ -15,10 +15,6 @@ On Linux (at least Ubuntu), you need to have some GStreamer plugins for working 
 
 `sudo apt-get install gstreamer1.0-plugins-base gstreamer1.0-plugins-ugly`
 
-Due to some [problems with the Tkinter package](https://stackoverflow.com/questions/6084416/tkinter-module-not-found-on-ubuntu) you also need to install it manually using:
-
-`sudo apt-get install python3-tk`
-
 ### Mac OS
 
 On Mac OS, you can install FFmpeg via [Homebrew](https://brew.sh/):
