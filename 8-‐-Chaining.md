@@ -1,12 +1,12 @@
 A simple workflow for using the Musical Gestures Toolbox can be the following:
-- 1. Creating an MgObject which loads a video file and optionally applies some preprocessing to it.
-- 2. Calling a process on the MgObject.
+- 1. Creating an MgVideo which loads a video file and optionally applies some preprocessing to it.
+- 2. Calling a process on the MgVideo.
 - 3. Viewing the result.
 
 Something like this:
 
 ```python
-source = musicalgestures.MgObject('/path/to/source/video.avi', starttime=5, endtime=15, skip=3) # load video, apply preprocessing
+source = musicalgestures.MgVideo('/path/to/source/video.avi', starttime=5, endtime=15, skip=3) # load video, apply preprocessing
 source.motion() # call a process on it
 source.show(key='motion') # view the result
 ```
@@ -14,7 +14,7 @@ source.show(key='motion') # view the result
 This is convenient if you want to apply several different processes on the same input video.
 
 ```python
-source = musicalgestures.MgObject('/path/to/source/video.avi', starttime=5, endtime=15, skip=3) # load and preprocess video
+source = musicalgestures.MgVideo('/path/to/source/video.avi', starttime=5, endtime=15, skip=3) # load and preprocess video
 source.motion() # render a motion video from the source video
 source.history() # render a history video from the source video
 source.average() # render an average image from the source video
@@ -44,10 +44,10 @@ source.average().show()
 But chaining can go further than this. How about reading (and preprocessing) a video, rendering its motion video, the motion history and the average of the motion history, with showing the *_motion_history_average.png* at the end - all as a one-liner?!
 
 ```python
-musicalgestures.MgObject('/path/to/source/video.avi', skip=4, crop='auto').motion().history().average().show()
+musicalgestures.MgVideo('/path/to/source/video.avi', skip=4, crop='auto').motion().history().average().show()
 
 # equivalent without chaining
-source = musicalgestures.MgObject('/path/to/source/video.avi', skip=4, crop='auto')
+source = musicalgestures.MgVideo('/path/to/source/video.avi', skip=4, crop='auto')
 motionvideo = source.motion()
 motionhistory = motionvideo.history()
 motionhistory.average()
@@ -58,11 +58,11 @@ motionhistory.show(key='average')
 
 ```python
 # rendering and viewing the motion video 
-musicalgestures.MgObject('/path/to/source/video.avi', skip=4).motion().show()
+musicalgestures.MgVideo('/path/to/source/video.avi', skip=4).motion().show()
 
 # rendering the motion video, the motion history video, and viewing the latter
-musicalgestures.MgObject('/path/to/source/video.avi', skip=3).motion().history(normalize=True).show()
+musicalgestures.MgVideo('/path/to/source/video.avi', skip=3).motion().history(normalize=True).show()
 
 # rendering the motion video, the motion average image, and viewing the latter
-musicalgestures.MgObject('/path/to/source/video.avi', skip=15).motion().average().show()
+musicalgestures.MgVideo('/path/to/source/video.avi', skip=15).motion().average().show()
 ```
