@@ -184,6 +184,8 @@ To create them use the `directograms` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 directograms = source_video.directograms() # returns an MgFigure with the directogram as figure
+# access directogram data
+directograms.data['directogram']
 # view results
 directograms.show() # view directograms
 ```
@@ -203,6 +205,8 @@ To create them use the `impacts` method:
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 impact_envelopes = source_video.impacts(detection=False) # returns an MgFigure with the impact envelopes
 impact_detection = source_video.impacts(detection=True, local_mean=0.1, local_maxima=0.15) # returns an MgFigure with the impact detection based on local mean and maxima
+# access impacts envelope data
+impact_envelopes.data['impact envelopes']
 # view results
 impact_envelopes.show() # view impact envelopes
 impact_detection.show() # view impact envelopes with impact detection
