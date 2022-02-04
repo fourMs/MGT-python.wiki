@@ -1,4 +1,4 @@
-The Musical Gestures Toolbox offers several tools to analyze the audio track of videos or audio files. These are implemented both as class methods for `MgObject` and standalone functions. At their core they use the `librosa` package for audio analysis and the `matplotlib` package for showing the analysis as figures, which you can also save as images (*.png* files). In order to make working with these figures simpler and more flexible we use our own `MgFigure` class as a data structure. To find out how you can combine several `MgFigure`-s visit [Figures, Images, Lists](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists).
+The Musical Gestures Toolbox offers several tools to analyze the audio track of videos or audio files. These are implemented both as class methods for `MgVideo` and standalone functions. At their core they use the `librosa` package for audio analysis and the `matplotlib` package for showing the analysis as figures, which you can also save as images (*.png* files). In order to make working with these figures simpler and more flexible we use our own `MgFigure` class as a data structure. To find out how you can combine several `MgFigure`-s visit [Figures, Images, Lists](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists).
 
 ## Waveforms
 
@@ -8,16 +8,16 @@ A [waveform](https://en.wikipedia.org/wiki/Waveform) is a plot of audio samples 
 | :-: |
 | *A waveform* |
 
-Here is how you can use the `audio.waveform` *method* of `MgObject`:
+Here is how you can use the `audio.waveform` *method* of `MgVideo`:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 waveform = source_video.audio.waveform() # returns and MgFigure
 ```
 
 For more information about `audio.waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiowaveform).
 
-There is also an equivalent *function* that you can use: `mg_audio_waveform`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+There is also an equivalent *function* that you can use: `mg_audio_waveform`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
 from musicalgestures._audio import mg_audio_waveform # import function
@@ -34,16 +34,16 @@ A [spectrogram](https://en.wikipedia.org/wiki/Spectrogram) is a plot of frequenc
 | :-: |
 | *A spectrogram* |
 
-Here is how you can use the `audio.spectrogram` *method* of `MgObject`:
+Here is how you can use the `audio.spectrogram` *method* of `MgVideo`:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 spectrogram = source_video.audio.spectrogram() # returns and MgFigure
 ```
 
 For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiospectrogram).
 
-There is also an equivalent *function* that you can use: `mg_audio_spectrogram`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+There is also an equivalent *function* that you can use: `mg_audio_spectrogram`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
 from musicalgestures._audio import mg_audio_spectrogram # import function
@@ -62,16 +62,16 @@ Tempograms attempt to use the same technique (called [Fast Fourier Transform](ht
 
 Estimating musical tempo meaningfully is a tricky thing, as it is often a function of not just onsets (beats), but the underlying harmonic structure as well. `tempogram` only relies on onsets to make its estimation, which can in some cases identify the most common beat frequency as the "tempo" (rather than the _actual_ musical tempo).
 
-Here is how you can use the `audio.tempogram` *method* of `MgObject`:
+Here is how you can use the `audio.tempogram` *method* of `MgVideo`:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 tempogram = source_video.audio.tempogram() # returns and MgFigure
 ```
 
 For more information about `audio.tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiotempogram).
 
-There is also an equivalent *function* that you can use: `mg_audio_tempogram`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+There is also an equivalent *function* that you can use: `mg_audio_tempogram`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
 from musicalgestures._audio import mg_audio_tempogram # import function
@@ -95,16 +95,16 @@ RMS energy is often used to get a perceived loudness of the audio signal. Spectr
 | :-: |
 | *Spectral descriptors* |
 
-Here is how you can use the `audio.descriptors` *method* of `MgObject`:
+Here is how you can use the `audio.descriptors` *method* of `MgVideo`:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load video in MgObject
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 descriptors = source_video.audio.descriptors() # returns and MgFigure
 ```
 
 For more information about `audio.descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiodescriptors).
 
-There is also an equivalent *function* that you can use: `mg_audio_descriptors`. Since it does not require an `MgObject` (which in turn requires video files), you can use this to work with audio files as well.
+There is also an equivalent *function* that you can use: `mg_audio_descriptors`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
 from musicalgestures._audio import mg_audio_descriptors # import function
