@@ -14,9 +14,9 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - `pose`: Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 
 ## The workflow: Classes, methods, results
-The above mentioned tools are in fact all class methods of the `MgObject` class. The usual workflow with MGT is to
-1. Load a video into an `MgObject` (and optionally applying some preprocessing)
-2. Apply an analysis/visualization process on the video by called some method on the `MgObject` (as in `my_mg_object.some_process()`)
+The above mentioned tools are in fact all class methods of the `MgVideo` class. The usual workflow with MGT is to
+1. Load a video into an `MgVideo` (and optionally applying some preprocessing)
+2. Apply an analysis/visualization process on the video by called some method on the `MgVideo` (as in `my_mg_object.some_process()`)
 3. Use the results of the process (view the rendered video or image, plot the analysis, reuse result in another process)
 
 ## Motion analysis
@@ -46,15 +46,15 @@ A motion video is a series of motion images, showing only the motion happening b
 
 To render a motion video using `musicalgestures` consider the following:
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi') # load the video
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load the video
 motion_video = source_video.motion() # process the video
 motion_video.show() # view the result
-source_video.show(key='motion') # another way to view the result, since the rendered motion video is now also referenced at the source `MgObject`
+source_video.show(key='motion') # another way to view the result, since the rendered motion video is now also referenced at the source `MgVideo`
 ```
 
 By default the `motion` method also generates horizontal and vertical motiongrams, a motion plot, and a text file with the analyzed motion data. If you want to skip everything else and *just* want the video you can use the `motionvideo` shortcut:
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motion_video = source_video.motionvideo() # only renders the video (faster!)
 ```
 Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use [and FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
@@ -76,7 +76,7 @@ Dependent on the video file's frame rate, motiongrams can be created from record
 By default the `motion` method also generates both horizontal and vertical motiongrams.
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 source_video.motion() # this renders the motiongrams as well
 source_video.show(key='mgx') # show horizontal motiongram
 source_video.show(key='mgy') # show vertical motiongram
@@ -84,7 +84,7 @@ source_video.show(key='mgy') # show vertical motiongram
 
 There is also a shortcut to *only* render the motiongrams.
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motiongrams = source_video.motiongrams() # this renders only the motiongrams
 motiongrams.show() # show both motiongrams
 motiongrams[0].show() # show horizontal motiongram
@@ -122,7 +122,7 @@ The centroid of motion (CoM) and area of motion (AoM) are other basic features t
 
 By default the `motion` method also generates a csv file with the motion data, alongside the motion video, motiongrams and the motion plot. To *only* render the motion data use the `motiondata` shortcut.
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motiondata = source_video.motiondata() # this renders only the motion data, returns the path to the rendered data file
 ```
 
@@ -139,11 +139,11 @@ Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/
 As the motiongrams and motion data, by default the plots are also rendered alongside the motion video when the `motion` method is called. The shortcut to *only* get the motion plots is `motionplots`:
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motionplots = source_video.motionplots() # this renders only the motion plots (returns an MgImage)
 # view it
 motionplots.show() # directly from variable
-source_video.show(key='plot') # or from source MgObject
+source_video.show(key='plot') # or from source MgVideo
 ```
 
 For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionplots).
@@ -159,13 +159,13 @@ Videograms are based on the same technique as [motiongrams](https://github.com/f
 
 To create them use the `videograms` method:
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
 # view results
 videograms.show() # view both videograms
 videograms[0].show() # view horizontal videogram
 videograms[1].show() # view vertical videogram
-# or get them from the source MgObject
+# or get them from the source MgVideo
 source_video.show(key='mgx') # view horizontal videogram
 source_video.show(key='mgy') # view vertical videogram
 ```
@@ -182,7 +182,7 @@ Directograms are useful to factor motion into different angles allowing to calcu
 
 To create them use the `directograms` method:
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 directograms = source_video.directograms() # returns an MgFigure with the directogram as figure
 # view results
 directograms.show() # view directograms
@@ -200,7 +200,7 @@ Impacts or impact envelopes are visual analogue for an audio onset envelope. The
 
 To create them use the `impacts` method:
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 impact_envelopes = source_video.impacts(detection=False) # returns an MgFigure with the impact envelopes
 impact_detection = source_video.impacts(detection=True, local_mean=0.1, local_maxima=0.15) # returns an MgFigure with the impact detection based on local mean and maxima
 # view results
@@ -218,11 +218,11 @@ With the `history` method you can create video delay: the last n frames overlaid
 | *History video with overlaying frames* |
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
-history = source_video.history(history_length=20) # returns an MgObject with the history video
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+history = source_video.history(history_length=20) # returns an MgVideo with the history video
 # view result
 history.show() # either like this
-source_video.show(key='history') # or like this (referenced from source MgObject)
+source_video.show(key='history') # or like this (referenced from source MgVideo)
 ```
 
 For more information about `history` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_history.md#history_ffmpeg).
@@ -236,11 +236,11 @@ To expressively visualize the trajectory of a moving content in a video, you can
 | *Motion history* |
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motionhistory = source_video.motionvideo().history() # chaining motionvideo into history
 # view result
 motionhistory.show() # either like this
-source_video.show(key='motionhistory') # or like this (referenced from source MgObject)
+source_video.show(key='motionhistory') # or like this (referenced from source MgVideo)
 ```
 
 ## Average
@@ -248,11 +248,11 @@ source_video.show(key='motionhistory') # or like this (referenced from source Mg
 You can also summarize the content of a video by showing the average of all frames in a single image.
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 average = source_video.average() # average image (returns an MgImage)
 # view result
 average.show() # either like this
-source_video.show(key='average') # or like this (referenced from source MgObject)
+source_video.show(key='average') # or like this (referenced from source MgVideo)
 ```
 
 For more information about `average` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_average.md#mg_average_image).
@@ -267,7 +267,7 @@ Motion average is - like motion history - is a combination: a `motionvideo` [cha
 |*An average image (upper) and a motion average image (lower) of the same video*|
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motion_average = source_video.motionvideo().average() # motionvideo chained into an average image
 motion_average.show() # view result
 ```
@@ -285,11 +285,11 @@ Sparse optical flow attempts to track a small (sparse) set of points. In `musica
 | *Sparse optical flow* |
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 flow_sparse = source_video.flow.sparse() # sparse optical flow
 # view result
 flow_sparse.show() # either like this
-source_video.show(key='sparse') # or like this (referenced from source MgObject)
+source_video.show(key='sparse') # or like this (referenced from source MgVideo)
 ```
 
 Note that sparse optical flow usually works well with slow and continuous movements, where the points to be tracked are not occluded by other objects throughout the course of motion.
@@ -305,11 +305,11 @@ Where spare optical flow becomes less reliable, *dense optical flow* often yield
 | *Dense optical flow* |
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 flow_dense = source_video.flow.dense() # dense optical flow
 # view result
 flow_dense.show() # either like this
-source_video.show(key='dense') # or like this (referenced from source MgObject)
+source_video.show(key='dense') # or like this (referenced from source MgVideo)
 ```
 
 Sparse optical flow can get confused by too fast movement (ie. too big distance between the locations of a tracked point between two consecutive frames), so it is typically advised not to have a too high `skip` value in the preprocessing stage for it to work properly.
@@ -327,11 +327,11 @@ This module uses a more advanced type of computer vision, that involves a deep n
 | *Pose estimation* |
 
 ```python
-source_video = musicalgestures.MgObject('/path/to/source/video.avi')
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 pose = source_video.pose(downsampling_factor=1, threshold=0.05, model='coco', device='gpu')
 # view result
 flow_dense.show() # either like this
-source_video.show(key='pose') # or like this (referenced from source MgObject)
+source_video.show(key='pose') # or like this (referenced from source MgVideo)
 ```
 
 ### The models
