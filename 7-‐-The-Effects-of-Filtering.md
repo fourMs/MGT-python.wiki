@@ -9,7 +9,7 @@ Finding the right `thresh`old value is crucial for accurate motion extraction. L
 Here is an example of extracting the motion without any threshold. This will result in a result in which much of the background noise will be visible, including traces of keyframes if the video file has been compressed.
 
 ```python
-source = musicalgestures.MgObject('/path/to/source/video.avi', starttime=5, endtime=10, skip=0, contrast=100, brightness=20)
+source = musicalgestures.MgVideo('/path/to/source/video.avi', starttime=5, endtime=10, skip=0, contrast=100, brightness=20)
 motiongrams = source.motiongrams(thresh=0.0)
 ```
 
