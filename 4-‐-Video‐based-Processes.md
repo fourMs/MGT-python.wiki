@@ -203,8 +203,8 @@ Warp audio beats with visual beats (patterns of motion that can be shifted in ti
 To warp audio and visual beats use the `warping_audiovisual_beats` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-audio_file = '/path/to/source/audio.wav'
-warp = source_video.warping_audiovisual_beats(audio_file) # returns an MgVideo with audio and visual beats warped
+source_audio = '/path/to/source/audio.wav'
+warp = source_video.warping_audiovisual_beats(source_audio ) # returns an MgVideo with audio and visual beats warped
 # add directogram separately
 directogram = source_video.directograms()
 source_video.warping_audiovisual_beats(audio_file, data=directogram.data['directogram'])
