@@ -1,18 +1,18 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
-- `motion`: [The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video](#motion).
-- `motionvideo`: [A fast shortcut to only render the *_motion* video](#motionvideo).
-- `motiongrams`: [A fast shortcut to `motion` that only outputs the motiongrams](#motiongrams).
-- `motiondata`: [A shortcut to only output the motion data as a csv file](#motiondata).
-- `motionplots`: [A shortcut to only output the motion plots](#motionplots).
-- `videograms`: [Outputs the videograms](#videograms).
-- `directograms`: [A shortcut to output the directograms](#directograms).
-- `warping_audiovisual_beats`: [A shortcut to warp audio and visual beats](#warping).
-- `impacts`: [A shortcut to output the impact envelopes and impact detection](#impacts).
-- `history`: [Renders a *_history* video by layering the last n frames on the current frame for each frame in the video](#history).
-- `average`: [Renders an *_average* image of all frames in the video](#average).
-- `flow.sparse`: [Renders a *_sparse* optical flow video](#flowsparse).
-- `flow.dense`: [Renders a *_dense* optical flow video](#flowdense).
-- `pose`: [Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file](#pose).
+- [`motion`](#motion): The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
+- [`motionvideo`](#motionvideo): A fast shortcut to only render the *_motion* video.
+- [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
+- [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
+- [`motionplots`](#motionplots): A shortcut to only output the motion plots.
+- [`videograms`](#videograms): Outputs the videograms.
+- [`directograms`](#directograms): A shortcut to output the directograms.
+- [`warping_audiovisual_beats`](#warping): A shortcut to warp audio and visual beats.
+- [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
+- [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
+- [`average`](#average): Renders an *_average* image of all frames in the video.
+- [`flow.sparse`](#flowsparse): Renders a *_sparse* optical flow video.
+- [`flow.dense`](#flowdense): Renders a *_dense* optical flow video.
+- [`pose`](#pose): Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 
 ## The workflow: Classes, methods, results
 The above mentioned tools are in fact all class methods of the `MgVideo` class. The usual workflow with MGT is to
