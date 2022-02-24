@@ -198,7 +198,7 @@ Warp audio beats with visual beats (patterns of motion that can be shifted in ti
 
 |![A warp curve.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/warp_curve.png)|
 |:-:|
-|*Warp curve of audio and visual beats (source Abe Davis [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf))*|
+|*Warp curve of audio and visual beats (source [Abe Davis Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf))*|
 
 To warp audio and visual beats use the `warping_audiovisual_beats` method:
 ```python
