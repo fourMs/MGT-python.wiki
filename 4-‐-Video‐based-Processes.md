@@ -1,18 +1,18 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
 - `motion`: [The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video](#motion).
 - `motionvideo`: [A fast shortcut to only render the *_motion* video](#motionvideo).
-- `motiongrams`: A fast shortcut to `motion` that only outputs the motiongrams.
-- `motiondata`: A shortcut to only output the motion data as a csv file.
-- `motionplots`: A shortcut to only output the motion plots.
-- `videograms`: Outputs the videograms.
-- `directograms`: A shortcut to output the directograms.
+- `motiongrams`: [A fast shortcut to `motion` that only outputs the motiongrams](#motiongrams).
+- `motiondata`: [A shortcut to only output the motion data as a csv file](#motiondata).
+- `motionplots`: [A shortcut to only output the motion plots](#motionplots).
+- `videograms`: [Outputs the videograms](#videograms).
+- `directograms`: [A shortcut to output the directograms)(#directograms).
 - `warping_audiovisual_beats`: [A shortcut to warp audio and visual beats](#warping).
-- `impacts`: A shortcut to output the impact envelopes and impact detection.
-- `history`: Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
-- `average`: Renders an *_average* image of all frames in the video.
-- `flow.sparse`: Renders a *_sparse* optical flow video.
-- `flow.dense`: Renders a *_dense* optical flow video.
-- `pose`: Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
+- `impacts`: [A shortcut to output the impact envelopes and impact detection](#impacts).
+- `history`: [Renders a *_history* video by layering the last n frames on the current frame for each frame in the video](#history).
+- `average`: [Renders an *_average* image of all frames in the video](#average).
+- `flow.sparse`: [Renders a *_sparse* optical flow video](#flowsparse).
+- `flow.dense`: [Renders a *_dense* optical flow video](#flowdense).
+- `pose`: [Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file](#pose).
 
 ## The workflow: Classes, methods, results
 The above mentioned tools are in fact all class methods of the `MgVideo` class. The usual workflow with MGT is to
@@ -62,7 +62,7 @@ Note that `motionvideo` is considerably faster than `motion`. This is because we
 
 For more information about `motionvideo` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionvideo).
 
-### Motiongrams
+### <a name="motiongrams"></a>Motiongrams
 
 While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
 
@@ -94,7 +94,7 @@ motiongrams[1].show() # show vertical motiongram
 
 For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motiongrams).
 
-### Motion Data
+### <a name="motiondata"></a>Motion Data
 
 The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion for every frame in the source video. An example output would be something like this:
 
@@ -129,7 +129,7 @@ motiondata = source_video.motiondata() # this renders only the motion data, retu
 
 For more information about `motiondata` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motiondata).
 
-### Motion Plots
+### <a name="motionplots"></a>Motion Plots
 
 Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data): the centroid and quantity of motion.
 
@@ -149,7 +149,7 @@ source_video.show(key='plot') # or from source MgVideo
 
 For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionplots).
 
-## Videograms
+## <a name="videograms"></a>Videograms
 
 Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams) except that the process is called on the *source video* instead of the motion video. Thus videograms do *not* remove the static (non-moving) parts of the video frames. In many cases videograms can be equally informative as motiongrams, and can offer a useful complementary image that shows a more complete overview of the whole scene.
 
@@ -173,7 +173,7 @@ source_video.show(key='mgy') # view vertical videogram
 
 For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_videograms.md#videograms_ffmpeg).
 
-## Directograms
+## <a name="directograms"></a>Directograms
 
 Directograms are useful to factor motion into different angles allowing to calculate per-direction deceleration as an analogue for spectral flux. As an example, directograms can be compared to spectrograms with the angles replacing the frequencies, and the magnitude of motion replacing the frequency strength. As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), each column of a directogram is computed as the weighted histogram of angles for the [optical flow](https://en.wikipedia.org/wiki/Optical_flow) field of an input frame. 
 
@@ -214,7 +214,7 @@ source_video.show(key='warping') # or like this (referenced from source MgVideo)
 ```
 For more information about `warping_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_warping.md#mg_warping_audiovisual_beats)
 
-## Impacts (envelopes and detection)
+## <a name="impacts"></a>Impacts (envelopes and detection)
 
 Impacts or impact envelopes are visual analogue for an audio onset envelope. They are computed by summing over positive magnitudes of a [directogram](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#directograms) to compute deceleration, by applying a median filter to account for duplicated frames and removing outliers that may indicate transitions. To detect discrete impacts, we can calculate the local mean and local maxima using two short windows (0.1 and 0.15-second window) in order to define impacts as local maxima that are above their local mean by at least 10% of the envelope's global maximum.
 
@@ -236,7 +236,7 @@ impact_detection.show() # view impact envelopes with impact detection
 ```
 For more information about `impacts` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_impacts.md#mg_impacts)
 
-## History
+## <a name="history"></a>History
 
 With the `history` method you can create video delay: the last n frames overlaid on top of the current one. You can optionally set the `history_length` parameter to the number of past frames you want to see on the current frame (ie. the length of the delay).
 
@@ -270,7 +270,7 @@ motionhistory.show() # either like this
 source_video.show(key='motionhistory') # or like this (referenced from source MgVideo)
 ```
 
-## Average
+## <a name="average"></a>Average
 
 You can also summarize the content of a video by showing the average of all frames in a single image.
 
@@ -303,7 +303,7 @@ motion_average.show() # view result
 
 It is also possible to track the direction certain points - or all points - move in a video, this is called [optical flow](https://en.wikipedia.org/wiki/Optical_flow).
 
-### Sparse Optical Flow
+### <a name="flowsparse"></a>Sparse Optical Flow
 
 Sparse optical flow attempts to track a small (sparse) set of points. In `musicalgestures` the `flow.sparse` method will additionally visualize the tracking with an overlay of dots and lines drawing the trajectory of the chosen points as they move in the video.
 
@@ -323,7 +323,7 @@ Note that sparse optical flow usually works well with slow and continuous moveme
 
 For more information about `flow.sparse` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_flow.md#flowsparse).
 
-### Dense Optical Flow
+### <a name="flowdense"></a>Dense Optical Flow
 
 Where spare optical flow becomes less reliable, *dense optical flow* often yields more robust results. In dense optical flow the analysis attempts to track the movement of each pixel (or more precisely groups of pixels), color-coding them with a unique color for each unique direction.
 
@@ -345,7 +345,7 @@ Dense optical flow on the other hand has issues with very slow movement, which s
 
 For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_flow.md#flowdense).
 
-## Pose
+## <a name="pose"></a>Pose
 
 This module uses a more advanced type of computer vision, that involves a deep neural network trained by a huge dataset of images of people (courtesy of [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)!) and tries to estimate their skeleton by tracking a set of "keypoints", which are joints on the body - for example "Head", "Left Shoulder", "Right Knee", etc. After the module runs you can take a look at the *_pose.csv* dataset, that contains the normalized XY pixel coordinates of each keypoint, and you can visualize the result with drawing a skeleton overlay over your video. You can choose from three trained models: the BODY_25 model, the MPI, and the COCO models. The module also supports GPU-acceleration, so if you have compiled openCV with CuDNN support, you can make the - otherwise rather slow - inference process run over 10 times faster!
 
