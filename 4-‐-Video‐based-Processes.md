@@ -1,12 +1,12 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
-- `motion`: The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
-- `motionvideo`: A fast shortcut to only render the *_motion* video.
+- `motion`: [The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video](#motion).
+- `motionvideo`: [A fast shortcut to only render the *_motion* video](#motionvideo).
 - `motiongrams`: A fast shortcut to `motion` that only outputs the motiongrams.
 - `motiondata`: A shortcut to only output the motion data as a csv file.
 - `motionplots`: A shortcut to only output the motion plots.
 - `videograms`: Outputs the videograms.
 - `directograms`: A shortcut to output the directograms.
-- `warping_audiovisual_beats`: A shortcut to warp audio and visual beats [link](#warping).
+- `warping_audiovisual_beats`: [A shortcut to warp audio and visual beats](#warping).
 - `impacts`: A shortcut to output the impact envelopes and impact detection.
 - `history`: Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - `average`: Renders an *_average* image of all frames in the video.
@@ -20,7 +20,7 @@ The above mentioned tools are in fact all class methods of the `MgVideo` class. 
 2. Apply an analysis/visualization process on the video by called some method on the `MgVideo` (as in `my_mg_object.some_process()`)
 3. Use the results of the process (view the rendered video or image, plot the analysis, reuse result in another process)
 
-## Motion analysis
+## <a name="motion"></a>Motion analysis
 
 By calling the `motion` method, we will generate a number of files from the input video, in the same location as the source file.
 
@@ -33,7 +33,7 @@ These include:
 
 For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motion).
 
-### Motion Video
+### <a name="motionvideo"></a>Motion Video
 
 The video output of `motion` is meant to separate the movement from a static background. It is based on a widespread video analysis technique called "frame difference". Here we create a motion image by calculating the absolute pixel difference between subsequent frames in the video file:
 
