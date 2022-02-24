@@ -5,7 +5,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - `motiondata`: [A shortcut to only output the motion data as a csv file](#motiondata).
 - `motionplots`: [A shortcut to only output the motion plots](#motionplots).
 - `videograms`: [Outputs the videograms](#videograms).
-- `directograms`: [A shortcut to output the directograms)(#directograms).
+- `directograms`: [A shortcut to output the directograms](#directograms).
 - `warping_audiovisual_beats`: [A shortcut to warp audio and visual beats](#warping).
 - `impacts`: [A shortcut to output the impact envelopes and impact detection](#impacts).
 - `history`: [Renders a *_history* video by layering the last n frames on the current frame for each frame in the video](#history).
