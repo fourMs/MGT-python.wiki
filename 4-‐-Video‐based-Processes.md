@@ -204,8 +204,8 @@ To warp audio and visual beats use the `warping_audiovisual_beats` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 source_audio = '/path/to/source/audio.wav'
-warp = source_video.warping_audiovisual_beats(source_audio ) # returns an MgVideo with audio and visual beats warped
-# posibble to add directogram separately
+warp = source_video.warping_audiovisual_beats(source_audio) # returns an MgVideo with audio and visual beats warped
+# or compute and embed directogram separately
 directogram = source_video.directograms()
 source_video.warping_audiovisual_beats(audio_file, data=directogram.data['directogram'])
 # view result
