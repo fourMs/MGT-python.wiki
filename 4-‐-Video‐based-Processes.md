@@ -6,7 +6,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
 - [`videograms`](#videograms): Outputs the videograms.
 - [`directograms`](#directograms): A shortcut to output the directograms.
-- [`warping_audiovisual_beats`](#warping): A shortcut to warp audio and visual beats.
+- [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
 - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - [`average`](#average): Renders an *_average* image of all frames in the video.
@@ -192,7 +192,7 @@ directograms.show() # view directograms
 ```
 For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_directograms.md#mg_directograms)
 
-## <a name="warping"></a>Warping audio and visual beats
+## <a name="warp"></a>Warp audio and visual beats
 
 In order to warp audio beats with visual beats, visual beats are extracted by computing a [directogram](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#directograms) which factors the magnitude of motion in the video into different angles. This allows to identify patterns of motion that can be shifted in time to control visual rhythm.  As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), visual beats can be temporally aligned with audio beats, and create the appearance of dance. The relationship between audio and visual beats provides a starting point from which it is possible to derive visual analogues for other rhythmic concepts, including onset strength and tempo. 
 
@@ -200,20 +200,20 @@ In order to warp audio beats with visual beats, visual beats are extracted by co
 |:-:|
 |*Warp curve of audio and visual beats (source: [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf))*|
 
-To warp audio and visual beats use the `warping_audiovisual_beats` method:
+To warp audio and visual beats use the `warp_audiovisual_beats` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 source_audio = '/path/to/source/audio.wav'
-warp = source_video.warping_audiovisual_beats(source_audio) # returns an MgVideo with audio and visual beats warped
+warp = source_video.warp_audiovisual_beats(source_audio) # returns an MgVideo with audio and visual beats warped
 # view result
 warp.show() # either like this
-source_video.show(key='warping') # or like this (referenced from source MgVideo)
+source_video.show(key='warp') # or like this (referenced from source MgVideo)
 
 # possible to compute and embed directogram separately
 directogram = source_video.directograms()
-source_video.warping_audiovisual_beats(audio_file, data=directogram.data['directogram'])
+source_video.warp_audiovisual_beats(audio_file, data=directogram.data['directogram'])
 ```
-For more information about `warping_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_warping.md#mg_warping_audiovisual_beats)
+For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_warping.md#mg_warp_audiovisual_beats)
 
 ## <a name="impacts"></a>Impacts (envelopes and detection)
 
