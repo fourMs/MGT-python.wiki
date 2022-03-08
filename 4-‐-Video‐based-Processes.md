@@ -213,7 +213,7 @@ source_video.show(key='warp') # or like this (referenced from source MgVideo)
 directogram = source_video.directograms()
 source_video.warp_audiovisual_beats(audio_file, data=directogram.data['directogram'])
 ```
-For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_warping.md#mg_warp_audiovisual_beats)
+For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_warp.md#mg_warp_audiovisual_beats)
 
 ## <a name="impacts"></a>Impacts (envelopes and detection)
 
