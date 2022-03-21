@@ -8,6 +8,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`directograms`](#directograms): A shortcut to output the directograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
 - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
+- [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - [`average`](#average): Renders an *_average* image of all frames in the video.
 - [`flow.sparse`](#flowsparse): Renders a *_sparse* optical flow video.
@@ -236,6 +237,35 @@ impact_envelopes.show() # view impact envelopes
 impact_detection.show() # view impact envelopes with impact detection
 ```
 For more information about `impacts` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_impacts.md#mg_impacts)
+
+## <a name="blur"></a>Blur Faces
+
+The `blur_faces` function is a useful tool to create an automatic anonymization of faces in videos. The included face detection system is based on CenterFace ([code](https://github.com/Star-Clouds/centerface), [paper](https://arxiv.org/abs/1911.03599)), a deep neural network optimized for fast but reliable detection of human faces in photos. The network was trained on the [WIDER FACE](http://shuoyang1213.me/WIDERFACE/) dataset, which contains annotated photos showing faces in a wide variety of scales, poses and occlusions.
+
+Although the face detector is originally intended to be used for normal 2D images, `blur_faces` can also use it to detect faces in video data by analyzing each video frame independently. This works by first detecting all human faces in each video frame and then applying an anonymization filter (blurring, black rectangles or images) on each detected face region.
+
+Credits: `centerface.onnx` (original) and `centerface.py` are based on [github.com/Star-Clouds/centerface](https://github.com/Star-Clouds/centerface) (revision [8c39a49](https://github.com/Star-Clouds/CenterFace/tree/8c39a497afb78fb2c064eb84bf010c273bb7d3ce)), released under [MIT license](https://github.com/Star-Clouds/CenterFace/blob/36afed/LICENSE).
+
+|![Blur faces.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/blur_faces.gif)|
+|:-:|
+|*Blurring faces with a strong gaussian blurring filter type in ellipse mode.*|
+
+To create them use the `blur_faces` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+blur = source_video.blur_faces() # returns an MgVideo with anonymization of faces in videos
+# view result
+blur.show() # either like this
+source_video.show(key='blur') # or like this (referenced from source MgVideo)
+
+# possible to mask faces using an image
+source_image = '/path/to/source/image.jpg'
+source_video.blur_faces(mask='image', mask_image=source_image)
+
+# possible to get a list of integers with the scaled coordinates of the face masks (x1, y1, x2, y2) for each frame
+coordinates, blur = source_video.blur_faces(coordinates=True) 
+```
+For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_blurfaces.md#mg_blurfaces)
 
 ## <a name="history"></a>History
 
