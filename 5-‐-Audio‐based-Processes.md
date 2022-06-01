@@ -15,7 +15,7 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video
 waveform = source_video.audio.waveform() # returns and MgFigure
 ```
 
-For more information about `audio.waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiowaveform).
+For more information about `audio.waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiowaveform).
 
 There is also an equivalent *function* that you can use: `mg_audio_waveform`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
@@ -24,7 +24,7 @@ from musicalgestures._audio import mg_audio_waveform # import function
 waveform = mg_audio_waveform('/path/to/source/audio.mp3') # returns and MgFigure
 ```
 
-For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_waveform).
+For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_waveform).
 
 ## Spectrograms
 
@@ -41,7 +41,7 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video
 spectrogram = source_video.audio.spectrogram() # returns and MgFigure
 ```
 
-For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiospectrogram).
+For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiospectrogram).
 
 There is also an equivalent *function* that you can use: `mg_audio_spectrogram`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
@@ -50,7 +50,7 @@ from musicalgestures._audio import mg_audio_spectrogram # import function
 spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3') # returns and MgFigure
 ```
 
-For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_spectrogram).
+For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_spectrogram).
 
 ## Tempograms
 
@@ -69,7 +69,7 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video
 tempogram = source_video.audio.tempogram() # returns and MgFigure
 ```
 
-For more information about `audio.tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiotempogram).
+For more information about `audio.tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiotempogram).
 
 There is also an equivalent *function* that you can use: `mg_audio_tempogram`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
@@ -78,7 +78,7 @@ from musicalgestures._audio import mg_audio_tempogram # import function
 tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigure
 ```
 
-For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_tempogram).
+For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_tempogram).
 
 ## Descriptors
 
@@ -102,7 +102,7 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video
 descriptors = source_video.audio.descriptors() # returns and MgFigure
 ```
 
-For more information about `audio.descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#audiodescriptors).
+For more information about `audio.descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiodescriptors).
 
 There is also an equivalent *function* that you can use: `mg_audio_descriptors`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
@@ -111,4 +111,4 @@ from musicalgestures._audio import mg_audio_descriptors # import function
 descriptors = mg_audio_descriptors('/path/to/source/audio.mp3') # returns and MgFigure
 ```
 
-For more information about `mg_audio_descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_audio.md#mg_audio_descriptors).
+For more information about `mg_audio_descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_descriptors).
