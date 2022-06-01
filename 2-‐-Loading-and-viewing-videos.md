@@ -32,4 +32,4 @@ source_video.motionvideo(thresh=0.15) # here we render a new motion video with a
 source_video.show(key='motion') # shows the _new_ motion video
 ```
 
-For more information about `show` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_show.py#L15).
+For more information about `show` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_show.md#show).
