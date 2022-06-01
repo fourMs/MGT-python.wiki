@@ -59,7 +59,7 @@ By default the `motion` method also generates horizontal and vertical motiongram
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motion_video = source_video.motionvideo() # only renders the video (faster!)
 ```
-Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use [and FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
+Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use a [FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
 
 For more information about `motionvideo` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionvideo).
 
