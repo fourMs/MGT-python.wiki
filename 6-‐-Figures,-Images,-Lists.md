@@ -15,11 +15,11 @@ descriptors = source_video.audio.descriptors(title='My Video - Spectral Descript
 ## Helper classes: MgFigure, MgImage, and MgList
 
 When we work with video files in `musicalgestures` we almost always use `MgVideo`s, [preprocess](https://github.com/fourMs/MGT-python/wiki/3-%E2%80%90-Preprocessing) the videos via the objects' arguments and apply further [processes](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes) via class methods.
-We use similar helper classes for working with [Matplotlib](https://matplotlib.org/) figures, and image files. [MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) is our way to make matplotlib figures reusable and modular, and [MgImage](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgimage) serves a similar purpose when it comes to images. Additionally, we also have our extended `list` implementation with [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist) that replicates more-or-less the same functionality as normal Python lists, but with some methods that make it easy to [stack MgFigures, MgImages, or MgLists of these](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists#combining-figures-and-images).
+We use similar helper classes for working with [Matplotlib](https://matplotlib.org/) figures, and image files. [MgFigure](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgfigure) is our way to make matplotlib figures reusable and modular, and [MgImage](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgimage) serves a similar purpose when it comes to images. Additionally, we also have our extended `list` implementation with [MgList](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_mglist.md#mglist) that replicates more-or-less the same functionality as normal Python lists, but with some methods that make it easy to [stack MgFigures, MgImages, or MgLists of these](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists#combining-figures-and-images).
 
 ### MgFigure
 
-[MgFigure](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgfigure) offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. It implements the `show` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object.
+[MgFigure](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgfigure) offers an organized, comfortable way to represent the type of the figure and its data, so that we can reuse it in other figures. It implements the `show` method which is used across the `musicalgestures` package to show the content of an object. In the case of `MgFigure` this will show the internal `matplotlib.pyplot.figure` object.
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # source video as an MgVideo
@@ -55,7 +55,7 @@ Another attribute of `MgFigure` is called `layers`. We will get back to this [in
 
 ### MgImage
 
-[MgImage](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#mgimage) is a simple class that takes a `filename` (path) on initialization, and implements the `show` method that is used across `musicalgestures`.
+[MgImage](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgimage) is a simple class that takes a `filename` (path) on initialization, and implements the `show` method that is used across `musicalgestures`.
 
 ```python
 img = MgImage('path/to/the/image.png') # create an MgImage object
@@ -69,7 +69,7 @@ print(img.fex) # .png
 
 ### MgList
 
-Another versatile tool in our hands is [MgList](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_mglist.md#mglist). It works more-or-less as an ordinary list, and it is specifically designed for working with objects of the `musicalgestures` package. Here is an example how to use it:
+Another versatile tool in our hands is [MgList](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_mglist.md#mglist). It works more-or-less as an ordinary list, and it is specifically designed for working with objects of the `musicalgestures` package. Here is an example how to use it:
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
