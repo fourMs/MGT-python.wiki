@@ -419,4 +419,4 @@ I `save_data=True` (which is the default option), then `pose` will also render a
 
 Bear in mind that the list of keypoints depends on the model you use (currently: MPI or COCO). If a point's confidence fell under the defined `threshold` on any given frame, its normalized coordinates will be (0, 0).
 
-For more info about `pose` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_pose.md).
+For more info about `pose` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_pose.md#pose).
