@@ -1,6 +1,6 @@
 ## MgVideo
 
-To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/MODULES.md). Below we show how you can get started.
+To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). Below we show how you can get started.
 
 ## Loading a video
 
@@ -32,4 +32,4 @@ source_video.motionvideo(thresh=0.15) # here we render a new motion video with a
 source_video.show(key='motion') # shows the _new_ motion video
 ```
 
-For more information about `show` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_show.md#show).
+For more information about `show` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_show.py#L15).
