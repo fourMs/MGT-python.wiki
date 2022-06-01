@@ -32,7 +32,7 @@ These include:
 - *<input_filename>_motion_com_qom.png*: An image file with plots of centroid and quantity of motion
 - *<input_filename>_motion_csv*: A text file containing time, quantity of motion, and centroid for each frame in the video
 
-For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motion).
+For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motion).
 
 ### <a name="motionvideo"></a>Motion Video
 
@@ -61,7 +61,7 @@ motion_video = source_video.motionvideo() # only renders the video (faster!)
 ```
 Note that `motionvideo` is considerably faster than `motion`. This is because we don't need to analyze the motion in the frames, so we can use [and FFmpeg-based function](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_utils.md#motionvideo_ffmpeg) as a backend to quickly render the motion video. In `motion` we need to iterate through the video frames in Python (using the OpenCV backend) to analyze them, which is considerably slower.
 
-For more information about `motionvideo` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionvideo).
+For more information about `motionvideo` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionvideo).
 
 ### <a name="motiongrams"></a>Motiongrams
 
@@ -93,7 +93,7 @@ motiongrams[0].show() # show horizontal motiongram
 motiongrams[1].show() # show vertical motiongram
 ```
 
-For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motiongrams).
+For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiongrams).
 
 ### <a name="motiondata"></a>Motion Data
 
@@ -128,7 +128,7 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motiondata = source_video.motiondata() # this renders only the motion data, returns the path to the rendered data file
 ```
 
-For more information about `motiondata` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motiondata).
+For more information about `motiondata` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiondata).
 
 ### <a name="motionplots"></a>Motion Plots
 
@@ -148,7 +148,7 @@ motionplots.show() # directly from variable
 source_video.show(key='plot') # or from source MgVideo
 ```
 
-For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_motionvideo.md#mg_motionplots).
+For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionplots).
 
 ## <a name="videograms"></a>Videograms
 
@@ -172,7 +172,7 @@ source_video.show(key='mgx') # view horizontal videogram
 source_video.show(key='mgy') # view vertical videogram
 ```
 
-For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_videograms.md#videograms_ffmpeg).
+For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_videograms.md#videograms_ffmpeg).
 
 ## <a name="directograms"></a>Directograms
 
@@ -191,7 +191,7 @@ directograms.data['directogram']
 # view results
 directograms.show() # view directograms
 ```
-For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_directograms.md#mg_directograms)
+For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_directograms.md#mg_directograms)
 
 ## <a name="warp"></a>Warp audio and visual beats
 
@@ -214,7 +214,7 @@ source_video.show(key='warp') # or like this (referenced from source MgVideo)
 directogram = source_video.directograms()
 source_video.warp_audiovisual_beats(audio_file, data=directogram.data['directogram'])
 ```
-For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_warp.md#mg_warp_audiovisual_beats)
+For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_warp.md#mg_warp_audiovisual_beats)
 
 ## <a name="impacts"></a>Impacts (envelopes and detection)
 
@@ -236,7 +236,7 @@ impact_envelopes.data['impact envelopes']
 impact_envelopes.show() # view impact envelopes
 impact_detection.show() # view impact envelopes with impact detection
 ```
-For more information about `impacts` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_impacts.md#mg_impacts)
+For more information about `impacts` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_impacts.md#mg_impacts)
 
 ## <a name="blur"></a>Blur Faces
 
@@ -265,7 +265,7 @@ source_video.blur_faces(mask='image', mask_image=source_image)
 # possible to get a list of integers with the scaled coordinates of the face masks (x1, y1, x2, y2) for each frame
 coordinates, blur = source_video.blur_faces(coordinates=True) 
 ```
-For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_blurfaces.md#mg_blurfaces)
+For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
 
 ## <a name="history"></a>History
 
@@ -283,7 +283,7 @@ history.show() # either like this
 source_video.show(key='history') # or like this (referenced from source MgVideo)
 ```
 
-For more information about `history` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_history.md#history_ffmpeg).
+For more information about `history` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_history.md#history_ffmpeg).
 
 ### Motion History
 
@@ -313,7 +313,7 @@ average.show() # either like this
 source_video.show(key='average') # or like this (referenced from source MgVideo)
 ```
 
-For more information about `average` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_average.md#mg_average_image).
+For more information about `average` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_average.md#mg_average_image).
 
 ### Motion Average
 
@@ -352,7 +352,7 @@ source_video.show(key='sparse') # or like this (referenced from source MgVideo)
 
 Note that sparse optical flow usually works well with slow and continuous movements, where the points to be tracked are not occluded by other objects throughout the course of motion.
 
-For more information about `flow.sparse` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_flow.md#flowsparse).
+For more information about `flow.sparse` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowsparse).
 
 ### <a name="flowdense"></a>Dense Optical Flow
 
@@ -374,7 +374,7 @@ Sparse optical flow can get confused by too fast movement (ie. too big distance 
 Dense optical flow on the other hand has issues with very slow movement, which sometimes gets below the threshold of what is considered 'a movement' resulting in a blinking video, where the more-or-less idle moments are rendered completely black. If your source video contains such moments, you can try setting `skip_empty=True`, which will discard all the (completely) black frames, eliminating the blinking. 
 
 
-For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_flow.md#flowdense).
+For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense).
 
 ## <a name="pose"></a>Pose
 
@@ -419,4 +419,4 @@ I `save_data=True` (which is the default option), then `pose` will also render a
 
 Bear in mind that the list of keypoints depends on the model you use (currently: MPI or COCO). If a point's confidence fell under the defined `threshold` on any given frame, its normalized coordinates will be (0, 0).
 
-For more info about `pose` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_pose.md).
+For more info about `pose` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_pose.md).
