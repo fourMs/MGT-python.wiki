@@ -263,8 +263,8 @@ source_video.show(key='blur') # or like this (referenced from source MgVideo)
 source_image = '/path/to/source/image.jpg'
 source_video.blur_faces(mask='image', mask_image=source_image)
 
-# possible to get a list of integers with the scaled coordinates of the face masks (x1, y1, x2, y2) for each frame
-coordinates, blur = source_video.blur_faces(coordinates=True) 
+# possible to save the scaled coordinates of the face mask (x1, y1, x2, y2) for each frame in different file formats
+blur, data = source_video.blur_faces(save_data=True, data_format='csv') 
 ```
 For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
 
