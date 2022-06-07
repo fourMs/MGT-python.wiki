@@ -57,7 +57,7 @@ auto_cropped.show()
 ### Manual Cropping
 
 ```python
-manual_cropped = musicalgestures.MgVideo('/path/to/video.avi', crop='manual') # crop manually by selecting the desired area in the cropping window
+manual_cropped = musicalgestures.MgVideo('/path/to/video.avi', crop='manual') # crop manually by selecting the desired area with the mouse and press "c" to crop or "r" to reset the window
 manual_cropped.show()
 ```
 
