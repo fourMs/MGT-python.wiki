@@ -268,6 +268,24 @@ coordinates, blur = source_video.blur_faces(coordinates=True)
 ```
 For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
 
+## <a name="grid"></a>Grid-based video preview
+
+The `grid` function is a useful tool to generate frame strip video preview using ffmpeg. This basically makes it possible to create a screenshot every `nth_frame`. Several grid parameters can be adjusted such as the frame height, the number of columns and rows, and the padding and margin. 
+
+| ![Grid-based video preview](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/grid_example.png) |
+| :-: |
+| *Grid-based video preview* |
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+video_grid = source_video.grid(nth_frame=10, height=300, rows=3, cols=3) # returns an MgImage with the frame strip video preview
+# view result
+video_grid.show() # either like this
+video_grid.show(mode='notebook') # or like this (in a jupyter notebook)
+```
+
+For more information about `grid` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_grid.md#grid).
+
 ## <a name="history"></a>History
 
 With the `history` method you can create video delay: the last n frames overlaid on top of the current one. You can optionally set the `history_length` parameter to the number of past frames you want to see on the current frame (ie. the length of the delay).
