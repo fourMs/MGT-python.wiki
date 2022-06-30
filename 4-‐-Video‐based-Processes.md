@@ -133,7 +133,7 @@ For more information about `motiondata` visit the [documentation](https://github
 
 ### <a name="motionplots"></a>Motion Plots
 
-Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data): the centroid and quantity of motion.
+Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data): the centroid, area and quantity of motion.
 
 | ![A motion plot](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion-plot-example.png) |
 | :-: |
