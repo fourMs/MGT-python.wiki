@@ -98,20 +98,20 @@ For more information about `motiongrams` visit the [documentation](https://githu
 
 ### <a name="motiondata"></a>Motion Data
 
-The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion for every frame in the source video. An example output would be something like this:
+The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion and area of motion for every frame in the source video. An example output would be something like this:
 
-| Time	| Qom	| ComX	| ComY |
-| :-: |:-:| :-:| :-:|
-| 0	| 40594	| 0.396997518399388	| 0.569179633120802 | 
-| 40	| 39526	| 0.414295487840433	| 0.567740902338451 |
-| 80	| 44931	| 0.411038460030247	| 0.572944284375055 |
-| 120	| 92115	| 0.442461771388249	| 0.579858356037211 |
-| 160	| 100738	| 0.449691337453403	| 0.586273213994621 |
-| 200	| 100569	| 0.431265652011483	| 0.597146585703134 |
+| Time	| Qom	| ComX	| ComY | AomX1 | AomY1 | AomX2 | AomY2 |
+| :-:| :-:| :-:| :-:| :-:| :-:| :-:| :-:|
+| 0	| 10    | 0.42297297297297315	| 0.5036290322580644  | 0.3938223938223938  | 0.5241935483870968 | 0.42857142857142855 | 0.5604838709677419 |
+| 40	| 6     | 0.4182754182754183	| 0.34375             | 0.4015444015444015  | 0.6391129032258065 | 0.4362934362934363  | 0.6754032258064516 |
+| 80	| 0     | 0.0           	| 1.0                 | 0.4015444015444015  | 0.6391129032258065 | 0.4362934362934363  | 0.6754032258064516 |
+| 120	| 4	| 0.4276061776061776	| 0.464717741935484   | 0.4111969111969112  | 0.5181451612903226 | 0.44594594594594594 | 0.5544354838709677 |
+| 160	| 0     | 0.0           	| 1.0                 | 0.4111969111969112  | 0.5181451612903226 | 0.44594594594594594 | 0.5544354838709677 |
+| 200	| 31    | 0.44663096275999503	| 0.04090790842872012 | 0.42857142857142855 | 0.9395161290322581 | 0.4671814671814672  | 0.9818548387096774 |
 
-In this table every row corresponds to a frame in the video. The first column shows the time in milliseconds. (In the above example you can deduce that the video is was FPS since 1000 / 25 = 40.) The second column contains the quantity of motion (QoM), which is the sum of active pixels in the image. The two next columns include the x and y values for the centroid of motion. This data is also exported in a [plot format](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-plots).
+In this table every row corresponds to a frame in the video. The first column shows the time in milliseconds (in the above example you can deduce that the video FPS is 40 since 200 / 5 = 40). The second column contains the quantity of motion (QoM), which is the sum of active pixels in the image. The two next columns include the x and y values for the centroid of motion and the four last columns include the coordinates (x1, y1, x2, y2) of the bounding rectangle delimiting the area of motion (AoM). This data is also exported in a [plot format](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-plots).
 
-The broad field of computer vision is concerned with extracting useful information from video recordings. Some basic motion features that are commonly used in music research are derived directly from the motion image. Since the motion image only shows pixels that have changed between the two last frames in a video sequence, the sum of all these individual pixels' values will give an estimate of the quantity of motion (QoM). Calculating the QoM for each frame will give a numeric series that can be plotted and used as an indicator of the activity.
+The broad field of computer vision is concerned with extracting useful information from video recordings. Some basic motion features that are commonly used in music research are derived directly from the motion image. Since the motion image only shows pixels that have changed between the two last frames in a video sequence, the sum of all these individual pixels' values will give an estimate of the QoM. Calculating the QoM for each frame will give a numeric series that can be plotted and used as an indicator of the activity.
 
 | ![A plot of the quantity of motion for a 5-minute long dance sequence. The grey line is a plot of the tracked data, and the black line is a filtered version of the same data set.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/quantity-of-motion_640.jpg) |
 | :-: |
