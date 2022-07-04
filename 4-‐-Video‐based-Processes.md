@@ -272,7 +272,7 @@ For more information about `blur_faces` visit the [documentation](https://github
 
 The `grid` function is a useful tool to generate frame strip video preview based on the number of frames in the video using ffmpeg. Several grid parameters can be adjusted such as the frame height, the number of columns and rows, and the padding and margin. 
 
-| ![Grid-based video preview](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/grid_example.png) |
+| ![Grid-based video preview](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/videogrid_example.png) |
 | :-: |
 | *Grid-based video preview* |
 
