@@ -270,7 +270,7 @@ For more information about `blur_faces` visit the [documentation](https://github
 
 ## <a name="grid"></a>Grid-based video preview
 
-The `grid` function is a useful tool to generate frame strip video preview using ffmpeg. This basically makes it possible to create a screenshot every `nth_frame`. Several grid parameters can be adjusted such as the frame height, the number of columns and rows, and the padding and margin. 
+The `grid` function is a useful tool to generate frame strip video preview based on the number of frames in the video using ffmpeg. Several grid parameters can be adjusted such as the frame height, the number of columns and rows, and the padding and margin. 
 
 | ![Grid-based video preview](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/grid_example.png) |
 | :-: |
@@ -278,7 +278,7 @@ The `grid` function is a useful tool to generate frame strip video preview using
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-video_grid = source_video.grid(nth_frame=10, height=300, rows=3, cols=3) # returns an MgImage with the frame strip video preview
+video_grid = source_video.grid(height=300, rows=3, cols=3) # returns an MgImage with the frame strip video preview
 # view result
 video_grid.show() # either like this
 video_grid.show(mode='notebook') # or like this (in a jupyter notebook)
