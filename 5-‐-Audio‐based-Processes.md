@@ -13,6 +13,9 @@ Here is how you can use the `audio.waveform` *method* of `MgVideo`:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 waveform = source_video.audio.waveform() # returns and MgFigure
+
+# Possible to plot raw content
+waveform = source_video.audio.waveform(raw=True)
 ```
 
 For more information about `audio.waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiowaveform).
@@ -22,6 +25,9 @@ There is also an equivalent *function* that you can use: `mg_audio_waveform`. Si
 ```python
 from musicalgestures._audio import mg_audio_waveform # import function
 waveform = mg_audio_waveform('/path/to/source/audio.mp3') # returns and MgFigure
+
+# Possible to plot raw content
+waveform = mg_audio_waveform('/path/to/source/audio.mp3', raw=True)
 ```
 
 For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_waveform).
@@ -39,6 +45,9 @@ Here is how you can use the `audio.spectrogram` *method* of `MgVideo`:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 spectrogram = source_video.audio.spectrogram() # returns and MgFigure
+
+# Possible to plot raw content
+spectrogram = source_video.audio.spectrogram (raw=True)
 ```
 
 For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiospectrogram).
@@ -48,6 +57,9 @@ There is also an equivalent *function* that you can use: `mg_audio_spectrogram`.
 ```python
 from musicalgestures._audio import mg_audio_spectrogram # import function
 spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3') # returns and MgFigure
+
+# Possible to plot raw content
+spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3', raw=True)
 ```
 
 For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_spectrogram).
