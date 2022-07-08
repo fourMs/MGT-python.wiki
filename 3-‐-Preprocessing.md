@@ -4,7 +4,7 @@ There are six types of preprocessing steps (listed in order of execution):
 - [`trimming`](#trimming): Trim contents of the video based on `starttime` and `endtime`.
 - [`skipping`](#skipping): Skip every n frames, where n is determined by `skip`.
 - [`rotating`](#rotating): Rotate the video by an angle determined by `rotate`.
-- [`contrast and brightness`](#adjusting): Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
+- [`contrast/brightness`](#adjusting): Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
 - [`cropping`](#cropping): Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
 - [`grayscale`](#grayscale): Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
 
@@ -82,9 +82,9 @@ source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo ob
 source_video.info() # default video metadata
 
 # Get audio metadata
-source_video.info("audio")
+source_video.info('audio')
 # Get format metadata
-source_video.info("format")
+source_video.info('format')
 ```
 
 
