@@ -1,14 +1,18 @@
 It is often useful to prepare your videos before analysis. Maybe you don't want to work on the entire video, or you want to compensate for a slightly tilted camera, perhaps improve contrast or something else. You can do these right when you load your video in an `MgVideo`.
 There are six types of preprocessing steps (listed in order of execution):
 
-- `trim`: Trim contents of the video based on `starttime` and `endtime`.
-- `skip`: Skip every n frames, where n is determined by `skip`.
-- `rotate`: Rotate the video by an angle determined by `rotate`.
-- `cb`: Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
-- `crop`: Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
-- `grayscale`: Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
+- `[trimming](#trimming)`: Trim contents of the video based on `starttime` and `endtime`.
+- `[skipping](#skipping)`: Skip every n frames, where n is determined by `skip`.
+- `[rotating](#rotating)`: Rotate the video by an angle determined by `rotate`.
+- `[contrast and brightness](#adjusting)`: Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
+- `[cropping](#cropping)`: Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
+- `[grayscale](#grayscale)`: Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
 
-## Trimming
+Moreover, you can retireve technical metadata of your video (or audio) in case you need it for some specific adjustments.
+- `[info](#info)`: Get technical metadata from video, audio and format.
+
+
+## <a name="trimming"></a>Trimming
 You can trim the duration of the video like this:
 ```python
 # the numbers used for starttime and endtime represent time from the video's timeline in seconds
@@ -16,14 +20,14 @@ trimmed = musicalgestures.MgVideo('/path/to/video.avi', starttime=5, endtime=15)
 trimmed.show() # view the result
 ```
 
-## Skipping
+## <a name="skipping"></a>Skipping
 In order to save time, skipping every other frame, or more, in the analysis can give you a faster analysis while still getting an idea of the motion. You can for example set this by adding `skip=2`, to skip two frames before including a frame in the analysis, then skipping two again.
 ```python
 shrunken = musicalgestures.MgVideo('/path/to/video.avi', skip=2)
 shrunken.show() # view the result
 ```
 
-## Rotating
+## <a name="rotating"></a>Rotating
 
 Sometimes source videos are recorded with a slightly off horizon, or with the camera mounted sideways, therefore it is desirable to rotate the video by a few (or more) degrees. We can do this by simply specifying the angle we want to rotate with for the `rotate` parameter of our MgVideo:
 ```python
@@ -35,7 +39,7 @@ rotated_a_bit = musicalgestures.MgVideo('/path/to/video.avi', rotate=5.31)
 rotated_a_bit.show()
 ```
 
-## Adjusting contrast and brightness
+## <a name="adjusting"></a>Adjusting contrast and brightness
 
 During preprocessing you can also add (or remove) some contrast and brightness of your video.
 ```python
@@ -43,7 +47,7 @@ brighter = musicalgestures.MgVideo('/path/to/video.avi', contrast=100, brightnes
 brighter.show()
 ```
 
-## Cropping
+## <a name="cropping"></a>Cropping
 
 If the video frame has big areas with no motion occurring, a lot of time could be saved if only the area with motion was used in the analysis. One useful tool developed for the pre-analysis is the crop = 'auto' input, which automatically finds the area with significant motion in the input video. The movement occurring has to be above a low threshold, as to not include irrelevant background motion from shadows, dust etc. Another mode is crop = 'manual', where you can manually mark a rectangle around your area of interest.
 
@@ -61,7 +65,7 @@ manual_cropped = musicalgestures.MgVideo('/path/to/video.avi', crop='manual') # 
 manual_cropped.show()
 ```
 
-## Grayscale mode
+## <a name="grayscale"></a>Grayscale mode
 
 At the final preprocessing stage we can also choose to convert the video to grayscale with specifying `color=False` (by default `color=True`). This will not only result in a grayscale version of our source video, but also informs all future processes to work in grayscale mode. The technical benefit of this can be slightly shorter processing times at most processes, since in grayscale mode we process a single color channel per frame (instead of three channels).
 
@@ -69,6 +73,20 @@ At the final preprocessing stage we can also choose to convert the video to gray
 gray = musicalgestures.MgVideo('/path/to/video.avi', color=False) # convert to grayscale
 gray.show()
 ```
+## <a name="info"></a>Info
+
+In order to adjust or preprocess the video you might need some technical metadata. Three different types of metadata are available such as the video, audio and format (by default `type='video`). For example, it is often useful to get the duration of the video file before trimming it.
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo object
+source_video.info() # default video metadata
+
+# Get audio metadata
+source_video.info("audio")
+# Get format metadata
+source_video.info("format")
+```
+
 
 ## Summary of preprocessing modules
 As we have seen, we can optionally apply six types of preprocessing to the video we load into our MgVideo, they are (in order of execution):
