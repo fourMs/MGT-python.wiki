@@ -1,15 +1,15 @@
 It is often useful to prepare your videos before analysis. Maybe you don't want to work on the entire video, or you want to compensate for a slightly tilted camera, perhaps improve contrast or something else. You can do these right when you load your video in an `MgVideo`.
 There are six types of preprocessing steps (listed in order of execution):
 
-- `[trimming](#trimming)`: Trim contents of the video based on `starttime` and `endtime`.
-- `[skipping](#skipping)`: Skip every n frames, where n is determined by `skip`.
-- `[rotating](#rotating)`: Rotate the video by an angle determined by `rotate`.
-- `[contrast and brightness](#adjusting)`: Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
-- `[cropping](#cropping)`: Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
-- `[grayscale](#grayscale)`: Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
+- [`trimming`](#trimming): Trim contents of the video based on `starttime` and `endtime`.
+- [`skipping`](#skipping): Skip every n frames, where n is determined by `skip`.
+- [`rotating`](#rotating): Rotate the video by an angle determined by `rotate`.
+- [`contrast and brightness`](#adjusting): Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
+- [`cropping`](#cropping): Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
+- [`grayscale`](#grayscale): Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
 
 Moreover, you can retireve technical metadata of your video (or audio) in case you need it for some specific adjustments.
-- `[info](#info)`: Get technical metadata from video, audio and format.
+- [`info`](#info): Get technical metadata from video, audio and format.
 
 
 ## <a name="trimming"></a>Trimming
