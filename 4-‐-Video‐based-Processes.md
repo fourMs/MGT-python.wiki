@@ -269,9 +269,13 @@ source_video.blur_faces(mask='image', mask_image=source_image)
 # possible to save the scaled coordinates of the face mask (time (ms), x1, y1, x2, y2) for each frame with their respective timestamps
 blur, data = source_video.blur_faces(save_data=True, data_format='csv') # file formats available: csv, tsv and txt
 ```
-- **Motion face heatmap** 
+- **Heatmap of face detection** 
 
 Furthermore, it is also possible to use the `blur_faces` function for rendering heatmap of face detection. This is done by converting the centroid of each detected faces in each video frame and converting the data to a heatmap visualization. Moreover, smoothness and pixel resolution of the heatmap image can be adjusted with the parameters `neighbours` and `resolution`. 
+
+|![Heatmap of face detection](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/heatmap_faces.png)|
+|:-:|
+|*Heatmap visualization of the centroid of the detected faces.*|
 
 To create heatmap of face detection, set the parameter `draw_heatmap` to `True`:
 ```python
