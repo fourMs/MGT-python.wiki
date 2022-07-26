@@ -275,12 +275,12 @@ Furthermore, it is also possible to use the `blur_faces` function for rendering 
 
 |![Heatmap of face detection](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/heatmap_faces.png)|
 |:-:|
-|*Heatmap visualization of the centroid of the detected faces.*|
+|*Heatmap visualization of the centroid of detected faces.*|
 
 To create heatmap of face detection, set the parameter `draw_heatmap` to `True`:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-blur = source_video.blur_faces(draw_heatmap=True, neighbours=64, resolution=500, save_data=False) # returns an MgImage with heatmap of face detection
+blur = source_video.blur_faces(draw_heatmap=True, neighbours=128, resolution=500, save_data=False) # returns an MgImage with heatmap of face detection
 # view result
 blur.show()
 ```
