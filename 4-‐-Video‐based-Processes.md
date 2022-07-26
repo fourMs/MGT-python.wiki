@@ -9,7 +9,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
 - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
-    - ['heatmap of face detection']:
+    - ['draw_heatmap'](#heatmap): An additional parameter to the [`blur_faces`](#blur) function to visualize heatmap of face detection.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - [`average`](#average): Renders an *_average* image of all frames in the video.
@@ -270,7 +270,7 @@ source_video.blur_faces(mask='image', mask_image=source_image)
 # possible to save the scaled coordinates of the face mask (time (ms), x1, y1, x2, y2) for each frame with their respective timestamps
 blur, data = source_video.blur_faces(save_data=True, data_format='csv') # file formats available: csv, tsv and txt
 ```
-- **Heatmap of face detection** 
+- <a name="heatmap"></a><b>Heatmap of face detection</b> 
 
 Furthermore, it is also possible to use the `blur_faces` function for rendering heatmap of face detection. This is done by converting the centroid of each detected faces in each video frame and converting the data to a heatmap visualization. Moreover, smoothness and pixel resolution of the heatmap image can be adjusted with the parameters `neighbours` and `resolution`. 
 
