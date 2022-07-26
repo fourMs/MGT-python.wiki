@@ -246,7 +246,7 @@ For more information about `impacts` visit the [documentation](https://github.co
 
 The `blur_faces` function is a useful tool to create an automatic anonymization of faces in videos. The included face detection system is based on CenterFace ([code](https://github.com/Star-Clouds/centerface), [paper](https://arxiv.org/abs/1911.03599)), a deep neural network optimized for fast but reliable detection of human faces in photos. The network was trained on the [WIDER FACE](http://shuoyang1213.me/WIDERFACE/) dataset, which contains annotated photos showing faces in a wide variety of scales, poses and occlusions.
 
-Although the face detector is originally intended to be used for normal 2D images, `blur_faces` can also use it to detect faces in video data by analyzing each video frame independently. This works by first detecting all human faces in each video frame and then applying an anonymization filter (blurring, black rectangles or images) on each detected face region.
+Although the face detector is originally intended to be used for normal 2D images, `blur_faces` can also be used to detect faces in video data by analyzing each video frame independently. This works by first detecting all human faces in each video frame and then applying an anonymization filter (blurring, black rectangles or images) on each detected face region.
 
 Credits: `centerface.onnx` (original) and `centerface.py` are based on [github.com/Star-Clouds/centerface](https://github.com/Star-Clouds/centerface) (revision [8c39a49](https://github.com/Star-Clouds/CenterFace/tree/8c39a497afb78fb2c064eb84bf010c273bb7d3ce)), released under [MIT license](https://github.com/Star-Clouds/CenterFace/blob/36afed/LICENSE).
 
@@ -270,6 +270,18 @@ source_video.blur_faces(mask='image', mask_image=source_image)
 blur, data = source_video.blur_faces(save_data=True, data_format='csv') # file formats available: csv, tsv and txt
 ```
 For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
+
+### Motion face heatmap 
+
+Furthermore, it is also possible to use the `blur_faces` function for rendering heatmap of face detection. This is done by converting the centroid of each detected faces in each video frame and converting the data to a heatmap visualization. Moreover, pixel resolution and smoothness of the heatmap image can be adjusted with the parameters `resolution` and `neighbours`. 
+
+To create heatmap visualizations, set the parameter `draw_heatmap` to `True`:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+blur = source_video.blur_faces(draw_heatmap=True, neighbours=64, resolution=500, save_data=False) # returns an MgImage with heatmap of face detection
+# view result
+blur.show()
+```
 
 ## <a name="grid"></a>Grid-based video preview
 
