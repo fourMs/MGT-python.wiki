@@ -269,11 +269,11 @@ source_video.blur_faces(mask='image', mask_image=source_image)
 # possible to save the scaled coordinates of the face mask (time (ms), x1, y1, x2, y2) for each frame with their respective timestamps
 blur, data = source_video.blur_faces(save_data=True, data_format='csv') # file formats available: csv, tsv and txt
 ```
-- ### Motion face heatmap 
+- **Motion face heatmap** 
 
-Furthermore, it is also possible to use the `blur_faces` function for rendering heatmap of face detection. This is done by converting the centroid of each detected faces in each video frame and converting the data to a heatmap visualization. Moreover, pixel resolution and smoothness of the heatmap image can be adjusted with the parameters `resolution` and `neighbours`. 
+Furthermore, it is also possible to use the `blur_faces` function for rendering heatmap of face detection. This is done by converting the centroid of each detected faces in each video frame and converting the data to a heatmap visualization. Moreover, smoothness and pixel resolution of the heatmap image can be adjusted with the parameters `neighbours` and `resolution`. 
 
-To create heatmap visualizations, set the parameter `draw_heatmap` to `True`:
+To create heatmap of face detection, set the parameter `draw_heatmap` to `True`:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 blur = source_video.blur_faces(draw_heatmap=True, neighbours=64, resolution=500, save_data=False) # returns an MgImage with heatmap of face detection
