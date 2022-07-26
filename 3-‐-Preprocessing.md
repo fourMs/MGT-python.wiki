@@ -3,6 +3,7 @@ There are six types of preprocessing steps (listed in order of execution):
 
 - [`trimming`](#trimming): Trim contents of the video based on `starttime` and `endtime`.
 - [`skipping`](#skipping): Skip every n frames, where n is determined by `skip`.
+- [`fixing`](#fixing): Specify a fixed target number of frames to extract from the video. 
 - [`rotating`](#rotating): Rotate the video by an angle determined by `rotate`.
 - [`contrast/brightness`](#adjusting): Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
 - [`cropping`](#cropping): Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
@@ -25,6 +26,14 @@ In order to save time, skipping every other frame, or more, in the analysis can 
 ```python
 shrunken = musicalgestures.MgVideo('/path/to/video.avi', skip=2)
 shrunken.show() # view the result
+```
+
+## <a name="fixing"></a>Fixing
+In order to batch processing long video files, and files of different duration, fixing a fixed target number of frames to extract can give you a faster analysis while still getting an idea of the motion. You can for example set this by adding `frames=1000`, to find the skip-frame number that would result in the total number of output frames to be less than 1000 files.
+
+```python
+fixed = musicalgestures.MgVideo('/path/to/video.avi', fixed=1000)
+fixed.show() # view the result
 ```
 
 ## <a name="rotating"></a>Rotating
