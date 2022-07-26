@@ -9,7 +9,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
 - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
-    - `draw_heatmap`: An additional parameter to the [`blur_faces`](#blur) function to visualize heatmap of face detection.
+    - [`draw_heatmap`}(#heatmap): An additional parameter to the [`blur_faces`](#blur) function to visualize heatmap of face detection.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - [`average`](#average): Renders an *_average* image of all frames in the video.
