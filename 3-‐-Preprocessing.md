@@ -3,7 +3,7 @@ There are six types of preprocessing steps (listed in order of execution):
 
 - [`trimming`](#trimming): Trim contents of the video based on `starttime` and `endtime`.
 - [`skipping`](#skipping): Skip every n frames, where n is determined by `skip`.
-- [`fixing`](#fixing): Specify a fixed target number of frames to extract from the video. 
+- [`fixing`](#fixing): Specify a fixed target number `frames` to extract from the video. 
 - [`rotating`](#rotating): Rotate the video by an angle determined by `rotate`.
 - [`contrast/brightness`](#adjusting): Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
 - [`cropping`](#cropping): Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
