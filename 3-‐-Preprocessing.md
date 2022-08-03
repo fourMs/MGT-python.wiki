@@ -29,11 +29,15 @@ shrunken.show() # view the result
 ```
 
 ## <a name="fixing"></a>Fixing
-In order to batch processing long video files, and files of different duration, fixing a fixed target number of frames to extract can give you a faster analysis while still getting an idea of the motion. You can for example set this by adding `frames=1000`, to find the skip-frame number that would result in the total number of output frames equal to that specified in the parameter.
+In order to batch processing long video files, and files of different duration, fixing a fixed target number of frames to extract can give you a faster analysis while still getting an idea of the motion. You can for example set this by adding `frames=1000`, to find the skip-frame number that would result in the total number of output frames equal to that specified in the parameter. It is also possible to extract only the keyframes of the video file by setting the parameter to `frames=-1`. 
 
 ```python
 fixed = musicalgestures.MgVideo('/path/to/video.avi', frames=1000)
 fixed.show() # view the result
+
+# Extracting only keyframes
+keyframes = musicalgestures.MgVideo('/path/to/video.avi', frames=-1)
+keyframes.show() # view the result
 ```
 
 ## <a name="rotating"></a>Rotating
