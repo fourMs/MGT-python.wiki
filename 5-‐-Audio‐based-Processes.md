@@ -47,7 +47,7 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video
 spectrogram = source_video.audio.spectrogram() # returns and MgFigure
 
 # Possible to plot raw content
-spectrogram = source_video.audio.spectrogram (raw=True)
+spectrogram = source_video.audio.spectrogram(raw=True)
 ```
 
 For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiospectrogram).
