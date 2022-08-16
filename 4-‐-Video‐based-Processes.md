@@ -140,7 +140,7 @@ Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/
 | :-: |
 | *A motion plot* |
 
-As the motiongrams and motion data, by default the plots are also rendered alongside the motion video when the `motion` method is called. The shortcut to *only* get the motion plots is `motionplots`. The motion plots can also be rendered together with [audio descriptors](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#descriptors) in order to see possible correlations in the data.
+As the motiongrams and motion data, by default the plots are also rendered alongside the motion video when the `motion` method is called. The shortcut to *only* get the motion plots is `motionplots`. The motion plots can also be rendered together with [`audio descriptors`](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#descriptors)`=True` in order to see possible correlations in the data.
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
