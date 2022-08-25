@@ -4,7 +4,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
 - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
 - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
-- [`ssm`](#ssm): A shortcut to compute the self-similarity matrices (SSMs) of motiongrams.
+- [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
 - [`videograms`](#videograms): Outputs the videograms.
 - [`directograms`](#directograms): A shortcut to output the directograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
@@ -155,6 +155,14 @@ motionplots = source_video.motionplots(audio_descriptors=True)
 ```
 
 For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionplots).
+
+### <a name="ssm"></a>Motion SSM
+
+In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. Moreover, SSMs can also be computed on different input features such as 'spectrogram', 'chromagram' and 'tempogram'. More information [here]().
+
+| ![A motion SSM](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
+| :-: |
+| *A motion SSM* |
 
 ## <a name="videograms"></a>Videograms
 
