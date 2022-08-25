@@ -144,12 +144,12 @@ Moreover, SSMs can also be computed on `motiongrams` input features. More inform
 To create them use the `ssm` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-chromassm = source_video.ssm(features='chromagram') # returns an MgImage with the chromagram SSM
+chromassm = source_video.ssm(features='chromagram', cmap='magma', norm=2) # returns an MgImage with the chromagram SSM
 # view results
 chromassm.show() # view chromagram SSM
 # or get it from the source MgVideo
 source_video.show(key='ssm') 
 
-# possible to change colormap for better visualizations
-spectrossm = source_video.ssm(features='spectrogram', cmap='viridis')
+# possible to change audio descriptors features
+spectrossm = source_video.ssm(features='spectrogram')
 ```
