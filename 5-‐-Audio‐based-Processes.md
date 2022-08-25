@@ -137,7 +137,7 @@ In order to look for audio descriptors periodicities, it is possible to compute 
 
 Moreover, SSMs can also be computed on `motiongrams` input features. More information [here](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#ssm).
 
-| ![Self-Similarity Matrix of a chromgram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
+| ![Self-Similarity Matrix of a chromgram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/chroma_ssm.png) |
 | :-: |
 | *Self-Similarity Matrix of a chromagram* |
 
