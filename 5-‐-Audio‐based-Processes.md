@@ -4,6 +4,7 @@ The Musical Gestures Toolbox offers several tools to analyze the audio track of 
 - [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.
 - [`tempogram`](#tempogram): A shortcut to plot a tempogram.
 - [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
+- [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of audio descriptors.
 
 ## <a name="waveform"></a>Waveforms
 
@@ -129,3 +130,26 @@ descriptors = mg_audio_descriptors('/path/to/source/audio.mp3') # returns and Mg
 ```
 
 For more information about `mg_audio_descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_descriptors).
+
+## <a name="ssm"></a>Descriptors SSM
+
+In order to look for audio descriptors periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `spectrogram`, `chromagram` or `tempogram` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
+
+Moreover, SSMs can also be computed on `motiongrams` input features. More information [here](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#ssm).
+
+| ![Self-Similarity Matrix of a chromgram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
+| :-: |
+| *Self-Similarity Matrix of a chromagram* |
+
+To create them use the `ssm` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+chromassm = source_video.ssm(features='chromagram') # returns an MgImage with the chromagram SSM
+# view results
+chromassm.show() # view chromagram SSM
+# or get it from the source MgVideo
+source_video.show(key='ssm') 
+
+# possible to change colormap for better visualizations
+spectrossm = source_video.ssm(features='spectrogram', cmap='viridis')
+```
