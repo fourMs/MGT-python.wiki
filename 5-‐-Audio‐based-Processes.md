@@ -1,6 +1,11 @@
 The Musical Gestures Toolbox offers several tools to analyze the audio track of videos or audio files. These are implemented both as class methods for `MgVideo` and standalone functions. At their core they use the `librosa` package for audio analysis and the `matplotlib` package for showing the analysis as figures, which you can also save as images (*.png* files). In order to make working with these figures simpler and more flexible we use our own `MgFigure` class as a data structure. To find out how you can combine several `MgFigure`-s visit [Figures, Images, Lists](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists).
 
-## Waveforms
+- [`waveform`](#waveform): A shortcut to plot a waveform.
+- [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.
+- [`tempogram`](#tempogram): A shortcut to plot a tempogram.
+- [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
+
+## <a name="waveform"></a>Waveforms
 
 A [waveform](https://en.wikipedia.org/wiki/Waveform) is a plot of audio samples (y axis) against time (x axis). It can provide a basic description of the audio content.
 
@@ -32,7 +37,7 @@ waveform = mg_audio_waveform('/path/to/source/audio.mp3', raw=True)
 
 For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_waveform).
 
-## Spectrograms
+## <a name="spectrogram"></a>Spectrograms
 
 A [spectrogram](https://en.wikipedia.org/wiki/Spectrogram) is a plot of frequency spectrum (y axis) against time (x axis). It can provide a much more descriptive representation of audio content than a waveform (which is in a way the sum of all frequencies with respect to their phases). 
 
@@ -64,7 +69,7 @@ spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3', raw=True)
 
 For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_spectrogram).
 
-## Tempograms
+## <a name="tempogram"></a>Tempograms
 
 Tempograms attempt to use the same technique (called [Fast Fourier Transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform)) as spectrograms to estimate musical tempo of the audio. In `tempogram` we analyze the onsets and their strengths throughout the audio track, and then estimate the global tempo based on those.
 
@@ -92,7 +97,7 @@ tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigu
 
 For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_tempogram).
 
-## Descriptors
+## <a name="descriptors"></a>Descriptors
 
 Additionally to spectrograms and tempogams you can also get a collection of audio descriptors via `descriptors`. This collection includes:
 - RMS energy,
