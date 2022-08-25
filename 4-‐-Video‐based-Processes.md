@@ -4,6 +4,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
 - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
 - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
+- [`ssm`](#ssm): A shortcut to compute the self-similarity matrices (SSMs) of motiongrams.
 - [`videograms`](#videograms): Outputs the videograms.
 - [`directograms`](#directograms): A shortcut to output the directograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
