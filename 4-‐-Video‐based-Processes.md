@@ -160,7 +160,7 @@ For more information about `motionplots` visit the [documentation](https://githu
 
 In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
 
-Moreover, SSMs can also be computed on different input features such as `spectrogram`, `chromagram` and `tempogram`. More information [here]().
+Moreover, SSMs can also be computed on different input features such as `spectrogram`, `chromagram` and `tempogram`. More information [here](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#ssm).
 
 | ![Self-Similarity Matrix of a horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
 | :-: |
