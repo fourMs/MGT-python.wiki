@@ -1,9 +1,9 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
 - [`motion`](#motion): The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
-- [`motionvideo`](#motionvideo): A fast shortcut to only render the *_motion* video.
-- [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
-- [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
-- [`motionplots`](#motionplots): A shortcut to only output the motion plots.
+    - [`motionvideo`](#motionvideo): A fast shortcut to only render the *_motion* video.
+    - [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
+    - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
+    - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
 - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
 - [`videograms`](#videograms): Outputs the videograms.
 - [`directograms`](#directograms): A shortcut to output the directograms.
