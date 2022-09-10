@@ -98,6 +98,30 @@ motiongrams[1].show() # show vertical motiongram
 
 For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiongrams).
 
+### <a name="ssm"></a>Motion SSM
+
+In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
+
+Moreover, SSMs can also be computed on other input features such as the `spectrogram`, `chromagram` or `tempogram`. More information [here](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#ssm).
+
+| ![Self-Similarity Matrix of a horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
+| :-: |
+| *Self-Similarity Matrix of a horizontal motiongram* |
+
+To create them use the `ssm` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+motionssm = source_video.ssm(features='motiongrams') # returns an MgList with the motion SSMs as MgImages
+# view results
+motionssm.show() # view both SSMs
+motionssm[0].show() # view horizontal motiongram SSM
+motionssm[1].show() # view vertical motiongram SSM
+# or get them from the source MgVideo
+source_video.show(key='ssm') # view both SSMs
+
+# possible to change colormap and normalization for better visualizations
+motionssm = source_video.ssm(features='motiongrams', cmap='viridis', norm=2)
+```
 ### <a name="motiondata"></a>Motion Data
 
 The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion and area of motion for every frame in the source video. An example output would be something like this:
@@ -155,31 +179,6 @@ motionplots = source_video.motionplots(audio_descriptors=True)
 ```
 
 For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionplots).
-
-### <a name="ssm"></a>Motion SSM
-
-In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
-
-Moreover, SSMs can also be computed on other input features such as the `spectrogram`, `chromagram` or `tempogram`. More information [here](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#ssm).
-
-| ![Self-Similarity Matrix of a horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
-| :-: |
-| *Self-Similarity Matrix of a horizontal motiongram* |
-
-To create them use the `ssm` method:
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-motionssm = source_video.ssm(features='motiongrams') # returns an MgList with the motion SSMs as MgImages
-# view results
-motionssm.show() # view both SSMs
-motionssm[0].show() # view horizontal motiongram SSM
-motionssm[1].show() # view vertical motiongram SSM
-# or get them from the source MgVideo
-source_video.show(key='ssm') # view both SSMs
-
-# possible to change colormap and normalization for better visualizations
-motionssm = source_video.ssm(features='motiongrams', cmap='viridis', norm=2)
-```
 
 ## <a name="videograms"></a>Videograms
 
