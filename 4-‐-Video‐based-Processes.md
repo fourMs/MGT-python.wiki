@@ -98,7 +98,7 @@ motiongrams[1].show() # show vertical motiongram
 
 For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiongrams).
 
-### <a name="ssm"></a>Motion SSM
+### <a name="ssm"></a>Motiongrams SSM
 
 In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
 
