@@ -3,9 +3,9 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
     - [`motionvideo`](#motionvideo): A fast shortcut to only render the *_motion* video.
     - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
     - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
-- [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
+- [`motiongrams`](#motiongrams): A shortcut to output the motiongrams.
     - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
-- [`videograms`](#videograms): Outputs the videograms.
+- [`videograms`](#videograms): A shortcut to output the videograms.
 - [`directograms`](#directograms): A shortcut to output the directograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
 - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
