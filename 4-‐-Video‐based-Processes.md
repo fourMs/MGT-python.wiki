@@ -122,6 +122,8 @@ source_video.show(key='ssm') # view both SSMs
 # possible to change colormap and normalization for better visualizations
 motionssm = source_video.ssm(features='motiongrams', cmap='viridis', norm=2)
 ```
+For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
+
 ### <a name="motiondata"></a>Motion Data
 
 The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion and area of motion for every frame in the source video. An example output would be something like this:
