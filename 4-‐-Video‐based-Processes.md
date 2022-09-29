@@ -1,10 +1,10 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
 - [`motion`](#motion): The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
     - [`motionvideo`](#motionvideo): A fast shortcut to only render the *_motion* video.
-    - [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
-        - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
     - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
     - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
+    - [`motiongrams`](#motiongrams): A fast shortcut to `motion` that only outputs the motiongrams.
+        - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
 - [`videograms`](#videograms): Outputs the videograms.
 - [`directograms`](#directograms): A shortcut to output the directograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
@@ -66,64 +66,6 @@ Note that `motionvideo` is considerably faster than `motion`. This is because we
 
 For more information about `motionvideo` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionvideo).
 
-### <a name="motiongrams"></a>Motiongrams
-
-While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
-
-| ![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg) |
-| :-: |
-| *Sketch of the calculation of a motiongram.* |
-
-A motiongram is only a reduced display of a series of motion images, with no analysis being done. It might help to think of the motiongram as a display of a collapsed series of pictures, or “stripes,” where each “stripe” summarizes a whole motion image's content.
-
-Dependent on the video file's frame rate, motiongrams can be created from recordings as short as a few seconds to several hours. Short recordings can follow detailed parts of a body, particularly if there are relevant colors in the image. In contrast, motiongrams of longer recordings will mainly reveal larger sections of motion. Motiongrams work well together with audio spectrograms and other types of temporal displays such as graphs of motion or sound features.
-
-By default the `motion` method also generates both horizontal and vertical motiongrams.
-
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-source_video.motion() # this renders the motiongrams as well
-source_video.show(key='mgx') # show horizontal motiongram
-source_video.show(key='mgy') # show vertical motiongram
-```
-
-There is also a shortcut to *only* render the motiongrams.
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-motiongrams = source_video.motiongrams() # this renders only the motiongrams
-motiongrams.show() # show both motiongrams
-motiongrams[0].show() # show horizontal motiongram
-motiongrams[1].show() # show vertical motiongram
-```
-
-For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiongrams).
-
-### <a name="ssm"></a>Motiongrams SSM
-
-In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
-
-Moreover, SSMs can also be computed on other input features such as the `spectrogram`, `chromagram` or `tempogram`. More information [here](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#ssm).
-
-| ![Self-Similarity Matrix of a horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
-| :-: |
-| *Self-Similarity Matrix of a horizontal motiongram* |
-
-To create them use the `ssm` method:
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-motionssm = source_video.ssm(features='motiongrams') # returns an MgList with the motion SSMs as MgImages
-# view results
-motionssm.show() # view both SSMs
-motionssm[0].show() # view horizontal motiongram SSM
-motionssm[1].show() # view vertical motiongram SSM
-# or get them from the source MgVideo
-source_video.show(key='ssm') # view both SSMs
-
-# possible to change colormap and normalization for better visualizations
-motionssm = source_video.ssm(features='motiongrams', cmap='viridis', norm=2)
-```
-For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
-
 ### <a name="motiondata"></a>Motion Data
 
 The `motion` function can also generate a text file containing time, quantity of motion, centroid of motion and area of motion for every frame in the source video. An example output would be something like this:
@@ -181,6 +123,64 @@ motionplots = source_video.motionplots(audio_descriptors=True)
 ```
 
 For more information about `motionplots` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motionplots).
+
+### <a name="motiongrams"></a>Motiongrams
+
+While a motion history image may reveal information about a motion sequence's spatial aspects over a fairly short period of time, it is possible to use a motiongram to display longer sequences. This display is created by plotting the normalized mean values of the rows of a series of motion images. The motiongram makes it possible to see both the location and quantity of motion of a video sequence over time and is thus an efficient way of visualizing longer motion sequences.
+
+| ![Sketch of the calculation of a motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motiongram_640.jpg) |
+| :-: |
+| *Sketch of the calculation of a motiongram.* |
+
+A motiongram is only a reduced display of a series of motion images, with no analysis being done. It might help to think of the motiongram as a display of a collapsed series of pictures, or “stripes,” where each “stripe” summarizes a whole motion image's content.
+
+Dependent on the video file's frame rate, motiongrams can be created from recordings as short as a few seconds to several hours. Short recordings can follow detailed parts of a body, particularly if there are relevant colors in the image. In contrast, motiongrams of longer recordings will mainly reveal larger sections of motion. Motiongrams work well together with audio spectrograms and other types of temporal displays such as graphs of motion or sound features.
+
+By default the `motion` method also generates both horizontal and vertical motiongrams.
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+source_video.motion() # this renders the motiongrams as well
+source_video.show(key='mgx') # show horizontal motiongram
+source_video.show(key='mgy') # show vertical motiongram
+```
+
+There is also a shortcut to *only* render the motiongrams.
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+motiongrams = source_video.motiongrams() # this renders only the motiongrams
+motiongrams.show() # show both motiongrams
+motiongrams[0].show() # show horizontal motiongram
+motiongrams[1].show() # show vertical motiongram
+```
+
+For more information about `motiongrams` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiongrams).
+
+### <a name="ssm"></a>Motiongrams SSM
+
+In order to look for motion periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `motiongrams` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
+
+Moreover, SSMs can also be computed on other input features such as the `spectrogram`, `chromagram` or `tempogram`. More information [here](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#ssm).
+
+| ![Self-Similarity Matrix of a horizontal motiongram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_ssm.png) |
+| :-: |
+| *Self-Similarity Matrix of a horizontal motiongram* |
+
+To create them use the `ssm` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+motionssm = source_video.ssm(features='motiongrams') # returns an MgList with the motion SSMs as MgImages
+# view results
+motionssm.show() # view both SSMs
+motionssm[0].show() # view horizontal motiongram SSM
+motionssm[1].show() # view vertical motiongram SSM
+# or get them from the source MgVideo
+source_video.show(key='ssm') # view both SSMs
+
+# possible to change colormap and normalization for better visualizations
+motionssm = source_video.ssm(features='motiongrams', cmap='viridis', norm=2)
+```
+For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
 
 ## <a name="videograms"></a>Videograms
 
