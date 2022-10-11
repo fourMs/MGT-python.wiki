@@ -86,6 +86,17 @@ At the final preprocessing stage we can also choose to convert the video to gray
 gray = musicalgestures.MgVideo('/path/to/video.avi', color=False) # convert to grayscale
 gray.show()
 ```
+
+## Summary of preprocessing modules
+As we have seen, we can optionally apply six types of preprocessing to the video we load into our MgVideo, they are (in order of execution):
+
+- trim: Trim contents of the video based on `starttime` and `endtime`.
+- skip: Skip every n frames, where n is determined by `skip`.
+- rotate: Rotate the video by an angle determined by `rotate`.
+- cb: Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
+- crop: Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
+- grayscale: Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
+
 ## <a name="info"></a>Info
 
 In order to adjust or preprocess the video you might need some technical metadata. Three different types of metadata are available such as the video, audio and format (by default `type='video'`). For example, it is often useful to get the duration of the video file before trimming it.
@@ -99,17 +110,6 @@ source_video.info('audio')
 # Get format metadata
 source_video.info('format')
 ```
-
-
-## Summary of preprocessing modules
-As we have seen, we can optionally apply six types of preprocessing to the video we load into our MgVideo, they are (in order of execution):
-
-- trim: Trim contents of the video based on `starttime` and `endtime`.
-- skip: Skip every n frames, where n is determined by `skip`.
-- rotate: Rotate the video by an angle determined by `rotate`.
-- cb: Adjust contrast and brightness of the video, where `contrast` and `brightness` are the level of adjustment in percentages (meaning `contrast=0` will not apply any change). both values range from `-100` to `100`.
-- crop: Crop frames in video. If `crop='auto'` the module will attempt to find the area of motion, if `crop='manual'` we can draw the cropping rectangle over the first frame.
-- grayscale: Convert the video to grayscale with specifying `color=False`. This will also cause all further processes called on the MgVideo to function in grayscale mode.
 
 ## Keep everything
 Notice that although we can optionally apply up to four preprocessing modules to our source video, normally we only keep the final result. If you would like to keep the results of all modules, set `keep_all=True`.
