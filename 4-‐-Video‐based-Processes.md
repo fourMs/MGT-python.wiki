@@ -105,7 +105,10 @@ The centroid of motion (CoM) and area of motion (AoM) are other basic features t
 By default the `motion` method also generates a csv file with the motion data, alongside the motion video, motiongrams and the motion plot. To *only* render the motion data use the `motiondata` shortcut.
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-motiondata = source_video.motiondata() # this renders only the motion data, returns the path to the rendered data file
+motiondata = source_video.motiondata() # this renders only the motion data for all motion analyses
+
+# You can also render specific motion data
+motion_aom = source_video.motiondata(motion_analysis='aom') # renders only area of motion.
 ```
 
 For more information about `motiondata` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motiondata).
@@ -123,7 +126,10 @@ As the motiongrams and motion data, by default the plots are also rendered along
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 motionplots = source_video.motionplots() # this renders only the motion plots (returns an MgImage)
-# view it
+# You can also render specific motion plot
+motion_aom = source_video.motionplots(motion_analysis='aom') # renders only area of motion.
+
+# View it
 motionplots.show() # directly from variable
 source_video.show(key='plot') # or from source MgVideo
 
