@@ -33,7 +33,7 @@ These include:
 - *<input_filename>_mgx.png*: A horizontal motiongram.
 - *<input_filename>_mgy.png*: A vertical motiongram.
 - *<input_filename>_motionplot.png*: An image file with plots of the desired motion analysis
-- *<input_filename>_motiondata.txt*: A text file containing the desired motion analysis for each frame in the video
+- *<input_filename>_motiondata.csv*: A csv file containing the desired motion analysis for each frame in the video
 
 For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motion).
 
