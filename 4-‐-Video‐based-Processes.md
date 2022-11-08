@@ -35,6 +35,8 @@ These include:
 - *<input_filename>_motionplot.png*: An image file with plots of the desired motion analysis
 - *<input_filename>_motiondata.csv*: A csv file containing the desired motion analysis for each frame in the video
 
+By default, the `motion` method renders all motion analyses available in the toolbox. However, you can also specify a specific motion analysis to render by setting the `motion_analysis` parameter to for example `'AoM` if you wish to only render the area of motion.
+
 For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motion).
 
 ### <a name="motionvideo"></a>Motion Video
