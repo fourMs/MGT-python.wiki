@@ -38,10 +38,10 @@ These include:
 To render a motion analysis using `musicalgestures` consider the following:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load the video
-motion = source_video.motion() # process the video
+motion = source_video.motion() # renders all motion analyses
 
 # If you wish to render specific motion analysis
-motion_aom = source_video.motion(motion_analysis='AoM') # renders the motion analysis for area of motion only. Defaults to 'all'.
+motion_aom = source_video.motion(motion_analysis='AoM') # renders only area of motion.
 ```
 
 For more information about `motion` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md#mg_motion).
