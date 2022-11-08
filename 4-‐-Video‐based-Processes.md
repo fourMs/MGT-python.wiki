@@ -7,9 +7,9 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
         - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
 
 - [`videograms`](#videograms): A shortcut to output the videograms.
-- [`directograms`](#directograms): A shortcut to output the directograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
-- [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
+    - [`directograms`](#directograms): A shortcut to output the directograms.
+    - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
     - [`draw_heatmap`](#heatmap): An additional parameter to visualize heatmap of face detection.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
@@ -207,25 +207,6 @@ source_video.show(key='mgy') # view vertical videogram
 
 For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_videograms.md#videograms_ffmpeg).
 
-## <a name="directograms"></a>Directograms
-
-Directograms are useful to factor motion into different angles allowing to calculate per-direction deceleration as an analogue for spectral flux. As an example, directograms can be compared to spectrograms with the angles replacing the frequencies, and the magnitude of motion replacing the frequency strength. As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), each column of a directogram is computed as the weighted histogram of angles for the [optical flow](https://en.wikipedia.org/wiki/Optical_flow) field of an input frame. 
-
-|![A directogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/directogram.png)|
-| :-: |
-|*Directogram with binary filter type*|
-
-To create them use the `directograms` method:
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-directograms = source_video.directograms() # returns an MgFigure with the directogram as figure
-# access directogram data
-directograms.data['directogram']
-# view results
-directograms.show() # view directograms
-```
-For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_directograms.md#mg_directograms)
-
 ## <a name="warp"></a>Warp audio and visual beats
 
 In order to warp audio beats with visual beats, visual beats are extracted by computing a [directogram](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#directograms) which factors the magnitude of motion in the video into different angles. This allows to identify patterns of motion that can be shifted in time to control visual rhythm.  As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), visual beats can be temporally aligned with audio beats, and create the appearance of dance. The relationship between audio and visual beats provides a starting point from which it is possible to derive visual analogues for other rhythmic concepts, including onset strength and tempo. 
@@ -248,6 +229,26 @@ directogram = source_video.directograms()
 source_video.warp_audiovisual_beats(audio_file, data=directogram.data['directogram'])
 ```
 For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_warp.md#mg_warp_audiovisual_beats)
+
+## <a name="directograms"></a>Directograms
+
+Directograms are useful to factor motion into different angles allowing to calculate per-direction deceleration as an analogue for spectral flux. As an example, directograms can be compared to spectrograms with the angles replacing the frequencies, and the magnitude of motion replacing the frequency strength. As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), each column of a directogram is computed as the weighted histogram of angles for the [optical flow](https://en.wikipedia.org/wiki/Optical_flow) field of an input frame. 
+
+|![A directogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/directogram.png)|
+| :-: |
+|*Directogram with binary filter type*|
+
+To create them use the `directograms` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+directograms = source_video.directograms() # returns an MgFigure with the directogram as figure
+# access directogram data
+directograms.data['directogram']
+# view results
+directograms.show() # view directograms
+```
+For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_directograms.md#mg_directograms)
+
 
 ## <a name="impacts"></a>Impacts (envelopes and detection)
 
