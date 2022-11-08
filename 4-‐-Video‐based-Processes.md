@@ -230,7 +230,7 @@ source_video.warp_audiovisual_beats(audio_file, data=directogram.data['directogr
 ```
 For more information about `warp_audiovisual_beats` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_warp.md#mg_warp_audiovisual_beats)
 
-## <a name="directograms"></a>Directograms
+### <a name="directograms"></a>Directograms
 
 Directograms are useful to factor motion into different angles allowing to calculate per-direction deceleration as an analogue for spectral flux. As an example, directograms can be compared to spectrograms with the angles replacing the frequencies, and the magnitude of motion replacing the frequency strength. As mentioned by Abe Davis on his paper on [Visual Rhythm and Beats](http://www.abedavis.com/files/papers/VisualRhythm_Davis18.pdf), each column of a directogram is computed as the weighted histogram of angles for the [optical flow](https://en.wikipedia.org/wiki/Optical_flow) field of an input frame. 
 
@@ -250,7 +250,7 @@ directograms.show() # view directograms
 For more information about `directograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_directograms.md#mg_directograms)
 
 
-## <a name="impacts"></a>Impacts (envelopes and detection)
+### <a name="impacts"></a>Impacts (envelopes and detection)
 
 Impacts or impact envelopes are visual analogue for an audio onset envelope. They are computed by summing over positive magnitudes of a [directogram](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#directograms) to compute deceleration, by applying a median filter to account for duplicated frames and removing outliers that may indicate transitions. To detect discrete impacts, we can calculate the local mean and local maxima using two short windows (0.1 and 0.15-second window) in order to define impacts as local maxima that are above their local mean by at least 10% of the envelope's global maximum.
 
@@ -299,7 +299,9 @@ source_video.blur_faces(mask='image', mask_image=source_image)
 # possible to save the scaled coordinates of the face mask (time (ms), x1, y1, x2, y2) for each frame with their respective timestamps
 blur, data = source_video.blur_faces(save_data=True, data_format='csv') # file formats available: csv, tsv and txt
 ```
-- <a name="heatmap"></a><b>Heatmap of face detection</b> 
+For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
+
+### <a name="heatmap"></a><b>Heatmap of face detection</b> 
 
 Furthermore, it is also possible to use the `blur_faces` function for rendering heatmap of face detection. This is done by converting the centroid of each detected faces in each video frame and converting the data to a heatmap visualization. Moreover, smoothness and pixel resolution of the heatmap image can be adjusted with the parameters `neighbours` and `resolution`. 
 
@@ -314,7 +316,7 @@ blur = source_video.blur_faces(draw_heatmap=True, neighbours=128, resolution=500
 # view result
 blur.show()
 ```
-For more information about `blur_faces` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
+For more information about `draw_heatmap` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
 
 ## <a name="grid"></a>Grid-based video preview
 
