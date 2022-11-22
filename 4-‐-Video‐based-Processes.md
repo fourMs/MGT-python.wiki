@@ -464,11 +464,11 @@ For more information about `flow.dense` visit the [documentation](https://github
 
 Kinematic complexity might be quantified as the number of alternations between movement accelerations and decelerations, a measure also referred to as motion smoothness ([Balasubramanian et al., 2015](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0010)). Using dense optical flow it is possible to compute the number of velocity peaks per meter (NoP) as an index of motion smoothness velocity. Moreover, velocity can be useful to calculate acceleration of motion as the rate of change of the velocity, as well as entropy of acceleration (also known as [motion entropy](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0095)).
 
-Finding precise angle of view to compute optical flow velocity can be calculated from the camera’s effective focal length. Here is [more information](https://www.drewsilcock.co.uk/meters-per-pixel) on how to calculate it. 
-
 |![Dense optical flow velocity](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/velocity.png)|
 | :-: |
 |*Dense optical flow velocity*|
+
+Finding precise angle of view to compute optical flow velocity can be calculated from the camera’s effective focal length. Here is [more information](https://www.drewsilcock.co.uk/meters-per-pixel) on how to calculate it. 
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
