@@ -471,7 +471,8 @@ Kinematic complexity might be quantified as the number of alternations between m
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 velocity = source_video.flow.dense(velocity=True) # dense optical flow velocity
-# To get accurate velocity measurements, it is possible to enter distance (meters) and angle of view (degrees)
+# To get accurate velocity measurements 
+# It is possible to enter distance (meters) to image (focal length) and angle of view (degrees)
 velocity_per_meters = source_video.flow.dense(velocity=True, distance=3, angle_of_view=60) 
 # view results
 velocity.show() 
