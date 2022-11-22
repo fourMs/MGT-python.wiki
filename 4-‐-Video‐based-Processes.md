@@ -9,7 +9,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
     - [`directograms`](#directograms): A shortcut to output the directograms.
     - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
-    - [`draw_heatmap`](#heatmap): An additional parameter to visualize heatmap of face detection.
+    - [`blur_faces(draw_heatmap=True)`](#heatmap): An additional parameter to visualize heatmap of face detection.
 - [`videograms`](#videograms): A shortcut to output the videograms.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
