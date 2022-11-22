@@ -460,6 +460,25 @@ Dense optical flow on the other hand has issues with very slow movement, which s
 
 For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense).
 
+### <a name="velocity"></a>Dense Optical Flow Velocity
+
+Kinematic complexity might be quantified as the number of alternations between movement accelerations and decelerations, a measure also referred to as motion smoothness ([Balasubramanian et al., 2015](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0010)). Using dense optical flow it is possible to compute the number of velocity peaks per meter (NoP) as an index of motion smoothness velocity.
+
+|![Dense optical flow velocity](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/velocity.png)|
+| :-: |
+|*Dense optical flow velocity*|
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+velocity = source_video.flow.dense(velocity=True) # dense optical flow velocity
+# To get accurate velocity measurements, it is possible to enter distance (meters) and angle of view (degrees)
+velocity_per_meters = source_video.flow.dense(velocity=True, distance=3, angle_of_view=60) 
+# view results
+velocity.show() 
+```
+For more information about `velocity` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense)
+
+
 ## <a name="pose"></a>Pose
 
 This module uses a more advanced type of computer vision, that involves a deep neural network trained by a huge dataset of images of people (courtesy of [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)!) and tries to estimate their skeleton by tracking a set of "keypoints", which are joints on the body - for example "Head", "Left Shoulder", "Right Knee", etc. After the module runs you can take a look at the *_pose.csv* dataset, that contains the normalized XY pixel coordinates of each keypoint, and you can visualize the result with drawing a skeleton overlay over your video. You can choose from three trained models: the BODY_25 model, the MPI, and the COCO models. The module also supports GPU-acceleration, so if you have compiled openCV with CuDNN support, you can make the - otherwise rather slow - inference process run over 10 times faster!
