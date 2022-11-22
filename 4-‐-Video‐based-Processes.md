@@ -16,6 +16,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`average`](#average): Renders an *_average* image of all frames in the video.
 - [`flow.sparse`](#flowsparse): Renders a *_sparse* optical flow video.
 - [`flow.dense`](#flowdense): Renders a *_dense* optical flow video.
+    - [`flow.dense(velocity=True)`](#velocity): Renders a *_dense* optical flow velocity.
 - [`pose`](#pose): Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 
 ## The workflow: Classes, methods, results
