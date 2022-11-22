@@ -474,6 +474,10 @@ velocity = source_video.flow.dense(velocity=True) # dense optical flow velocity
 # To get accurate velocity measurements 
 # It is possible to enter distance (meters) to image (focal length) and angle of view (degrees)
 velocity_per_meters = source_video.flow.dense(velocity=True, distance=3, angle_of_view=60) 
+
+# Also possible to retrieve velocity arrays
+xvel = velocity.data['xvel'] # velocity x-axis
+yvel = velocity.data['yvel'] # velocity y-axis
 ```
 For more information about `velocity` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense)
 
