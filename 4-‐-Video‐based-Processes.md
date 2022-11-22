@@ -478,6 +478,8 @@ velocity_per_meters = source_video.flow.dense(velocity=True, distance=3, angle_o
 # Also possible to retrieve velocity arrays
 xvel = velocity.data['xvel'] # velocity x-axis
 yvel = velocity.data['yvel'] # velocity y-axis
+# Or to plot the results
+velocity.figure
 ```
 For more information about `velocity` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense)
 
