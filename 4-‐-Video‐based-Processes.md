@@ -10,6 +10,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
     - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
     - [`blur_faces(draw_heatmap=True)`](#heatmap): An additional parameter to visualize heatmap of face detection.
+- [`subtract`](#subtract): A shortcut to background subtraction in videos.
 - [`videograms`](#videograms): A shortcut to output the videograms.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
@@ -308,6 +309,30 @@ blur = source_video.blur_faces(draw_heatmap=True, neighbours=128, resolution=500
 blur.show()
 ```
 For more information about `draw_heatmap` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blurfaces.md#mg_blurfaces)
+
+## <a name="subtract"></a>Background Subtraction
+
+The `subtract` function is simple way of doing background subtraction based on on a static image. This uses a video file and an image (.png) and subtract the image for each video frame. The background image can be a still from a video recording (e.g. in the beginning) but if not available, the function can create a background image based on the average image of all the frames contained in the video. The main point is to get a "clean" foreground video useful for further analyses.
+
+|![Background subtraction.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/subtracted.gif)|
+|*Background subtraction of a video*|
+
+To subtract background use the `subtract` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+subtraction = source_video.subtract() # returns an MgVideo with background subtracted on the average of all video frames
+# possible to add a background image and to choose a background color (hex value)
+subtraction = source_video.subtract(bg_img='/path/to/source/image.png', bg_color='#ffffff')
+# possible to set the background subtraction threshold by adjusting the `curves` parameter (range between 0 and 1)
+subtraction = source_video.subtract(bg_img='/path/to/source/image.png', curves=0.3)
+
+# view results
+subtraction.show() # view background subtraction
+# or get them from the source MgVideo
+source_video.show(key='subtract') # view horizontal videogram
+```
+
+For more information about `subtract` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_subtract.md#mg_subtract).
 
 ## <a name="videograms"></a>Videograms
 
