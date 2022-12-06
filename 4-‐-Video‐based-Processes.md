@@ -315,6 +315,7 @@ For more information about `draw_heatmap` visit the [documentation](https://gith
 The `subtract` function is simple way of doing background subtraction based on on a static image. This uses a video file and an image (.png) and subtract the image for each video frame. The background image can be a still from a video recording (e.g. in the beginning) but if not available, the function can create a background image based on the average image of all the frames contained in the video. The main point is to get a "clean" foreground video useful for further analyses.
 
 |![Background subtraction.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/subtracted.gif)|
+|:-:|
 |*Background subtraction of a video*|
 
 To subtract background use the `subtract` method:
