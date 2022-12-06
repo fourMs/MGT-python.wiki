@@ -330,7 +330,7 @@ subtraction = source_video.subtract(bg_img='/path/to/source/image.png', curves=0
 # view results
 subtraction.show() # view background subtraction
 # or get them from the source MgVideo
-source_video.show(key='subtract') # view horizontal videogram
+source_video.show(key='subtract') 
 ```
 
 For more information about `subtract` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_subtract.md#mg_subtract).
