@@ -99,7 +99,7 @@ As we have seen, we can optionally apply six types of preprocessing to the video
 
 ## <a name="info"></a>Info
 
-In order to adjust or preprocess the video you might need some technical metadata. Three different types of metadata are available such as the video, audio and format (by default `type='video'`). For example, it is often useful to get the duration of the video file before trimming it.
+In order to adjust or preprocess the video you might need some technical metadata. Three different types of metadata are available such as the `video`, `audio` and `format` (by default `type='video'`). For example, it is often useful to get the duration of the video file before trimming it.
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo object
