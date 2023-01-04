@@ -5,13 +5,13 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
     - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
     - [`motiongrams`](#motiongrams): A shortcut to output the motiongrams.
         - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
+- [`videograms`](#videograms): A shortcut to output the videograms.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
     - [`directograms`](#directograms): A shortcut to output the directograms.
     - [`impacts`](#impacts): A shortcut to output the impact envelopes and impact detection.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
     - [`blur_faces(draw_heatmap=True)`](#heatmap): An additional parameter to visualize heatmap of face detection.
 - [`subtract`](#subtract): A shortcut to background subtraction in videos.
-- [`videograms`](#videograms): A shortcut to output the videograms.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - [`average`](#average): Renders an *_average* image of all frames in the video.
@@ -116,13 +116,13 @@ For more information about `motiondata` visit the [documentation](https://github
 
 ### <a name="motionplots"></a>Motion Plots
 
-Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data): the centroid, area and quantity of motion.
+Motion plots are the plotted [motion data](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-data) (centroid, area and quantity of motion).
 
 | ![A motion plot](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/motion_plots.png) |
 | :-: |
 | *A motion plot* |
 
-As the motiongrams and motion data, by default the plots are also rendered alongside the motion video when the `motion` method is called. The shortcut to *only* get the motion plots is `motionplots`. The motion plots can also be rendered together with [`audio descriptors`](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#descriptors)`=True` in order to see possible correlations in the data.
+As the motiongrams and motion data, by default the plots are also rendered alongside the motion video when the `motion` method is called. The shortcut to *only* get the motion plots is `motionplots`. The motion plots can also be rendered together with [`audio descriptors=True`](https://github.com/fourMs/MGT-python/wiki/5-%E2%80%90-Audio%E2%80%90based-Processes#descriptors) in order to see possible correlations in the data.
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
@@ -197,6 +197,30 @@ source_video.show(key='ssm') # view both SSMs
 motionssm = source_video.ssm(features='motiongrams', cmap='viridis', norm=2)
 ```
 For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
+
+## <a name="videograms"></a>Videograms
+
+Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams) except that the process is called on the *source video* instead of the motion video. Thus videograms do *not* remove the static (non-moving) parts of the video frames. In many cases videograms can be equally informative as motiongrams, and can offer a useful complementary image that shows a more complete overview of the whole scene.
+
+|![A motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_mgy.png)|
+|:-:|
+|![A videogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_vgy.png)|
+|*Horizontal motiongram (upper) and videogram (lower) of the same video*|
+
+To create them use the `videograms` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
+# view results
+videograms.show() # view both videograms
+videograms[0].show() # view horizontal videogram
+videograms[1].show() # view vertical videogram
+# or get them from the source MgVideo
+source_video.show(key='mgx') # view horizontal videogram
+source_video.show(key='mgy') # view vertical videogram
+```
+
+For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_videograms.md#videograms_ffmpeg).
 
 ## <a name="warp"></a>Warp audio and visual beats
 
@@ -333,30 +357,6 @@ source_video.show(key='subtract')
 ```
 
 For more information about `subtract` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_subtract.md#mg_subtract).
-
-## <a name="videograms"></a>Videograms
-
-Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams) except that the process is called on the *source video* instead of the motion video. Thus videograms do *not* remove the static (non-moving) parts of the video frames. In many cases videograms can be equally informative as motiongrams, and can offer a useful complementary image that shows a more complete overview of the whole scene.
-
-|![A motiongram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_mgy.png)|
-|:-:|
-|![A videogram.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/pianist_vgy.png)|
-|*Horizontal motiongram (upper) and videogram (lower) of the same video*|
-
-To create them use the `videograms` method:
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-videograms = source_video.videograms() # returns an MgList with the videograms as MgImages
-# view results
-videograms.show() # view both videograms
-videograms[0].show() # view horizontal videogram
-videograms[1].show() # view vertical videogram
-# or get them from the source MgVideo
-source_video.show(key='mgx') # view horizontal videogram
-source_video.show(key='mgy') # view vertical videogram
-```
-
-For more information about `videograms` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_videograms.md#videograms_ffmpeg).
 
 ## <a name="grid"></a>Grid-based video preview
 
