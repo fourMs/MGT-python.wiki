@@ -10,10 +10,10 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
 - [`average`](#average): Renders an *_average* image of all frames in the video.
+- [`pose`](#pose): Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 - [`flow.sparse`](#flowsparse): Renders a *_sparse* optical flow video.
 - [`flow.dense`](#flowdense): Renders a *_dense* optical flow video.
     - [`flow.dense(velocity=True)`](#velocity): Renders a *_dense* optical flow velocity.
-- [`pose`](#pose): Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 - [`blur_faces`](#blur): A shortcut to automatic anonymization of faces in videos.
     - [`blur_faces(draw_heatmap=True)`](#heatmap): An additional parameter to visualize heatmap of face detection.
 - [`warp_audiovisual_beats`](#warp): A shortcut to warp audio and visual beats.
@@ -328,78 +328,6 @@ motion_average = source_video.motionvideo().average() # motionvideo chained into
 motion_average.show() # view result
 ```
 
-## Optical Flow
-
-It is also possible to track the direction certain points - or all points - move in a video, this is called [optical flow](https://en.wikipedia.org/wiki/Optical_flow).
-
-### <a name="flowsparse"></a>Sparse Optical Flow
-
-Sparse optical flow attempts to track a small (sparse) set of points. In `musicalgestures` the `flow.sparse` method will additionally visualize the tracking with an overlay of dots and lines drawing the trajectory of the chosen points as they move in the video.
-
-| ![Sparse optical flow](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/flow_sparse_example.png) |
-| :-: |
-| *Sparse optical flow* |
-
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-flow_sparse = source_video.flow.sparse() # sparse optical flow
-# view result
-flow_sparse.show() # either like this
-source_video.show(key='sparse') # or like this (referenced from source MgVideo)
-```
-
-Note that sparse optical flow usually works well with slow and continuous movements, where the points to be tracked are not occluded by other objects throughout the course of motion.
-
-For more information about `flow.sparse` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowsparse).
-
-### <a name="flowdense"></a>Dense Optical Flow
-
-Where spare optical flow becomes less reliable, *dense optical flow* often yields more robust results. In dense optical flow the analysis attempts to track the movement of each pixel (or more precisely groups of pixels), color-coding them with a unique color for each unique direction.
-
-| <img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/flow_dense_example.gif" alt="dense optical flow" width="500">  |
-| :-: |
-| *Dense optical flow* |
-
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-flow_dense = source_video.flow.dense() # dense optical flow
-# view result
-flow_dense.show() # either like this
-source_video.show(key='dense') # or like this (referenced from source MgVideo)
-```
-
-Sparse optical flow can get confused by too fast movement (ie. too big distance between the locations of a tracked point between two consecutive frames), so it is typically advised not to have a too high `skip` value in the preprocessing stage for it to work properly.
-Dense optical flow on the other hand has issues with very slow movement, which sometimes gets below the threshold of what is considered 'a movement' resulting in a blinking video, where the more-or-less idle moments are rendered completely black. If your source video contains such moments, you can try setting `skip_empty=True`, which will discard all the (completely) black frames, eliminating the blinking. 
-
-
-For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense).
-
-### <a name="velocity"></a>Dense Optical Flow Velocity
-
-Kinematic complexity might be quantified as the number of alternations between movement accelerations and decelerations, a measure also referred to as motion smoothness ([Balasubramanian et al., 2015](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0010)). Using dense optical flow it is possible to compute the number of velocity peaks per meter (NoP) as an index of motion smoothness velocity. Moreover, velocity can be useful to calculate acceleration of motion as the rate of change of the velocity, as well as entropy of acceleration (also known as [motion entropy](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0095)).
-
-|![Dense optical flow velocity](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/velocity.png)|
-| :-: |
-|*Dense optical flow velocity*|
-
-Finding precise angle of view to compute optical flow velocity can be calculated from the camera’s effective focal length. Here is [more information](https://www.drewsilcock.co.uk/meters-per-pixel) on how to calculate it. 
-
-```python
-source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-velocity = source_video.flow.dense(velocity=True) # dense optical flow velocity
-# To get accurate velocity measurements 
-# It is possible to enter distance (meters) to image (focal length) and angle of view (degrees)
-velocity_per_meters = source_video.flow.dense(velocity=True, distance=3.5, angle_of_view=80) 
-
-# Also possible to retrieve velocity arrays
-xvel = velocity.data['xvel'] # velocity x-axis
-yvel = velocity.data['yvel'] # velocity y-axis
-# Or to plot the results
-velocity.figure
-```
-For more information about `velocity` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense)
-
-
 ## <a name="pose"></a>Pose
 
 This module uses a more advanced type of computer vision, that involves a deep neural network trained by a huge dataset of images of people (courtesy of [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)!) and tries to estimate their skeleton by tracking a set of "keypoints", which are joints on the body - for example "Head", "Left Shoulder", "Right Knee", etc. After the module runs you can take a look at the *_pose.csv* dataset, that contains the normalized XY pixel coordinates of each keypoint, and you can visualize the result with drawing a skeleton overlay over your video. You can choose from three trained models: the BODY_25 model, the MPI, and the COCO models. The module also supports GPU-acceleration, so if you have compiled openCV with CuDNN support, you can make the - otherwise rather slow - inference process run over 10 times faster!
@@ -445,6 +373,75 @@ Bear in mind that the list of keypoints depends on the model you use (currently:
 
 For more info about `pose` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_pose.md#pose).
 
+## Optical Flow
+
+It is also possible to track the direction certain points - or all points - move in a video, this is called [optical flow](https://en.wikipedia.org/wiki/Optical_flow).
+
+### <a name="flowsparse"></a>Sparse Optical Flow
+
+Sparse optical flow attempts to track a small (sparse) set of points. In `musicalgestures` the `flow.sparse` method will additionally visualize the tracking with an overlay of dots and lines drawing the trajectory of the chosen points as they move in the video.
+
+| ![Sparse optical flow](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/flow_sparse_example.png) |
+| :-: |
+| *Sparse optical flow* |
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+flow_sparse = source_video.flow.sparse() # sparse optical flow
+# view result
+flow_sparse.show() # either like this
+source_video.show(key='sparse') # or like this (referenced from source MgVideo)
+```
+
+Note that sparse optical flow usually works well with slow and continuous movements, where the points to be tracked are not occluded by other objects throughout the course of motion.
+
+For more information about `flow.sparse` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowsparse).
+
+### <a name="flowdense"></a>Dense Optical Flow
+
+Where spare optical flow becomes less reliable, *dense optical flow* often yields more robust results. In dense optical flow the analysis attempts to track the movement of each pixel (or more precisely groups of pixels), color-coding them with a unique color for each unique direction.
+
+| <img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/flow_dense_example.gif" alt="dense optical flow" width="500">  |
+| :-: |
+| *Dense optical flow* |
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+flow_dense = source_video.flow.dense() # dense optical flow
+# view result
+flow_dense.show() # either like this
+source_video.show(key='dense') # or like this (referenced from source MgVideo)
+```
+
+Sparse optical flow can get confused by too fast movement (ie. too big distance between the locations of a tracked point between two consecutive frames), so it is typically advised not to have a too high `skip` value in the preprocessing stage for it to work properly.
+Dense optical flow on the other hand has issues with very slow movement, which sometimes gets below the threshold of what is considered 'a movement' resulting in a blinking video, where the more-or-less idle moments are rendered completely black. If your source video contains such moments, you can try setting `skip_empty=True`, which will discard all the (completely) black frames, eliminating the blinking. 
+
+For more information about `flow.dense` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense).
+
+### <a name="velocity"></a>Dense Optical Flow Velocity
+
+Kinematic complexity might be quantified as the number of alternations between movement accelerations and decelerations, a measure also referred to as motion smoothness ([Balasubramanian et al., 2015](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0010)). Using dense optical flow it is possible to compute the number of velocity peaks per meter (NoP) as an index of motion smoothness velocity. Moreover, velocity can be useful to calculate acceleration of motion as the rate of change of the velocity, as well as entropy of acceleration (also known as [motion entropy](https://www.sciencedirect.com/science/article/pii/S0010027720302651#bb0095)).
+
+|![Dense optical flow velocity](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/velocity.png)|
+| :-: |
+|*Dense optical flow velocity*|
+
+Finding precise angle of view to compute optical flow velocity can be calculated from the camera’s effective focal length. Here is [more information](https://www.drewsilcock.co.uk/meters-per-pixel) on how to calculate it. 
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+velocity = source_video.flow.dense(velocity=True) # dense optical flow velocity
+# To get accurate velocity measurements 
+# It is possible to enter distance (meters) to image (focal length) and angle of view (degrees)
+velocity_per_meters = source_video.flow.dense(velocity=True, distance=3.5, angle_of_view=80) 
+
+# Also possible to retrieve velocity arrays
+xvel = velocity.data['xvel'] # velocity x-axis
+yvel = velocity.data['yvel'] # velocity y-axis
+# Or to plot the results
+velocity.figure
+```
+For more information about `velocity` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_flow.md#flowdense)
 
 ## <a name="blur"></a>Blur Faces
 
