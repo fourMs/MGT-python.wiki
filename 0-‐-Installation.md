@@ -26,6 +26,14 @@ Additionally, you need to install wget to be able to download the [OpenPose](htt
 
 `brew install wget`
 
+## Windows
+
+On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z) compressed folder. Unzip it, rename it to ffmpeg and move it into the root of your C: drive. Additionaly, you need to run `cmd` as an administrator (press The Windows key+R, type `cmd` and press Control+Shift+Enter) and set the environment path variable for ffmpeg by running the following command:
+
+`setx /m PATH "C:\ffmpeg\bin;%PATH%"`
+
+Restart your computer and verify the installation by running `ffmpeg -version`.
+
 ## Import
 
 After you successfully installed `musicalgestures` and its dependencies, you can import it in Python:
