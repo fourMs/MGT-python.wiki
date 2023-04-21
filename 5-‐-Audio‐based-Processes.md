@@ -3,6 +3,7 @@ The Musical Gestures Toolbox offers several tools to analyze the audio track of 
 - [`waveform`](#waveform): A shortcut to plot a waveform.
 - [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.
 - [`tempogram`](#tempogram): A shortcut to plot a tempogram.
+- [`hpss`](#hpss): A shortcut to compute Harmonic Percussive Source Separation (HPSS)
 - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs)
 - [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
 
@@ -98,6 +99,27 @@ tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigu
 
 For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_tempogram).
 
+## <a name="hpss"></a>Harmonic Percussive Source Separation (HPSS)
+It is possible to separate the harmonic and percussive components of an audio file by computing median-filtering harmonic percussive source separation (HPSS). This allows to to generate masks which are then applied to the original spectrogram to separate the harmonic and percussive parts of the signal. Moreover, it is also possible to add a third residual component in order to capture the sounds that lie in between the clearly harmonic and percussive sounds of the audio signal.  
+
+| ![Harmonic Percussive Source Separation of a spectrogram](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/hpss.png) |
+| :-: |
+| *Harmonic Percussive Source Separation of a spectrogram* |
+
+To compute harmonic and percussive components use the `hpss` method:
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+hpss = source_video.audio.hpss() # returns an MgImage with the HPSS
+# view results
+hpss.show() # view HPSS
+# or get it from the source MgVideo
+source_video.show(key='hpss') 
+
+# possible to add a residual component
+residual = source_video.hpss(residual=True)
+```
+For more information about `hpss` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#hpss).
+
 ## <a name="ssm"></a>Self-Similarity Matrix (SSM)
 
 In order to look for audio periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `spectrogram`, `chromagram` or `tempogram` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
@@ -120,6 +142,7 @@ source_video.show(key='ssm')
 # possible to change audio descriptors features
 spectrossm = source_video.ssm(features='spectrogram')
 ```
+For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
 
 ## <a name="descriptors"></a>Descriptors
 
