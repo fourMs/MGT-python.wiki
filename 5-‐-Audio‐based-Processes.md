@@ -106,7 +106,7 @@ It is possible to separate the harmonic and percussive components of an audio fi
 | :-: |
 | *Harmonic Percussive Source Separation of a spectrogram* |
 
-To compute harmonic and percussive components use the `hpss` method:
+To compute harmonic and percussive components use the `audio.hpss` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 hpss = source_video.audio.hpss() # returns an MgImage with the HPSS
@@ -114,7 +114,7 @@ hpss = source_video.audio.hpss() # returns an MgImage with the HPSS
 # possible to add a residual component
 residual = source_video.hpss(residual=True)
 ```
-For more information about `hpss` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#hpss).
+For more information about `audio.hpss` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#hpss).
 
 ## <a name="ssm"></a>Self-Similarity Matrix (SSM)
 
