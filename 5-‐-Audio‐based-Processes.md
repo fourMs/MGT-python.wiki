@@ -3,7 +3,7 @@ The Musical Gestures Toolbox offers several tools to analyze the audio track of 
 - [`waveform`](#waveform): A shortcut to plot a waveform.
 - [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.
 - [`tempogram`](#tempogram): A shortcut to plot a tempogram.
-- [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of audio descriptors.
+- [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs)
 - [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
 
 ## <a name="waveform"></a>Waveforms
@@ -98,7 +98,7 @@ tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigu
 
 For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_tempogram).
 
-## <a name="ssm"></a>Descriptors SSM
+## <a name="ssm"></a>Self-Similarity Matrix (SSM)
 
 In order to look for audio periodicities, it is possible to compute [Self-Similarity Matrices](https://en.wikipedia.org/wiki/Self-similarity_matrix) (SSMs) of `spectrogram`, `chromagram` or `tempogram` by converting the input signal into a suitable feature sequence and comparing each element of the feature sequence with all other elements of the sequence. 
 
