@@ -3,8 +3,8 @@ The Musical Gestures Toolbox offers several tools to analyze the audio track of 
 - [`waveform`](#waveform): A shortcut to plot a waveform.
 - [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.
 - [`tempogram`](#tempogram): A shortcut to plot a tempogram.
-- [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
 - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of audio descriptors.
+- [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
 
 ## <a name="waveform"></a>Waveforms
 
