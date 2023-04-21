@@ -4,8 +4,8 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
     - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.
     - [`motionplots`](#motionplots): A shortcut to only output the motion plots.
     - [`motiongrams`](#motiongrams): A shortcut to output the motiongrams.
-        - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams.
-- [`videograms`](#videograms): A shortcut to output the videograms.
+    - [`videograms`](#videograms): A shortcut to output the videograms.
+        - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs) of motiongrams or videograms.
 - [`subtract`](#subtract): A shortcut to background subtraction in videos.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
