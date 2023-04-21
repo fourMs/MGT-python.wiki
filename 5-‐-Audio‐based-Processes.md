@@ -110,8 +110,6 @@ To compute harmonic and percussive components use the `hpss` method:
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 hpss = source_video.audio.hpss() # returns an MgImage with the HPSS
-# view results
-hpss.show() # view HPSS
 
 # possible to add a residual component
 residual = source_video.hpss(residual=True)
