@@ -112,8 +112,6 @@ source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 hpss = source_video.audio.hpss() # returns an MgImage with the HPSS
 # view results
 hpss.show() # view HPSS
-# or get it from the source MgVideo
-source_video.show(key='hpss') 
 
 # possible to add a residual component
 residual = source_video.hpss(residual=True)
