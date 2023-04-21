@@ -6,7 +6,7 @@ The Musical Gestures Toolbox offers several tools to analyze the audio track of 
 - [`ssm`](#ssm): A shortcut to compute Self-Similarity Matrices (SSMs)
 - [`descriptors`](#descriptors): A shortcut to plot a collection of audio descriptors.
 
-## <a name="waveform"></a>Waveforms
+## <a name="waveform"></a>Waveform
 
 A [waveform](https://en.wikipedia.org/wiki/Waveform) is a plot of audio samples (y axis) against time (x axis). It can provide a basic description of the audio content.
 
@@ -38,7 +38,7 @@ waveform = mg_audio_waveform('/path/to/source/audio.mp3', raw=True)
 
 For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_waveform).
 
-## <a name="spectrogram"></a>Spectrograms
+## <a name="spectrogram"></a>Spectrogram
 
 A [spectrogram](https://en.wikipedia.org/wiki/Spectrogram) is a plot of frequency spectrum (y axis) against time (x axis). It can provide a much more descriptive representation of audio content than a waveform (which is in a way the sum of all frequencies with respect to their phases). 
 
@@ -70,7 +70,7 @@ spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3', raw=True)
 
 For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_spectrogram).
 
-## <a name="tempogram"></a>Tempograms
+## <a name="tempogram"></a>Tempogram
 
 Tempograms attempt to use the same technique (called [Fast Fourier Transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform)) as spectrograms to estimate musical tempo of the audio. In `tempogram` we analyze the onsets and their strengths throughout the audio track, and then estimate the global tempo based on those.
 
