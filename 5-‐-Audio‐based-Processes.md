@@ -28,7 +28,7 @@ waveform = source_video.audio.waveform(raw=True)
 There is also the possibility to use the `waveform` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
-source_audio = musicalgestures.MgAudio('/path/to/source/audio.wav') # load audio in MgAudio
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
 waveform = source_audio.waveform() # returns an MgFigure
 
 # Possible to plot raw content
@@ -49,25 +49,23 @@ Here is how you can use the `audio.spectrogram` *method* of `MgVideo`:
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
-spectrogram = source_video.audio.spectrogram() # returns and MgFigure
+spectrogram = source_video.audio.spectrogram() # returns an MgFigure
 
 # Possible to plot raw content
 spectrogram = source_video.audio.spectrogram(raw=True)
 ```
 
-For more information about `audio.spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiospectrogram).
-
-There is also an equivalent *function* that you can use: `mg_audio_spectrogram`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+There is also the possibility to use the `spectrogram` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
-from musicalgestures._audio import mg_audio_spectrogram # import function
-spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3') # returns and MgFigure
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
+spectrogram = source_audio.spectrogram() # returns an MgFigure
 
 # Possible to plot raw content
-spectrogram = mg_audio_spectrogram('/path/to/source/audio.mp3', raw=True)
+spectrogram = source_audio.spectrogram(raw=True)
 ```
 
-For more information about `mg_audio_spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_spectrogram).
+For more information about `spectrogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiospectrogram).
 
 ## <a name="tempogram"></a>Tempogram
 
