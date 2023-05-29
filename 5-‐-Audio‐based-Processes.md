@@ -81,19 +81,17 @@ Here is how you can use the `audio.tempogram` *method* of `MgVideo`:
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
-tempogram = source_video.audio.tempogram() # returns and MgFigure
+tempogram = source_video.audio.tempogram() # returns an MgFigure
 ```
 
-For more information about `audio.tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiotempogram).
-
-There is also an equivalent *function* that you can use: `mg_audio_tempogram`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+There is also the possibility to use the `tempogram` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
-from musicalgestures._audio import mg_audio_tempogram # import function
-tempogram = mg_audio_tempogram('/path/to/source/audio.mp3') # returns and MgFigure
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
+tempogram = source_audio.tempogram() # returns an MgFigure
 ```
 
-For more information about `mg_audio_tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_tempogram).
+For more information about `tempogram` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiotempogram).
 
 ## <a name="hpss"></a>Harmonic Percussive Source Separation (HPSS)
 It is possible to separate the harmonic and percussive components of an audio file by computing median-filtering harmonic percussive source separation (HPSS). This allows to to generate masks which are then applied to the original spectrogram to separate the harmonic and percussive parts of the signal. Moreover, it is also possible to add a third residual component in order to capture the sounds that lie in between the clearly harmonic and percussive sounds of the audio signal.  
@@ -110,7 +108,18 @@ hpss = source_video.audio.hpss() # returns an MgImage with the HPSS
 # possible to add a residual component
 residual = source_video.hpss(residual=True)
 ```
-For more information about `audio.hpss` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#hpss).
+
+There is also the possibility to use the `hpss` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+
+```python
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
+hpss = source_audio.hpss() # returns an MgFigure
+
+# possible to add a residual component
+residual = source_audio.hpss(residual=True)
+```
+
+For more information about `hpss` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiohpss).
 
 ## <a name="ssm"></a>Self-Similarity Matrix (SSM)
 
@@ -134,6 +143,7 @@ source_video.show(key='ssm')
 # possible to change audio descriptors features
 spectrossm = source_video.ssm(features='spectrogram')
 ```
+
 For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
 
 ## <a name="descriptors"></a>Descriptors
@@ -157,14 +167,11 @@ Here is how you can use the `audio.descriptors` *method* of `MgVideo`:
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
 descriptors = source_video.audio.descriptors() # returns and MgFigure
 ```
-
-For more information about `audio.descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiodescriptors).
-
-There is also an equivalent *function* that you can use: `mg_audio_descriptors`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+There is also the possibility to use the `descriptors` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
-from musicalgestures._audio import mg_audio_descriptors # import function
-descriptors = mg_audio_descriptors('/path/to/source/audio.mp3') # returns and MgFigure
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
+descriptors = source_audio.descriptors() # returns an MgFigure
 ```
 
-For more information about `mg_audio_descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_descriptors).
+For more information about `descriptors` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiodescriptors).
