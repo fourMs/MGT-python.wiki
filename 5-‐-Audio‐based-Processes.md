@@ -148,7 +148,7 @@ There is also the possibility to use the `ssm` method directly with the `MgAudio
 
 ```python
 source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
-waveform = source_audio.ssm(features='spectrogram') # returns an MgFigure
+spectrossm = source_audio.ssm(features='spectrogram') # returns an MgFigure
 ```
 
 For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
