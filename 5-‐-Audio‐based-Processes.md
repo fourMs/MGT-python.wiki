@@ -25,7 +25,7 @@ waveform = source_video.audio.waveform() # returns an MgFigure
 waveform = source_video.audio.waveform(raw=True)
 ```
 
-There is also the possibility to use the `waveform` method directly with the `MgAudio`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+There is also the possibility to use the `waveform` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
 source_audio = musicalgestures.MgAudio('/path/to/source/audio.wav') # load audio in MgAudio
