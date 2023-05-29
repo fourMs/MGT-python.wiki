@@ -144,6 +144,13 @@ source_video.show(key='ssm')
 spectrossm = source_video.ssm(features='spectrogram')
 ```
 
+There is also the possibility to use the `ssm` method directly with the `MgAudio` class. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+
+```python
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.mp3') # load audio in MgAudio
+waveform = source_audio.ssm(features='spectrogram') # returns an MgFigure
+```
+
 For more information about `ssm` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_ssm.md#mg_ssm).
 
 ## <a name="descriptors"></a>Descriptors
