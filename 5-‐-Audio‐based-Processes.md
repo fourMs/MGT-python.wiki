@@ -19,25 +19,23 @@ Here is how you can use the `audio.waveform` *method* of `MgVideo`:
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi') # load video in MgVideo
-waveform = source_video.audio.waveform() # returns and MgFigure
+waveform = source_video.audio.waveform() # returns an MgFigure
 
 # Possible to plot raw content
 waveform = source_video.audio.waveform(raw=True)
 ```
 
-For more information about `audio.waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#audiowaveform).
-
-There is also an equivalent *function* that you can use: `mg_audio_waveform`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
+There is also the possibility to use the `waveform` method directly with the `MgAudio`. Since it does not require an `MgVideo` (which in turn requires video files), you can use this to work with audio files as well.
 
 ```python
-from musicalgestures._audio import mg_audio_waveform # import function
-waveform = mg_audio_waveform('/path/to/source/audio.mp3') # returns and MgFigure
+source_audio = musicalgestures.MgAudio('/path/to/source/audio.wav') # load audio in MgAudio
+waveform = source_audio.waveform() # returns an MgFigure
 
 # Possible to plot raw content
-waveform = mg_audio_waveform('/path/to/source/audio.mp3', raw=True)
+waveform = source_audio.waveform(raw=True)
 ```
 
-For more information about `mg_audio_waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mg_audio_waveform).
+For more information about `waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiowaveform).
 
 ## <a name="spectrogram"></a>Spectrogram
 
