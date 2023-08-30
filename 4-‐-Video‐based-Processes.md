@@ -9,7 +9,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`subtract`](#subtract): A shortcut to background subtraction in videos.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
-- [`average`](#average): Renders an *_average* image of all frames in the video.
+- [`blend`](#average): Renders a *_blend* image of all frames in the video.
 - [`pose`](#pose): Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 - [`flow.sparse`](#flowsparse): Renders a *_sparse* optical flow video.
 - [`flow.dense`](#flowdense): Renders a *_dense* optical flow video.
@@ -299,16 +299,25 @@ motionhistory.show() # either like this
 source_video.show(key='motionhistory') # or like this (referenced from source MgVideo)
 ```
 
-## <a name="average"></a>Average
+## <a name="blend"></a>Blend
 
-You can also summarize the content of a video by showing the average of all frames in a single image.
+Blend two video frames into each other. You can for example blend the content of a video by showing the average of all frames in a single image.
+More information of the blend's component modes possibilities can be found on the [FFmpeg documentation](https://ffmpeg.org/ffmpeg-filters.html#blend-1).
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-average = source_video.average() # average image (returns an MgImage)
+average = source_video.blend(component_mode='average') # average image (returns an MgImage)
 # view result
 average.show() # either like this
-source_video.show(key='average') # or like this (referenced from source MgVideo)
+source_video.show(key='blend') # or like this (referenced from source MgVideo)
+
+# Also possible to blend lighten or darken frames
+lighten = source_video.blend(component_mode='lighten') # lighten image (returns an MgImage)
+# view result
+lighten.show() 
+darken = source_video.blend(component_mode='darken') # darken image (returns an MgImage)
+# view result
+darken.show() 
 ```
 
 For more information about `blend` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blend.md#mg_blend_image).
@@ -324,7 +333,7 @@ Motion average is - like motion history - is a combination: a `motionvideo` [cha
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
-motion_average = source_video.motionvideo().average() # motionvideo chained into an average image
+motion_average = source_video.motionvideo().blend(component_mode='average') # motionvideo chained into an average image
 motion_average.show() # view result
 ```
 
