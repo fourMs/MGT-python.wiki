@@ -9,7 +9,7 @@ In this chapter you can find all the tools in the MusicalGestures Toolbox to ana
 - [`subtract`](#subtract): A shortcut to background subtraction in videos.
 - [`grid`](#grid): A shortcut to generate frame strip video preview using ffmpeg.
 - [`history`](#history): Renders a *_history* video by layering the last n frames on the current frame for each frame in the video.
-- [`blend`](#average): Renders a *_blend* image of all frames in the video.
+- [`blend`](#blend): Renders a *_blend* image of all frames in the video.
 - [`pose`](#pose): Renders a *_pose* human pose estimation video, and optionally outputs the pose data as a csv file.
 - [`flow.sparse`](#flowsparse): Renders a *_sparse* optical flow video.
 - [`flow.dense`](#flowdense): Renders a *_dense* optical flow video.
