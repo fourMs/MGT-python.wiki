@@ -311,7 +311,7 @@ average.show() # either like this
 source_video.show(key='average') # or like this (referenced from source MgVideo)
 ```
 
-For more information about `average` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_average.md#mg_average_image).
+For more information about `blend` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_blend.md#mg_blend_image).
 
 ### Motion Average
 
