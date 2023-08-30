@@ -324,7 +324,7 @@ For more information about `blend` visit the [documentation](https://github.com/
 
 ### Motion Average
 
-Motion average is - like motion history - is a combination: a `motionvideo` [chained](https://github.com/fourMs/MGT-python/wiki/8-%E2%80%90-Chaining) into an `average`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#videograms) and [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams).
+Motion average is - like motion history - is a combination: a `motionvideo` [chained](https://github.com/fourMs/MGT-python/wiki/8-%E2%80%90-Chaining) into an average image `blend`. It is often useful to compare average images to motion average images of the same source, just like in the case of [videograms](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#videograms) and [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams).
 
 |<img src="https://github.com/fourMs/MGT-python/blob/master/wiki_pics/average_example.png" alt="an average image" width="600">|
 |:-:|
