@@ -306,6 +306,9 @@ More information of the blend's component modes possibilities can be found on th
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+# Averaging all frames of a video can sometimes be much faster using only keyframes
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi', frames=-1)
+
 average = source_video.blend(component_mode='average') # average image (returns an MgImage)
 # view result
 average.show() # either like this
