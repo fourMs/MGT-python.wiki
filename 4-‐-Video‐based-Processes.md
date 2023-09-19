@@ -352,7 +352,7 @@ This module uses a more advanced type of computer vision, that involves a deep n
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 pose = source_video.pose(downsampling_factor=1, threshold=0.05, model='coco', device='gpu')
 # view result
-flow_dense.show() # either like this
+pose.show() # either like this
 source_video.show(key='pose') # or like this (referenced from source MgVideo)
 ```
 
