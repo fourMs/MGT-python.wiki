@@ -1,7 +1,7 @@
 The Musical Gestures Toolbox offers several tools to analyze the audio track of videos or audio files. These are implemented both as class methods for `MgVideo` and `MgAudio`. At their core they use the `librosa` package for audio analysis and the `matplotlib` package for showing the analysis as figures, which you can also save as images (*.png* files). In order to make working with these figures simpler and more flexible we use our own `MgFigure` class as a data structure. To find out how you can combine several `MgFigure`-s visit [Figures, Images, Lists](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists).
 
 - [`waveform`](#waveform): A shortcut to plot a waveform.
-    - [`waveform(colored=True)`](#waveform): An additional parameter to render a colored waveform (freesound-style)
+    - [`waveform(colored=True)`](#colored): An additional parameter to render a colored waveform (freesound-style)
 - [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.
 - [`tempogram`](#tempogram): A shortcut to plot a tempogram.
 - [`hpss`](#hpss): A shortcut to compute Harmonic Percussive Source Separation (HPSS)
@@ -38,7 +38,7 @@ waveform = source_audio.waveform(raw=True)
 
 For more information about `waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiowaveform).
 
-## <a name="Colored waveform"></a>Colored waveform
+## <a name="colored"></a>Colored waveform
 
 Additionally, it is possible to set the parameter `colored=True` to render a colored waveform based on the method used in [freesound.org](freesound.org). For this purpose, amplitude envelope is computed with color representing spectral centroid. 
 
