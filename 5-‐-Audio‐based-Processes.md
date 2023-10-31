@@ -38,6 +38,8 @@ waveform = source_audio.waveform(raw=True)
 
 For more information about `waveform` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiowaveform).
 
+## <a name="Colored waveform"></a>Colored waveform
+
 ## <a name="spectrogram"></a>Spectrogram
 
 A [spectrogram](https://en.wikipedia.org/wiki/Spectrogram) is a plot of frequency spectrum (y axis) against time (x axis). It can provide a much more descriptive representation of audio content than a waveform (which is in a way the sum of all frequencies with respect to their phases). 
