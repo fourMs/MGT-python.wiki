@@ -54,7 +54,7 @@ colored_waveform = source_audio.waveform(colored=True) # returns an MgFigure
 
 # Possible to change the color map using all colormaps included in the matplotlib colormap reference
 # https://matplotlib.org/stable/gallery/color/colormap_reference.html
-spectrogram = source_audio.spectrogram(colored=True, cmap='jet')
+colored_waveform = source_audio.waveform(colored=True, cmap='jet')
 ```
 For more information about `waveform(colored=True)` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md#mgaudiowaveform).
 
