@@ -14,7 +14,7 @@ descriptors = source_video.audio.descriptors(title='My Video - Spectral Descript
 
 ## Helper classes: MgFigure, MgImage, and MgList
 
-When we work with video files in `musicalgestures` we almost always use `MgVideo`s, [preprocess](https://github.com/fourMs/MGT-python/wiki/3-%E2%80%90-Preprocessing) the videos via the objects' arguments and apply further [processes](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes) via class methods.
+When we work with video files in `musicalgestures` we almost always use `MgVideo`, [preprocess](https://github.com/fourMs/MGT-python/wiki/3-%E2%80%90-Preprocessing) the videos via the objects' arguments and apply further [processes](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes) via class methods.
 We use similar helper classes for working with [Matplotlib](https://matplotlib.org/) figures, and image files. [MgFigure](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgfigure) is our way to make matplotlib figures reusable and modular, and [MgImage](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgimage) serves a similar purpose when it comes to images. Additionally, we also have our extended `list` implementation with [MgList](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_mglist.md#mglist) that replicates more-or-less the same functionality as normal Python lists, but with some methods that make it easy to [stack MgFigures, MgImages, or MgLists of these](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists#combining-figures-and-images).
 
 ### MgFigure
@@ -58,7 +58,7 @@ Another attribute of `MgFigure` is called `layers`. We will get back to this [in
 [MgImage](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#mgimage) is a simple class that takes a `filename` (path) on initialization, and implements the `show` method that is used across `musicalgestures`.
 
 ```python
-img = MgImage('path/to/the/image.png') # create an MgImage object
+img = musicalgestures.MgImage('path/to/the/image.png') # create an MgImage object
 img.show() # shows the image in a separate window
 img.show(mode="notebook") # embeds the image in a jupyter notebook
 print(img) # MgImage('path/to/the/image.png')
@@ -75,7 +75,7 @@ Another versatile tool in our hands is [MgList](https://github.com/fourMs/MGT-py
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
 spectrogram = source_video.audio.spectrogram() # create a spectrogram (returns an MgFigure)
 tempogram = source_video.audio.tempogram() # create a tempogram (returns an MgFigure)
-my_list = MgList(spectrogram, tempogram) # create an MgList of the two MgFigures
+my_list = musicalgestures.MgList(spectrogram, tempogram) # create an MgList of the two MgFigures
 print(my_list) # MgList('[MgFigure(figure_type='audio.spectrogram'), MgFigure(figure_type='audio.tempogram')]')
 ```
 
