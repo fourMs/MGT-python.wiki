@@ -1,5 +1,5 @@
 It is often useful to prepare your videos before analysis. Maybe you don't want to work on the entire video, or you want to compensate for a slightly tilted camera, perhaps improve contrast or something else. You can do these right when you load your video in an `MgVideo`.
-There are six types of preprocessing steps (listed in order of execution):
+There are seven types of preprocessing steps (listed in order of execution):
 
 - [`trimming`](#trimming): Trim contents of the video based on `starttime` and `endtime`.
 - [`skipping`](#skipping): Skip every n frames, where n is determined by `skip`.
