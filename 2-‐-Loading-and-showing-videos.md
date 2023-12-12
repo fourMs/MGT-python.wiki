@@ -9,7 +9,7 @@ To load a video to an `MgVideo` all you need to do is to pass the path to the vi
 mg = musicalgestures.MgVideo('/path/to/source/video.mp4') # mg is now an MgVideo pointing to the video file at /path/to/source/video.mp4
 ```
 
-## Viewing a video
+## Showing a video
 
 You can watch your video with calling the `show` method on an `MgVideo`. There are two modes to choose from. The default `'windowed'` mode will open a video player as a separate window. In `'notebook'` mode the video is embedded into the notebook. Since only mp4, webm and ogg file formats are compatible with browsers, `show` will automatically convert your video to mp4 if necessary. If you use the `musicalgestures` package in Colab, note that `show` will use notebook-mode in any case.
 
