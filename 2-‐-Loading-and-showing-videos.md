@@ -64,6 +64,10 @@ In the field of [video compression](https://en.wikipedia.org/wiki/Video_compress
 - **P‑frames** can use data from previous frames to decompress and are more compressible than I‑frames.
 - **B‑frames** can use both previous and forward frames for data reference to get the highest amount of data compression.
 
+| ![Overview of the structure of the video stream with I/P/B frames.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/ipb.png) |
+| :-: |
+| <i>Overview of the structure of the video stream with I/P/B frames.<i/>|
+
 It is possible to extract the [I/P/B](https://en.wikipedia.org/wiki/Video_compression_picture_types) type of each video frame using the following example. 
 
 ```python
