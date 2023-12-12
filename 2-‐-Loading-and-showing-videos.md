@@ -1,18 +1,23 @@
 ## MgVideo
 
-To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). Below we show how you can get started. 
+To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). 
 
-Moreover, you can retireve technical metadata of your video (or audio) in case you need it for some specific adjustments.
+Below we show how you can `load`, `show` or obtain `info` about videos. 
+
+There are seven types of preprocessing steps (listed in order of execution):
+
+- [`load`](#load): Load a video to an `MgVideo` object.
+- [`show`](#show): Watch a video file.
 - [`info`](#info): Get technical metadata from video, audio and format.
 
-## Loading
+## <a name="load"></a>Loading
 
 To load a video to an `MgVideo` all you need to do is to pass the path to the video to the object:
 ```python
 mg = musicalgestures.MgVideo('/path/to/source/video.mp4') # mg is now an MgVideo pointing to the video file at /path/to/source/video.mp4
 ```
 
-## Showing
+## <a name="show"></a>Showing
 
 You can watch your video with calling the `show` method on an `MgVideo`. There are two modes to choose from. The default `'windowed'` mode will open a video player as a separate window. In `'notebook'` mode the video is embedded into the notebook. Since only mp4, webm and ogg file formats are compatible with browsers, `show` will automatically convert your video to mp4 if necessary. If you use the `musicalgestures` package in Colab, note that `show` will use notebook-mode in any case.
 
