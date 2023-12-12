@@ -46,8 +46,10 @@ In order to adjust or preprocess the video you might need some technical metadat
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo object
-source_video.info() # default video metadata
+source_video.info() # default to all metadata
 
+# Get video metadata
+source_video.info('video')
 # Get audio metadata
 source_video.info('audio')
 # Get format metadata
