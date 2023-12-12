@@ -68,6 +68,6 @@ It is possible to extract the [I/P/B](https://en.wikipedia.org/wiki/Video_compre
 source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo object
 source_video.info('frame') # returns a plot showing the IPB frames
 
-# Possible to get the dataframe
-source_video.info('frame', plot=False)
+# Possible to get only the dataframe
+source_video.info('frame', autoshow=False)
 ```
