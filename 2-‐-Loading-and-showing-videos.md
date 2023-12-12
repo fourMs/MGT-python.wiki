@@ -2,9 +2,7 @@
 
 To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). 
 
-Below we show how you can `load`, `show` or obtain `info` about videos. 
-
-There are seven types of preprocessing steps (listed in order of execution):
+Below we show how you can `load`, `show` or obtain `info` about videos:
 
 - [`load`](#load): Load a video to an `MgVideo` object.
 - [`show`](#show): Watch a video file.
