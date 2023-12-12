@@ -53,3 +53,11 @@ source_video.info('audio')
 # Get format metadata
 source_video.info('format')
 ```
+
+### Video compression picture types
+
+In the field of [video compression](https://en.wikipedia.org/wiki/Video_compression) a [video frame](https://en.wikipedia.org/wiki/Video_frame) is compressed using different [algorithms](https://en.wikipedia.org/wiki/Algorithm) with different advantages and disadvantages, centered mainly around amount of [data compression](https://en.wikipedia.org/wiki/Data_compression). These different algorithms for video frames are called picture types or frame types. The three major picture types used in the different video algorithms are I, P and B. They are different in the following characteristics:
+
+- **I‑frames** are the least compressible but don't require other video frames to decode.
+- **P‑frames** can use data from previous frames to decompress and are more compressible than I‑frames.
+- **B‑frames** can use both previous and forward frames for data reference to get the highest amount of data compression.
