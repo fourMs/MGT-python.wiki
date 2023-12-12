@@ -61,3 +61,13 @@ In the field of [video compression](https://en.wikipedia.org/wiki/Video_compress
 - **I‑frames** are the least compressible but don't require other video frames to decode.
 - **P‑frames** can use data from previous frames to decompress and are more compressible than I‑frames.
 - **B‑frames** can use both previous and forward frames for data reference to get the highest amount of data compression.
+
+It is possible to extract the [I/P/B](https://en.wikipedia.org/wiki/Video_compression_picture_types) type of each video frame using the following example. 
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo object
+source_video.info('frame') # returns a plot showing the IPB frames
+
+# Possible to get the dataframe
+source_video.info('frame', plot=False)
+```
