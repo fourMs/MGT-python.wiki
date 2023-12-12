@@ -6,7 +6,7 @@ Below we show how you can `load`, `show` or obtain `info` about videos:
 
 - [`load`](#load): Load a video to an `MgVideo` object.
 - [`show`](#show): Watch a video file.
-- [`info`](#info): Get technical metadata from video, audio and format.
+- [`info`](#info): Get technical metadata from video, audio, format and frames.
 
 ## <a name="load"></a>Loading
 
