@@ -1,6 +1,9 @@
 ## MgVideo
 
-To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). Below we show how you can get started.
+To work with video files in `musicalgestures` we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). Below we show how you can get started. 
+
+Moreover, you can retireve technical metadata of your video (or audio) in case you need it for some specific adjustments.
+- [`info`](#info): Get technical metadata from video, audio and format.
 
 ## Loading
 
@@ -33,3 +36,17 @@ source_video.show(key='motion') # shows the _new_ motion video
 ```
 
 For more information about `show` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_show.md#show).
+
+## <a name="info"></a>Info
+
+In order to adjust or preprocess the video you might need some technical metadata. Three different types of metadata are available such as the `video`, `audio` and `format` (by default `type='video'`). For example, it is often useful to get the duration of the video file before trimming it.
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/video.avi') # create MgVideo object
+source_video.info() # default video metadata
+
+# Get audio metadata
+source_video.info('audio')
+# Get format metadata
+source_video.info('format')
+```
