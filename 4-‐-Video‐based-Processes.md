@@ -175,6 +175,13 @@ For more information about `motiongrams` visit the [documentation](https://githu
 
 ## <a name="motionscore"></a>Motion score
 
+Obtain the average Video Multimethod Assessment Fusion ([VMAF](https://en.wikipedia.org/wiki/Video_Multimethod_Assessment_Fusion#:~:text=Video%20Multimethod%20Assessment%20Fusion%20(VMAF,University%20of%20Texas%20at%20Austin.)) motion score of a video.
+
+```python
+source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
+score = source_video.motionscore() # computes average VMAF motion score
+```
+
 ## <a name="videograms"></a>Videograms
 
 Videograms are based on the same technique as [motiongrams](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motiongrams) except that the process is called on the *source video* instead of the motion video. Thus videograms do *not* remove the static (non-moving) parts of the video frames. In many cases videograms can be equally informative as motiongrams, and can offer a useful complementary image that shows a more complete overview of the whole scene.
