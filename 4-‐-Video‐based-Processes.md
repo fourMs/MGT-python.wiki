@@ -175,7 +175,7 @@ For more information about `motiongrams` visit the [documentation](https://githu
 
 ## <a name="motionscore"></a>Motion score
 
-Obtain the average Video Multimethod Assessment Fusion ([VMAF](https://en.wikipedia.org/wiki/Video_Multimethod_Assessment_Fusion#:~:text=Video%20Multimethod%20Assessment%20Fusion%20(VMAF,University%20of%20Texas%20at%20Austin.)) motion score of a video.
+Obtain the average Video Multimethod Assessment Fusion ([VMAF](https://en.wikipedia.org/wiki/Video_Multimethod_Assessment_Fusion#:~:text=Video%20Multimethod%20Assessment%20Fusion%20(VMAF,University%20of%20Texas%20at%20Austin.))) motion score of a video.
 
 ```python
 source_video = musicalgestures.MgVideo('/path/to/source/video.avi')
