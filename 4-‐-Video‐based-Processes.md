@@ -271,6 +271,9 @@ video_grid = source_video.grid(height=300, rows=3, cols=3) # returns an MgImage 
 # view result
 video_grid.show() # either like this
 video_grid.show(mode='notebook') # or like this (in a jupyter notebook)
+
+# Possible to return grid as a numpy array, no files will be created
+video_grid = video.grid(height=300, rows=3, cols=3, return_array=True) 
 ```
 
 For more information about `grid` visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_grid.md#grid).
