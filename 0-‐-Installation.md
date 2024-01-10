@@ -1,19 +1,34 @@
-## Download
-
-For standard use you only need to install the package from Pypi. You can also clone the repository or download the latest version from the [repository](https://github.com/fourMs/MGT-python).
+The MG Toolbox is being developed on the latest Linux, OSX, and Windows versions and should work well on all platforms. 
 
 ## Installation
 
-1. Install [Anaconda](https://www.anaconda.com/products/individual). This installs Python and all the libraries needed to run MGT. 
-2. Install [FFmpeg](https://ffmpeg.org/download.html), the multimedia toolbox that MGT builds on. Make sure that the FFmpeg binaries - ffmpeg, ffplay and ffprobe - are added to your system path. If you download FFmpeg as a compressed folder, after you extract it you can find the binaries in the _/path/to/extracted_folder/bin_ folder.
-3. Install the official version of MGT using pip: `pip install musicalgestures`.
-4. Run the Jupyter Notebook that came with MGT to test that things work.
+1. Python: the toolbox relies on Python 3, so you must install that on your system. If you don't know where to start, we suggest installing [Anaconda](https://www.anaconda.com/products/individual). Then you get Python and many other useful libraries to run MGT. 
+2. FFmpeg: the toolbox uses many functions from the multimedia library [FFmpeg](https://ffmpeg.org/download.html). See below for OS-specific install advice.
+3. MGT: install the latest release of MGT using pip: `pip install musicalgestures`. This will also pull in some other relevant Python libraries (e.g., pandas, numpy, librosa). 
+4. iPython: to check whether the toolbox is installed properly, you can run `import musicalgestures as mg` in an iPython window. 
+5. Jupyter: to properly test the toolbox, run the [example Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb).
+
+## Download
+
+If you want to download the latest version of the toolbox (which may not yet have been released on PyPi), you can download the latest version from [the repository](https://github.com/fourMs/MGT-python) as a zip file or using git: 
+
+    git clone https://github.com/fourMs/MGT-python.git
+
+Then, you need to install it by typing `pip install . ` from the location of the files. 
+
+For standard use, however, we suggest to use the PyPi install option (above). 
+
+## OS-specific installation instructions
 
 ### Linux
 
-On Linux (at least Ubuntu), you need to have some GStreamer plugins for working with h264-compressed video files. You can install them with:
+You can install FFmpeg with: 
 
-`sudo apt-get install gstreamer1.0-plugins-base gstreamer1.0-plugins-ugly`
+`sudo apt install ffmpeg`
+
+You must also have some GStreamer plugins for working with h264-compressed video files:
+
+`sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-ugly`
 
 ### Mac OS
 
@@ -28,15 +43,14 @@ Additionally, you need to install wget to be able to download the [OpenPose](htt
 
 ## Windows
 
-On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z) compressed folder. Unzip it, rename it to ffmpeg and move it into the root of your C: drive. Additionaly, you need to run `cmd` as an administrator (press The Windows key+R, type `cmd` and press Control+Shift+Enter) and set the environment path variable for ffmpeg by running the following command:
+On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z) compressed folder. Unzip it, rename it to ffmpeg, and move it to the root of your C: drive. Additionally, you need to run `cmd` as an administrator (press The Windows key+R, type `cmd`, and press Control+Shift+Enter) and set the environment path variable for FFmpeg by running the following command:
 
 `setx /m PATH "C:\ffmpeg\bin;%PATH%"`
 
 Restart your computer and verify the installation by running `ffmpeg -version`.
 
-## Import
+[[Home · fourMs/MGT-python Wiki](https://github.com/fourMs/MGT-python/wiki)](https://github.com/fourMs/MGT-python/wiki)
 
-After you successfully installed `musicalgestures` and its dependencies, you can import it in Python:
-```python
-import musicalgestures
-```
+## Problems
+
+Please help us improve the documentation of the toolbox by adding a comment in the [[issues](https://github.com/fourMs/MGT-python/issues)](https://github.com/fourMs/MGT-python/issues) section.
