@@ -41,7 +41,7 @@ Additionally, you need to install wget to be able to download the [OpenPose](htt
 
 `brew install wget`
 
-## Windows
+### Windows
 
 On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z) compressed folder. Unzip it, rename it to ffmpeg, and move it to the root of your C: drive. Additionally, you need to run `cmd` as an administrator (press The Windows key+R, type `cmd`, and press Control+Shift+Enter) and set the environment path variable for FFmpeg by running the following command:
 
@@ -50,6 +50,7 @@ On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/
 Restart your computer and verify the installation by running `ffmpeg -version`.
 
 [[Home · fourMs/MGT-python Wiki](https://github.com/fourMs/MGT-python/wiki)](https://github.com/fourMs/MGT-python/wiki)
+
 
 ## Problems
 
