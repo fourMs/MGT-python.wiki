@@ -49,9 +49,7 @@ On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/
 
 Restart your computer and verify the installation by running `ffmpeg -version`.
 
-[[Home · fourMs/MGT-python Wiki](https://github.com/fourMs/MGT-python/wiki)](https://github.com/fourMs/MGT-python/wiki)
-
 
 ## Problems
 
-Please help us improve the documentation of the toolbox by adding a comment in the [[issues](https://github.com/fourMs/MGT-python/issues)](https://github.com/fourMs/MGT-python/issues) section.
+Please help us improve the documentation of the toolbox by adding a comment in the [issues](https://github.com/fourMs/MGT-python/issues) section.
