@@ -1,23 +1,23 @@
 <img align=right src="https://github.com/fourMs/MGT-python/assets/114316/596fa40b-6814-4fe4-adda-74af6283f28f">
 
-The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualization techniques such as motion videos, motion history images, and motiongrams; techniques that, in different ways, allow for looking at video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting quantity and centroid of motion and using such features in analysis.
+The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualization techniques such as motion videos, motion history images, and motiongrams; techniques that, in different ways, allow for looking at video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
 
-The toolbox was initially developed to analyze music-related body motion (of musicians, dancers, and perceivers) but is equally useful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
+The toolbox was initially developed to analyze music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
 
-## 🚀 **NEW: Comprehensive Examples & Documentation**
+## Comprehensive Examples & Documentation
 
 We've recently added a complete set of modern examples and enhanced documentation:
 
-### 📝 **Ready-to-Run Examples**
+### Ready-to-Run Examples
 - **[Advanced Video Processing](https://github.com/fourMs/MGT-python/blob/master/examples/advanced_video_processing.py)** - Complete motion analysis workflow with custom preprocessing
 - **[Audio Analysis](https://github.com/fourMs/MGT-python/blob/master/examples/audio_analysis_example.py)** - Waveforms, spectrograms, and audio features
 - **[Batch Processing](https://github.com/fourMs/MGT-python/blob/master/examples/batch_processing_example.py)** - Process multiple videos efficiently
 - **[Pose Estimation](https://github.com/fourMs/MGT-python/blob/master/examples/pose_estimation_example.py)** - Human pose tracking and analysis
 
-### 📚 **Enhanced Documentation**
-- **[Complete Documentation Site](https://mgt-python.readthedocs.io/)** - Modern, searchable documentation
-- **[Examples Overview](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)** - Guide to all examples
-- **[Quick Start Tutorial](https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md)** - Get started in minutes
+### Enhanced Documentation
+- [Complete Documentation Site](https://mgt-python.readthedocs.io/)
+- [Examples Overview](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
+- [Quick Start Tutorial](https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md)
 
 ## Functionality
 
@@ -29,9 +29,9 @@ The Musical Gestures Toolbox contains functions to analyze and visualize video, 
 
 ### Getting Started Options
 
-1. **🎯 For Quick Start**: Check out our [new examples](https://github.com/fourMs/MGT-python/tree/master/examples/) - modern Python scripts you can run immediately
-2. **📖 For Learning**: Use the [traditional Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) or run it [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
-3. **📚 For Reference**: Browse the detailed function documentation in this wiki
+1. **For Quick Start**: Check out our [new examples](https://github.com/fourMs/MGT-python/tree/master/examples/) - modern Python scripts you can run immediately
+2. **For Learning**: Use the [traditional Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) or run it [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
+3. **For Reference**: Browse the detailed function documentation in this wiki
 
 ## Wiki Navigation
 
@@ -50,7 +50,7 @@ This wiki provides detailed documentation for individual MGT functions:
 
 ## Backend
 
-The speed and efficiency of the MGT are possible thanks to the excellent [FFmpeg](https://ffmpeg.org/) project. Many of the toolbox functions are Python wrappers/bindings on FFmpeg commands called in a subprocess.
+The speed and efficiency of the MGT are made possible by the excellent [FFmpeg](https://ffmpeg.org/) project. Many of the toolbox functions are Python wrappers/bindings on FFmpeg commands called in a subprocess.
 
 ## Problems
 
