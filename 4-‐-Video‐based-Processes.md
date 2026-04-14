@@ -1,4 +1,14 @@
 In this chapter you can find all the tools in the MusicalGestures Toolbox to analyze and visualize motion data in your videos. These include:
+
+## Canonical Reference (Docs)
+
+For complete API reference and default values, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/index.md
+- https://github.com/fourMs/MGT-python/tree/master/docs/musicalgestures
+
+This wiki page provides guided examples and process overviews.
+
 - [`motion`](#motion): The most frequently used function, generates a *_motion* video, horizontal and vertical motiongrams, and plots about the centroid and quantity of motion found in the video.
     - [`motionvideo`](#motionvideo): A fast shortcut to only render the *_motion* video.
     - [`motiondata`](#motiondata): A shortcut to only output the motion data as a csv file.

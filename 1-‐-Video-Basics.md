@@ -1,5 +1,14 @@
 Before moving on with introducing the specifics of the MG Toolbox, we will give a quick introduction to video files and formats. 
 
+## Canonical Reference (Docs)
+
+For canonical API/behavior details, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/user-guide/core-classes.md
+
+This wiki page focuses on background concepts and practical interpretation.
+
 For researchers interested in studying humans and human motion, a regular video recording is often the easiest, fastest, and cheapest " motion capture" solution. Nowadays, everyone can access reasonably high-quality video cameras, even on their mobile phones. The cost of professional-quality video cameras is also within reach for many researchers.
 
 One of the positive things about video analysis is that it opens a broad range of analysis techniques, from purely qualitative to purely quantitative methods. For example, having a video recording that can be played back multiple times and at various speeds is very useful for visual inspection. And, as we shall see later, even a regular video recording can be used to extract meaningful quantitative motion data. Furthermore, it is common to use video recordings as a reference with sensor-based motion-tracking technologies. In such cases, the video recording can help qualitatively interpret numerical results.

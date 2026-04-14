@@ -1,4 +1,15 @@
 It is often useful to prepare your videos before analysis. Maybe you don't want to work on the entire video, or you want to compensate for a slightly tilted camera, perhaps improve contrast or something else. You can do these right when you load your video in an `MgVideo`.
+
+## Canonical Reference (Docs)
+
+For authoritative parameter behavior and defaults, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/user-guide/core-classes.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_video.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_videoadjust.md
+
+This wiki page is a practical walkthrough.
+
 There are seven types of preprocessing steps (listed in order of execution):
 
 - [`trimming`](#trimming): Trim contents of the video based on `starttime` and `endtime`.

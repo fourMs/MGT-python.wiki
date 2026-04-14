@@ -1,5 +1,14 @@
 The MG Toolbox is being developed on the latest Linux, OSX, and Windows versions and should work well on all platforms. 
 
+## Canonical Reference (Docs)
+
+For the most up-to-date and versioned installation guidance, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/installation.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md
+
+This wiki page provides a quick practical overview.
+
 ## Installation
 
 1. Python: the toolbox relies on Python 3, so you must install that on your system. If you don't know where to start, we suggest installing [Anaconda](https://www.anaconda.com/products/individual). Then you get Python and many other useful libraries to run MGT. 

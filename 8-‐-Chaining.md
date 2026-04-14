@@ -1,4 +1,15 @@
 A simple workflow for using the Musical Gestures Toolbox can be the following:
+
+## Canonical Reference (Docs)
+
+For canonical examples and API behavior, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/examples.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/user-guide/core-classes.md
+
+This wiki page focuses on chaining patterns and one-liner workflows.
+
 - 1. Creating an MgVideo which loads a video file and optionally applies some preprocessing to it.
 - 2. Calling a process on the MgVideo.
 - 3. Viewing the result.

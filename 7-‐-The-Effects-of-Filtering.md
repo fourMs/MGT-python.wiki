@@ -1,5 +1,14 @@
 When working with the `motion` method, there is an option to [filter](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/documentation/_filter.md#filter_frame) the video frames _after_ calculating the [absolute difference](https://github.com/fourMs/MGT-python/wiki/4-%E2%80%90-Video%E2%80%90based-Processes#motion-video) between subsequent frames.
 
+## Canonical Reference (Docs)
+
+For exact filter parameter semantics and defaults, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_filter.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_motionvideo.md
+
+This wiki page focuses on visual examples of threshold effects.
+
 The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) basically "removes" pixels (ie. turns them to black) if their luminosity is under a defined threshold. In our implementation the `thresh` parameter works in a normalized space: 0 to 1 for 0% and 100% respectively, where 100% means white.
 
 Finding the right `thresh`old value is crucial for accurate motion extraction. Let's see a few examples.

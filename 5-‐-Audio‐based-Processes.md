@@ -1,5 +1,14 @@
 The Musical Gestures Toolbox offers several tools to analyze the audio track of videos or audio files. These are implemented both as class methods for `MgVideo` and `MgAudio`. At their core they use the `librosa` package for audio analysis and the `matplotlib` package for showing the analysis as figures, which you can also save as images (*.png* files). In order to make working with these figures simpler and more flexible we use our own `MgFigure` class as a data structure. To find out how you can combine several `MgFigure`-s visit [Figures, Images, Lists](https://github.com/fourMs/MGT-python/wiki/6-%E2%80%90-Figures,-Images,-Lists).
 
+## Canonical Reference (Docs)
+
+For authoritative method documentation, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_audio.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_colored.md
+
+This wiki page focuses on practical examples.
+
 - [`waveform`](#waveform): A shortcut to plot a waveform.
     - [`waveform(colored=True)`](#colored): An additional parameter to render a colored waveform (freesound-style)
 - [`spectrogram`](#spectrogram): A shortcut to plot a mel spectrogram.

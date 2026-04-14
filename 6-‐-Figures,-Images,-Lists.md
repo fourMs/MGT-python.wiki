@@ -1,5 +1,14 @@
 The Musical Gestures Toolbox includes several tools to extract data from audio-visual content, and many of these tools output figures (or images) to visualize this time-varying data. In this chapter we take a closer look on how we can customize and combine figures and images from the toolbox.
 
+## Canonical Reference (Docs)
+
+For class-level API details, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_mglist.md
+
+This wiki page focuses on workflow and usage patterns.
+
 ## Titles
 
 By default the figures rendered by the toolbox automatically get the title of the source file we analyzed. We can also change this by providing a title as an argument to the function or method we are using. Here are some examples:

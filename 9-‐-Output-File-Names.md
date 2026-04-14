@@ -1,5 +1,14 @@
 While working with the Musical Gestures Toolbox, you probably end up generating a lot of videos and images, while tweaking the tools to your needs. For this it is handy to know how the toolbox handles file names. There are basically two parameters to keep in mind: `target_name` and `overwrite`.
 
+## Canonical Reference (Docs)
+
+For exact behavior of generated outputs and filenames, use:
+
+- https://github.com/fourMs/MGT-python/blob/master/docs/musicalgestures/_utils.md#generate_outfilename
+- https://github.com/fourMs/MGT-python/blob/master/docs/user-guide/core-classes.md
+
+This wiki page gives a practical mental model of naming and overwrite behavior.
+
 ## `target_name`
 
 `target_name` is what the name of the output file should be. In all cases there are simple default values that will append some suffix to the source file name. Let's say you use `average` on *dance.avi* then by default (with `target_name=None`) the output file will be *dance_average.png* put into the same folder as *dance.avi*.
