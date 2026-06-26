@@ -41,7 +41,7 @@ source_video.motionvideo()
 source_video.flow.dense()
 source_video.show(key='motion') # shows the motion video
 source_video.show(key='dense') # shows the dense optical flow video
-source_video.motionvideo(thresh=0.15) # here we render a new motion video with a higher threshold filter
+source_video.motionvideo(threshold=0.15) # here we render a new motion video with a higher threshold filter
 source_video.show(key='motion') # shows the _new_ motion video
 ```
 

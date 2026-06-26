@@ -18,7 +18,7 @@ The Musical Gestures Toolbox contains functions to analyze and visualize video, 
 2. [Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) – can also be run [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
 3. Browse the detailed function documentation in this wiki
 4. [Examples Overview](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
-5. [Complete Documentation Site](https://mgt-python.readthedocs.io/)
+5. [Complete Documentation Site](https://fourms.github.io/MGT-python/)
 
 ## Recent Updates (April 2026)
 
