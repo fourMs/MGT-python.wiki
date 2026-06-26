@@ -9,9 +9,15 @@ Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio`
 - `waveform()` — amplitude over time; `colored=True` for spectral-centroid colouring
 - `spectrogram()` — mel spectrogram
 - `tempogram()` — tempo over time
+- `mfcc()` — Mel-frequency cepstral coefficients (timbre)
+- `tempo()` — tempo + beat tracking (beat times, inter-beat intervals, regularity)
+- `beat_statistics()` — circular statistics of beat-timing consistency
+- `chromagram()` — energy mapped onto the 12 pitch classes (CQT/STFT/CENS)
 - `hpss()` — Harmonic Percussive Source Separation; `residual=True` for a third component
 - `ssm()` — Self-Similarity Matrix; features: `'spectrogram'`, `'chromagram'`, `'tempogram'`
-- `descriptors()` — RMS energy, spectral flatness, centroid, bandwidth, rolloff
+- `descriptors()` — RMS energy, spectral flatness, centroid, bandwidth, rolloff; `save_data=True` to export the time series
+
+Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns an `MgAudio`).
 
 ## Quick example
 
