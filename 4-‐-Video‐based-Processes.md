@@ -44,9 +44,10 @@ mv = mg.MgVideo('/path/to/video.avi')
 
 motion_video = mv.motion()
 motion_video.show()
-mv.show(key='mgx')    # horizontal motiongram
+mv.show(key='horizontal')    # horizontal motiongram
 
 motiongrams = mv.motiongrams()
 motiongrams[0].show()   # horizontal
 motiongrams[1].show()   # vertical
+motiongrams.show(key='vertical')   # select a panel by orientation
 ```
