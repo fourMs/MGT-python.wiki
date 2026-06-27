@@ -8,7 +8,7 @@ Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio`
 
 - `waveform()` — amplitude over time; `colored=True` for spectral-centroid colouring
 - `spectrogram()` — mel spectrogram
-- `tempogram()` — tempo over time
+- `tempogram()` — tempo over time; drawn with a colorbar and the estimated tempo shown in the title (e.g. `… estimated tempo = 112.3 BPM`)
 - `mfcc()` — Mel-frequency cepstral coefficients (timbre)
 - `tempo()` — tempo + beat tracking (beat times, inter-beat intervals, regularity)
 - `beat_statistics()` — circular statistics of beat-timing consistency
