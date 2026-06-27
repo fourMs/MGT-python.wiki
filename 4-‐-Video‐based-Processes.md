@@ -28,7 +28,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionhistory()` — Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()` — 3D (x, y, t) silhouette point cloud (returns `MgFigure`)
 - `pose()` — skeleton estimation; MediaPipe (default; fast on plain CPU, 33 landmarks) or OpenPose (multi-person); optional per-marker motion trails (`marker_history`) (returns `MgVideo`)
-- `pose_waterfall()` — 3D spatio-temporal waterfall of pose-marker trajectories in `(x, time, y)` space, a pose-based counterpart to `silhouette_waterfall()` (returns `MgFigure`)
+- `pose_waterfall()` — 3D spatio-temporal waterfall of pose markers in `(x, time, y)` space; `style='trajectories'` (default, continuous per-marker paths), `'markers'`, `'skeleton'`, or `'both'` (markers/skeleton at sampled time slices), a pose-based counterpart to `silhouette_waterfall()` (returns `MgFigure`)
 - `flow.sparse()` — sparse optical flow (returns `MgVideo`)
 - `flow.dense()` — dense optical flow (returns `MgVideo`)
 - `blur_faces()` — face anonymisation (returns `MgVideo`)

@@ -35,4 +35,4 @@ mv = mg.MgVideo(
 
 ## Output files
 
-By default each method appends a suffix: `dance_history.avi`. Set `overwrite=True` to replace existing files, or leave `overwrite=False` (default) to auto-increment: `dance_history_0.avi`, `dance_history_1.avi`, etc.
+By default each method appends a suffix: `dance_history.avi`. With `overwrite=True` (default) an existing file is replaced in place; set `overwrite=False` for the old auto-increment behaviour: `dance_history_0.avi`, `dance_history_1.avi`, etc.
