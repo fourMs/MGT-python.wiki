@@ -46,9 +46,6 @@ On Mac OS, you can install FFmpeg via [Homebrew](https://brew.sh/):
 `brew install ffmpeg`
 
 If there is an error with creating symbolic links during the installation, try fixing it via `brew unlink vde`.
-Additionally, you need to install wget to be able to download the [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) models:
-
-`brew install wget`
 
 ### Windows
 
@@ -58,6 +55,10 @@ On Windows, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/
 
 Restart your computer and verify the installation by running `ffmpeg -version`.
 
+
+## Pose models
+
+Nothing extra is needed for pose estimation. The model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required). For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`; without it, `pose()` falls back to the OpenPose `body_25` backend, which also auto-downloads its weights on first use.
 
 ## Problems
 

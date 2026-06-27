@@ -30,6 +30,8 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `pose()` — skeleton estimation; MediaPipe (default; fast on plain CPU, 33 landmarks) or OpenPose (multi-person); optional per-marker motion trails (`marker_history`) (returns `MgVideo`)
 - `pose_waterfall()` — 3D spatio-temporal waterfall of pose markers in `(x, time, y)` space; `style='trajectories'` (default, continuous per-marker paths), `'markers'`, `'skeleton'`, or `'both'` (markers/skeleton at sampled time slices); `axes=False` for a clean render, `crop=True` to tighten to the data and trim whitespace; a pose-based counterpart to `silhouette_waterfall()` (returns `MgFigure`)
 - `pose_segments()` — circular (polar rose) motion plots + circular statistics (mean angle, resultant length R, circular std, range of motion, mean angular speed) for each body segment (the bone between two joints); saves a stats CSV (returns `MgFigure`)
+- `pose_center()` — centre the pose data on its global centroid (a 2D port of the MoCap Toolbox `mccenter`) (returns `MgFigure`)
+- `pose_distance()` — per-marker cumulative distance travelled plus the average across markers (a 2D port of the MoCap Toolbox `mccumdist`) (returns `MgFigure`)
 - `flow.sparse()` — sparse optical flow (returns `MgVideo`)
 - `flow.dense()` — dense optical flow (returns `MgVideo`)
 - `blur_faces()` — face anonymisation (returns `MgVideo`)
