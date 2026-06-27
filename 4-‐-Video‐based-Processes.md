@@ -13,7 +13,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
   - `motiongrams()` — motiongrams only (returns `MgList`)
   - `motionscore()` — average VMAF motion score (returns `float`)
 - `videograms()` — pixel intensity over time (returns `MgList`)
-- `ssm()` — Self-Similarity Matrix on motiongrams, videograms, or audio features
+- `ssm()` — Self-Similarity Matrix on motiongrams (use `combine=True` for one H+V motion SSM), videograms, or audio features
 - `subtract()` — background subtraction (returns `MgVideo`)
 - `grid()` — frame strip preview image (returns `MgImage`)
 - `history()` — overlaid past frames (returns `MgVideo`)
@@ -23,6 +23,10 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionvectors()` — codec motion-vector visualisation (returns `MgVideo`)
 - `eulerian()` — Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()` — sonification of the motiongram (returns `MgAudio`)
+- `stroboscope()` — chronophotography: silhouettes over time on one frame (returns `MgImage`)
+- `silhouette_waterfall()` — silhouette projection stacked over time (returns `MgImage`)
+- `motionhistory()` — Motion History Image, recency of motion (returns `MgImage`)
+- `spacetime_volume()` — 3D (x, y, t) silhouette point cloud (returns `MgFigure`)
 - `pose()` — skeleton estimation, MediaPipe or OpenPose, GPU-capable (returns `MgVideo`)
 - `flow.sparse()` — sparse optical flow (returns `MgVideo`)
 - `flow.dense()` — dense optical flow (returns `MgVideo`)
