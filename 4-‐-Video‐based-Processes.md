@@ -20,6 +20,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `average()` / `blend()` — average or composited image (returns `MgImage`)
 - `heatmap()` — where the video changes most (returns `MgImage`)
 - `motiontempo()` — dominant movement tempo in Hz/BPM (returns `MgFigure`)
+- `motiondescriptors()` — scalar movement descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC — spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
 - `motionvectors()` — codec motion-vector visualisation (returns `MgVideo`)
 - `eulerian()` — Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()` — sonification of the motiongram (returns `MgAudio`)
