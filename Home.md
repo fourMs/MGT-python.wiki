@@ -45,6 +45,17 @@ This wiki provides detailed documentation for individual MGT functions:
 - **[Function Chaining](8-‐-Chaining)** - Combining multiple operations
 - **[File Naming](9-‐-Output-File-Names)** - Output file conventions
 
+### Sound–Motion Analysis Toolkit
+
+Signal-level numpy/scipy functions (not `MgVideo`/`MgAudio` methods) for the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius):
+
+- **[Peak Picking and Cycle Analysis](10-‐-Peak-Picking-and-Cycle-Analysis)** - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting
+- **[Audio-Motion Alignment](11-‐-Audio‐Motion-Alignment)** - Lead/lag estimation, event matching, cross-source agreement
+- **[Quantity of Motion Toolkit](12-‐-Quantity-of-Motion-Toolkit)** - Band-limited QoM cores for position, pose and accelerometer data
+- **[Audio Feature Extraction](13-‐-Audio-Feature-Extraction)** - Scipy-only RMS/flux onsets, T60 decay, attack spectral centroid
+- **[Posturography and Physiology](14-‐-Posturography-and-Physiology)** - Sway metrics, complexity/dynamics measures, respiration rate
+- **[Motion Capture and Pose Trajectories](15-‐-Motion-Capture-and-Pose-Trajectories)** - QTM mocap I/O and MediaPipe landmark-trajectory extraction
+
 ## Backend
 
 The speed and efficiency of the MGT are made possible by the excellent [FFmpeg](https://ffmpeg.org/) project. Many of the toolbox functions are Python wrappers/bindings on FFmpeg commands called in a subprocess.
