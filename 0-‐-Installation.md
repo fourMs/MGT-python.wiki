@@ -58,7 +58,7 @@ Restart your computer and verify the installation by running `ffmpeg -version`.
 
 ## Pose models
 
-Nothing extra is needed for pose estimation. The model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required). For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`; without it, `pose()` falls back to the OpenPose `body_25` backend, which also auto-downloads its weights on first use.
+Nothing extra is needed for pose estimation. The model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required). For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`; without it, `pose()` falls back to the OpenPose `body_25` backend, which also auto-downloads its weights on first use. See [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) for pose rendering, landmark-trajectory extraction, and motion-capture I/O documentation.
 
 ## Problems
 

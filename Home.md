@@ -47,14 +47,11 @@ This wiki provides detailed documentation for individual MGT functions:
 
 ### Sound–Motion Analysis Toolkit
 
-Signal-level numpy/scipy functions (not `MgVideo`/`MgAudio` methods) for the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius):
+Signal-level numpy/scipy functions (mostly not `MgVideo`/`MgAudio` methods) for the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius):
 
-- **[Peak Picking and Cycle Analysis](10-‐-Peak-Picking-and-Cycle-Analysis)** - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting
-- **[Audio-Motion Alignment](11-‐-Audio‐Motion-Alignment)** - Lead/lag estimation, event matching, cross-source agreement
-- **[Quantity of Motion Toolkit](12-‐-Quantity-of-Motion-Toolkit)** - Band-limited QoM cores for position, pose and accelerometer data
-- **[Audio Feature Extraction](13-‐-Audio-Feature-Extraction)** - Scipy-only RMS/flux onsets, T60 decay, attack spectral centroid
-- **[Posturography and Physiology](14-‐-Posturography-and-Physiology)** - Sway metrics, complexity/dynamics measures, respiration rate
-- **[Motion Capture and Pose Trajectories](15-‐-Motion-Capture-and-Pose-Trajectories)** - QTM mocap I/O and MediaPipe landmark-trajectory extraction
+- **[Pulse, Cycles and Alignment](10-‐-Pulse,-Cycles-and-Alignment)** - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
+- **[Motion, Audio and Posturography Toolkit](11-‐-Motion,-Audio-and-Posturography-Toolkit)** - Band-limited QoM cores for position/pose/accelerometer data; scipy-only audio RMS/flux onsets, T60 decay, attack spectral centroid; sway metrics, complexity/dynamics measures, respiration rate
+- **[Pose and Motion Capture](12-‐-Pose-and-Motion-Capture)** - `MgVideo.pose()` skeleton rendering; MediaPipe landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
 
 ## Backend
 

@@ -57,29 +57,9 @@ motiongrams[1].show()   # vertical
 motiongrams.show(key='vertical')   # select a panel by orientation
 ```
 
-## Pose waterfall
+## Pose rendering
 
-`pose_waterfall()` renders a 3D spatio-temporal waterfall of the pose markers flowing through `(x, time, y)` space. `style='trajectories'` (default) draws continuous per-marker paths; `'markers'`, `'skeleton'`, and `'both'` draw the pose at `n_samples` time slices (coloured by time). Use `axes=False` for a clean render and `crop=True` to tighten to the data.
-
-```python
-mv.pose_waterfall(style='trajectories').show()
-mv.pose_waterfall(style='skeleton', crop=True).show()
-```
-
-![Pose waterfall (trajectories)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_waterfall_trajectories.png)
-
-![Pose waterfall (skeleton)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_waterfall_skeleton.png)
-
-## Pose segments
-
-`pose_segments()` analyses each body segment (the bone between two connected joints, e.g. shoulder→elbow) and draws a grid of polar rose plots — one per segment — of its orientation-angle distribution, with circular statistics. It returns an `MgFigure` and saves a per-segment stats CSV (mean angle, resultant length R, circular std, range of motion, mean angular speed). It reuses cached pose keypoints from a prior `pose()` call, otherwise runs `pose()` first.
-
-```python
-mv.pose_segments().show()
-mv.pose_segments(n_bins=24, cmap='magma', ncols=4).show()
-```
-
-![Pose segments circular statistics](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_segments.png)
+`pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, and `pose_distance()` are documented in detail — with full examples and renders — on the dedicated [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) page, alongside the array-level pose/mocap toolkits (`_posetools` landmark extraction, `_mocap` QTM I/O).
 
 ## Audio–movement analysis
 
