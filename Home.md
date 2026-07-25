@@ -44,6 +44,7 @@ This wiki provides detailed documentation for individual MGT functions:
 - **[Filtering Effects](7-‐-The-Effects-of-Filtering)** - Understanding filter parameters
 - **[Function Chaining](8-‐-Chaining)** - Combining multiple operations
 - **[File Naming](9-‐-Output-File-Names)** - Output file conventions
+- **[Working with ambiscape](13-‐-Working-with-ambiscape)** - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
 
 ### Sound–Motion Analysis Toolkit
 
