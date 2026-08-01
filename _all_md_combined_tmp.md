@@ -97,13 +97,13 @@ Remember that a video recording meant for analytical purposes is quite different
 
 Even though a controlled environment may be the best choice from a purely scientific point of view, it is possible to obtain useful recordings for analytical purposes also out in the field. This, however, requires some planning and attention to detail. Here are a few things to consider:
 
--   **Foreground/background:** Place the subject in front of a background that is as plain as possible so it is possible to discern easily between the important and non-important elements in the image. Avoid backgrounds with moving objects since these may influence the analysis.
+-   Foreground/background: Place the subject in front of a background that is as plain as possible so it is possible to discern easily between the important and non-important elements in the image. Avoid backgrounds with moving objects since these may influence the analysis.
 
--   **Lighting:** Avoid changing lights, as they will influence the final video. It may be worth recording with an infrared camera in dark locations or if the lights change rapidly (such as in a disco or club concert). Some consumer cameras have a "night mode" that serves the same purpose. Even though such recordings' visual results may be unsatisfactory, they can still work well for computer-based motion analysis.
+-   Lighting: Avoid changing lights, as they will influence the final video. It may be worth recording with an infrared camera in dark locations or if the lights change rapidly (such as in a disco or club concert). Some consumer cameras have a "night mode" that serves the same purpose. Even though such recordings' visual results may be unsatisfactory, they can still work well for computer-based motion analysis.
 
--   **Camera placement:** Place the camera on a tripod, and avoid moving the camera while recording. Panning and zooming make it more challenging to analyze the content of the recordings later. If both overview images and close-ups are needed, using two (or more) cameras to capture different parts of the scene in question is better.
+-   Camera placement: Place the camera on a tripod, and avoid moving the camera while recording. Panning and zooming make it more challenging to analyze the content of the recordings later. If both overview images and close-ups are needed, using two (or more) cameras to capture different parts of the scene in question is better.
 
--   **Image quality:** It is always best to record at the highest possible spatial (number of pixels), temporal (frames per second), and compression (format and ratio) settings the camera allows for. However, the most important thing is to find a balance between image quality, file size, and processing time.
+-   Image quality: It is always best to record at the highest possible spatial (number of pixels), temporal (frames per second), and compression (format and ratio) settings the camera allows for. However, the most important thing is to find a balance between image quality, file size, and processing time.
 
 As mentioned, a video recording can be used as the starting point for qualitative and quantitative analysis. We will look at several possibilities, moving from more qualitative visualization methods to advanced motion capture techniques.To work with video files in `musicalgestures`, we use the `MgVideo` class. It is responsible for pointing to the file location, performing all preprocessing steps, or keeping tabs on alternate versions of the same file (like .avi and .mp4). All the more advanced processing functions are methods of the `MgVideo`. For more detailed information, visit the [documentation](https://github.com/fourMs/MGT-python/blob/master/docs/MODULES.md). 
 
@@ -165,9 +165,9 @@ source_video.info('format')
 
 In the field of [video compression](https://en.wikipedia.org/wiki/Video_compression) a [video frame](https://en.wikipedia.org/wiki/Video_frame) is compressed using different [algorithms](https://en.wikipedia.org/wiki/Algorithm) with different advantages and disadvantages, centered mainly around amount of [data compression](https://en.wikipedia.org/wiki/Data_compression). These different algorithms for video frames are called picture types or frame types. The three major picture types used in the different video algorithms are I, P, and B. They are different in the following characteristics:
 
-- **I‑frames** are the least compressible but don't require other video frames to decode.
-- **P‑frames** can use data from previous frames to decompress and are more compressible than I‑frames.
-- **B‑frames** can use both previous and forward frames for data reference to get the highest data compression.
+- I‑frames are the least compressible but don't require other video frames to decode.
+- P‑frames can use data from previous frames to decompress and are more compressible than I‑frames.
+- B‑frames can use both previous and forward frames for data reference to get the highest data compression.
 
 | ![Overview of the structure of the video stream with I/P/B frames.](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/ipb.png) |
 | :-: |
@@ -1347,10 +1347,10 @@ The toolbox was initially developed to analyze music-related body motion (of mus
 We've recently added a complete set of modern examples and enhanced documentation:
 
 ### Ready-to-Run Examples
-- **[Advanced Video Processing](https://github.com/fourMs/MGT-python/blob/master/examples/advanced_video_processing.py)** - Complete motion analysis workflow with custom preprocessing
-- **[Audio Analysis](https://github.com/fourMs/MGT-python/blob/master/examples/audio_analysis_example.py)** - Waveforms, spectrograms, and audio features
-- **[Batch Processing](https://github.com/fourMs/MGT-python/blob/master/examples/batch_processing_example.py)** - Process multiple videos efficiently
-- **[Pose Estimation](https://github.com/fourMs/MGT-python/blob/master/examples/pose_estimation_example.py)** - Human pose tracking and analysis
+- [Advanced Video Processing](https://github.com/fourMs/MGT-python/blob/master/examples/advanced_video_processing.py) - Complete motion analysis workflow with custom preprocessing
+- [Audio Analysis](https://github.com/fourMs/MGT-python/blob/master/examples/audio_analysis_example.py) - Waveforms, spectrograms, and audio features
+- [Batch Processing](https://github.com/fourMs/MGT-python/blob/master/examples/batch_processing_example.py) - Process multiple videos efficiently
+- [Pose Estimation](https://github.com/fourMs/MGT-python/blob/master/examples/pose_estimation_example.py) - Human pose tracking and analysis
 
 ### Enhanced Documentation
 - [Complete Documentation Site](https://mgt-python.readthedocs.io/)
@@ -1367,24 +1367,24 @@ The Musical Gestures Toolbox contains functions to analyze and visualize video, 
 
 ### Getting Started Options
 
-1. **For Quick Start**: Check out our [new examples](https://github.com/fourMs/MGT-python/tree/master/examples/) - modern Python scripts you can run immediately
-2. **For Learning**: Use the [traditional Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) or run it [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
-3. **For Reference**: Browse the detailed function documentation in this wiki
+1. For Quick Start: Check out our [new examples](https://github.com/fourMs/MGT-python/tree/master/examples/) - modern Python scripts you can run immediately
+2. For Learning: Use the [traditional Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) or run it [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
+3. For Reference: Browse the detailed function documentation in this wiki
 
 ## Wiki Navigation
 
 This wiki provides detailed documentation for individual MGT functions:
 
-- **[Installation](0-‐-Installation)** - Setup instructions for all platforms
-- **[Video Basics](1-‐-Video-Basics)** - Understanding video processing concepts
-- **[Loading Videos](2-‐-Loading-and-showing-videos)** - How to load and display videos
-- **[Preprocessing](3-‐-Preprocessing)** - Video preprocessing techniques
-- **[Video Analysis](4-‐-Video‐based-Processes)** - Motion analysis and visualization
-- **[Audio Analysis](5-‐-Audio‐based-Processes)** - Audio processing functions
-- **[Output Management](6-‐-Figures,-Images,-Lists)** - Working with results
-- **[Filtering Effects](7-‐-The-Effects-of-Filtering)** - Understanding filter parameters
-- **[Function Chaining](8-‐-Chaining)** - Combining multiple operations
-- **[File Naming](9-‐-Output-File-Names)** - Output file conventions
+- [Installation](0-‐-Installation) - Setup instructions for all platforms
+- [Video Basics](1-‐-Video-Basics) - Understanding video processing concepts
+- [Loading Videos](2-‐-Loading-and-showing-videos) - How to load and display videos
+- [Preprocessing](3-‐-Preprocessing) - Video preprocessing techniques
+- [Video Analysis](4-‐-Video‐based-Processes) - Motion analysis and visualization
+- [Audio Analysis](5-‐-Audio‐based-Processes) - Audio processing functions
+- [Output Management](6-‐-Figures,-Images,-Lists) - Working with results
+- [Filtering Effects](7-‐-The-Effects-of-Filtering) - Understanding filter parameters
+- [Function Chaining](8-‐-Chaining) - Combining multiple operations
+- [File Naming](9-‐-Output-File-Names) - Output file conventions
 
 ## Backend
 

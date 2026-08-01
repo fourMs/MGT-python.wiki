@@ -1,4 +1,4 @@
-For complete documentation see **[Loading & Showing](https://fourms.github.io/MGT-python/user-guide/loading/)** on the docs site.
+For complete documentation see [Loading & Showing](https://fourms.github.io/MGT-python/user-guide/loading/) on the docs site.
 
 ---
 

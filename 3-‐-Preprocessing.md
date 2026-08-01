@@ -1,4 +1,4 @@
-For complete documentation see **[Preprocessing](https://fourms.github.io/MGT-python/user-guide/preprocessing/)** on the docs site.
+For complete documentation see [Preprocessing](https://fourms.github.io/MGT-python/user-guide/preprocessing/) on the docs site.
 
 ---
 
@@ -35,7 +35,7 @@ mv = mg.MgVideo(
 
 ## Resampling (frame rate, speed, frame decimation)
 
-`resample()` is a **method** on an already-loaded `MgVideo`. It returns a **new** `MgVideo` and leaves the original untouched:
+`resample()` is a method on an already-loaded `MgVideo`. It returns a new `MgVideo` and leaves the original untouched:
 
 ```python
 mv = mg.MgVideo('/path/to/video.avi')

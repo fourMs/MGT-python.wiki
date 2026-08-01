@@ -68,7 +68,7 @@ impacts = mg.impact_events(wrists, fps=result['fps'])
 
 - `read_qtm_tsv(path)` — robust reader for Qualisys Track Manager (QTM) TSV exports: locates the `MARKER_NAMES` header, autodetects the numeric data block, converts exact-zero XYZ gap-fills to `NaN`, falls back from UTF-8 to latin-1. Returns `(marker_names, data, fs)` with `data` of shape `(T, M, 3)`.
 - `compare_modality_envelopes(env_a, env_b, fs_a, fs_b)` — resample two precomputed motion envelopes onto a common one-second grid and correlate them, e.g. to validate a video-pose QoM envelope against a mocap QoM envelope. Returns `{"r", "n"}`.
-- `dominant_frequency(x, fs, band=(0.3, 4.0))` — dominant Welch spectral peak of a signal within a band (e.g. a body-part speed or vertical-position signal). **Not re-exported at the top level** (it would shadow `musicalgestures.dominant_frequency` from `_analysis`) — call it as `musicalgestures._mocap.dominant_frequency(...)`.
+- `dominant_frequency(x, fs, band=(0.3, 4.0))` — dominant Welch spectral peak of a signal within a band (e.g. a body-part speed or vertical-position signal). Not re-exported at the top level (it would shadow `musicalgestures.dominant_frequency` from `_analysis`) — call it as `musicalgestures._mocap.dominant_frequency(...)`.
 
 ### Quick example
 

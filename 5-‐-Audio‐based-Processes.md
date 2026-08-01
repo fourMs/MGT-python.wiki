@@ -1,4 +1,4 @@
-For complete documentation see **[Audio Analysis](https://fourms.github.io/MGT-python/user-guide/audio-analysis/)** on the docs site.
+For complete documentation see [Audio Analysis](https://fourms.github.io/MGT-python/user-guide/audio-analysis/) on the docs site.
 
 ---
 

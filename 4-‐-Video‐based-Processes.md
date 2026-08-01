@@ -1,4 +1,4 @@
-For complete documentation see **[Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/)** on the docs site.
+For complete documentation see [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/) on the docs site.
 
 ---
 
@@ -63,7 +63,7 @@ motiongrams.show(key='vertical')   # select a panel by orientation
 
 ## Audio–movement analysis
 
-These `MgVideo` methods compare a single performer's **sound** with their **movement** (the video must have an audio track). Each returns an `MgFigure` with numeric results in `.data`; most also save a CSV.
+These `MgVideo` methods compare a single performer's sound with their movement (the video must have an audio track). Each returns an `MgFigure` with numeric results in `.data`; most also save a CSV.
 
 - `tempo_similarity()` — audio tempo vs. movement tempo: BPM, ratio + nearest harmonic, cross-correlation peak/lag, zero-lag correlation
 - `phase_synchrony(fmin=0.5, fmax=4.0)` — band-passes audio onset + movement QoM to the tempo band and compares instantaneous phases (Hilbert); reports the phase-locking value (PLV, 0–1) + a polar phase-difference histogram

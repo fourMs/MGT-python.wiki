@@ -1,4 +1,4 @@
-Plain numpy/scipy functions for pulse-level analysis of any 1-D signal or event-time array (onset-detection functions, quantity-of-motion curves, accelerometer speed, audio envelopes, ...). No `MgVideo`/`MgAudio` object is required. This page covers two closely related toolkits: **peak-picking and cycle analysis** (segmenting a stream of onsets into rhythmic cycles) and **audio–motion alignment** (lead/lag and event-matching between two independently-clocked streams).
+Plain numpy/scipy functions for pulse-level analysis of any 1-D signal or event-time array (onset-detection functions, quantity-of-motion curves, accelerometer speed, audio envelopes, ...). No `MgVideo`/`MgAudio` object is required. This page covers two closely related toolkits: peak-picking and cycle analysis (segmenting a stream of onsets into rhythmic cycles) and audio–motion alignment (lead/lag and event-matching between two independently-clocked streams).
 
 ---
 

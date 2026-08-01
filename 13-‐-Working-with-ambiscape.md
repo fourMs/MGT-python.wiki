@@ -1,4 +1,4 @@
-MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are sister toolboxes from the fourMs lab: **MGT owns the pixels, ambiscape owns the samples**. MGT does motion analysis, pose, visualization, and 360-degree video handling; ambiscape does soundscape levels, spatial audio, sound-event taxonomies, and long-duration session analysis. This page documents how to use them together on one recording session — the shared time base, the audio bridge, device synchronization, and the per-camera 360 workflow.
+MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are sister toolboxes from the fourMs lab: MGT owns the pixels, ambiscape owns the samples. MGT does motion analysis, pose, visualization, and 360-degree video handling; ambiscape does soundscape levels, spatial audio, sound-event taxonomies, and long-duration session analysis. This page documents how to use them together on one recording session — the shared time base, the audio bridge, device synchronization, and the per-camera 360 workflow.
 
 The ambiscape-side version of this page is [Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python) in the ambiscape wiki.
 
@@ -21,7 +21,7 @@ pip install "musicalgestures[soundscape]"   # adds ambiscape
 
 ## The shared time base
 
-Everything joins on the wall clock. Both toolboxes parse recording start times from filename stamps with **byte-identical rules**: a `YYYYMMDD_HHMMSS` or `YYMMDD_HHMMSS` stamp anywhere in the filename (phones, recorders, and 360 cameras name files this way out of the box). ambiscape additionally reads BWF `bext` timestamps in WAVs; MGT falls back to file mtime.
+Everything joins on the wall clock. Both toolboxes parse recording start times from filename stamps with byte-identical rules: a `YYYYMMDD_HHMMSS` or `YYMMDD_HHMMSS` stamp anywhere in the filename (phones, recorders, and 360 cameras name files this way out of the box). ambiscape additionally reads BWF `bext` timestamps in WAVs; MGT falls back to file mtime.
 
 ```python
 from musicalgestures._timecode import filename_datetime, media_start_datetime
@@ -97,10 +97,10 @@ Namespaces: `mot_` = MGT motion, `vis_` = ambiscape vision, `aud_` = audio serie
 
 | Camera | Video (MGT) | Audio (ambiscape ≥0.19) |
 |---|---|---|
-| **Insta360 X3/X4** (two `.insv` lens files) | `stitch_dual_fisheye(front, back)` or `Mg360Video.from_dual_fisheye()`; `calibrate_dual_fisheye_fov()` finds the true lens FOV from a probe frame | drop the `.insv` in a session folder — ingests directly. Caveat: Insta360 4-channel audio is **not** B-format ambisonics; treat spatial metrics from it as unreliable |
-| **GoPro MAX / MAX2** (`.360`, custom EAC) | `flatten_gopro360(path)` — probe-driven (also accepts chunk-merged `.mkv`); MAX2 resolutions are scaled and experimental | ingests the **4-channel AmbiX PCM track** automatically (best-stream selection beats the stereo AAC), cached at 24-bit |
-| **Ricoh Theta S** (legacy dual-fisheye `.MP4`) | `flatten_theta360(path)` — explicit invocation (the rotated lenses defeat plain `v360`); `fov_deg`/`roll_deg` tunable | mono audio; ingests as-is |
-| **Garmin VIRB 360** (`.MP4`/`.GLV`) | already equirectangular — nothing to flatten; RAW-mode 200° hemisphere pairs go through `stitch_dual_fisheye` | 4-channel AmbiX with an **empty Z**: azimuth valid, elevation meaningless; prefer in-camera originals over VIRB Edit exports |
+| Insta360 X3/X4 (two `.insv` lens files) | `stitch_dual_fisheye(front, back)` or `Mg360Video.from_dual_fisheye()`; `calibrate_dual_fisheye_fov()` finds the true lens FOV from a probe frame | drop the `.insv` in a session folder — ingests directly. Caveat: Insta360 4-channel audio is not B-format ambisonics; treat spatial metrics from it as unreliable |
+| GoPro MAX / MAX2 (`.360`, custom EAC) | `flatten_gopro360(path)` — probe-driven (also accepts chunk-merged `.mkv`); MAX2 resolutions are scaled and experimental | ingests the 4-channel AmbiX PCM track automatically (best-stream selection beats the stereo AAC), cached at 24-bit |
+| Ricoh Theta S (legacy dual-fisheye `.MP4`) | `flatten_theta360(path)` — explicit invocation (the rotated lenses defeat plain `v360`); `fov_deg`/`roll_deg` tunable | mono audio; ingests as-is |
+| Garmin VIRB 360 (`.MP4`/`.GLV`) | already equirectangular — nothing to flatten; RAW-mode 200° hemisphere pairs go through `stitch_dual_fisheye` | 4-channel AmbiX with an empty Z: azimuth valid, elevation meaningless; prefer in-camera originals over VIRB Edit exports |
 
 Notes that save an afternoon: Insta360 `.lrv` proxies carry the same-bitrate audio as the `.insv` (fine for audio-only work); GoPro `.lrv` is plain dual-fisheye; iPhone spatial captures hold a 4-channel APAC track no non-Apple tool decodes — transfer originals and decode via `afconvert` on macOS 15+ before ambiscape can use it. GoPro and Theta S flattening are validated against real camera footage (the AMBIENT lab's 2023 four-camera comparison recordings): GoPro output is verified upright with continuous wrap, and Theta output matches the RICOH THETA app's own equirect export up to a yaw offset. MAX2 remains probe-scaled and experimental until a real MAX2 file is tested.
 
@@ -108,10 +108,10 @@ Notes that save an afternoon: Insta360 `.lrv` proxies carry the same-bitrate aud
 
 The Belfort (Bruges) session, 2026-07-24 — five devices, 36.5 minutes: iPhone video, Samsung 4K video + voice recorder, Insta360 in two rooms.
 
-1. **Align**: `align_recordings` on the overlapping pairs anchored everything to the network-synced phone clock (Insta360 −5 s).
-2. **Video**: `stitch_dual_fisheye` flattened both Insta360 recordings (calibrated FOV: 195°, not the nominal 190°).
-3. **Audio**: one ambiscape session over all five extracted tracks; `escapement` measured the tower clock's 1.649 s beat (±11 ms wander), `carillon --events` transcribed 29 distinct bell strike notes, `taxonomy` rendered the Schafer timeline and Schaeffer map.
-4. **Joint**: audio events time-stamped on the same clock as the flattened video — finding the drum-chime moment in the 360 footage is a timestamp lookup, not a search.
+1. Align: `align_recordings` on the overlapping pairs anchored everything to the network-synced phone clock (Insta360 −5 s).
+2. Video: `stitch_dual_fisheye` flattened both Insta360 recordings (calibrated FOV: 195°, not the nominal 190°).
+3. Audio: one ambiscape session over all five extracted tracks; `escapement` measured the tower clock's 1.649 s beat (±11 ms wander), `carillon --events` transcribed 29 distinct bell strike notes, `taxonomy` rendered the Schafer timeline and Schaeffer map.
+4. Joint: audio events time-stamped on the same clock as the flattened video — finding the drum-chime moment in the 360 footage is a timestamp lookup, not a search.
 
 ## See also
 

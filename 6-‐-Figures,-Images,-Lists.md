@@ -1,4 +1,4 @@
-For complete documentation see **[Working with Results](https://fourms.github.io/MGT-python/user-guide/results/)** on the docs site.
+For complete documentation see [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/) on the docs site.
 
 ---
 
