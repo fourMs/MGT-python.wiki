@@ -70,5 +70,5 @@ several implementations, so the same measure computed in two of them agrees.
 | Toolbox | What it is for | Docs |
 |---|---|---|
 | [ambiscape](https://github.com/fourMs/ambiscape) | soundscapes: the sonic ambience of a place | [wiki](https://github.com/fourMs/ambiscape/wiki) |
-| [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | no wiki yet |
+| [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | [wiki](https://github.com/fourMs/musiscape/wiki) |
 | [micromotion](https://github.com/fourMs/micromotion) | human micromotion: quantity of motion from markers, accelerometers, belts and force plates | [wiki](https://github.com/fourMs/micromotion/wiki) |
