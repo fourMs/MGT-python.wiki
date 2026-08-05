@@ -8,12 +8,16 @@ Functions computing quantity-of-motion (QoM) signal cores from position, pose-la
 
 ### Available functions
 
-- `band_limited_qom(pos, fs, lo=0.3, hi=15.0, order=4, auto_decimate=True)` — band-limited quantity of motion from a position trajectory: band-pass filter then per-frame speed. Automatically switches to a decimate+SOS regime for very low bands (e.g. 0.1–0.5 Hz postural sway) where a direct high-order band-pass would be fragile. Returns `(speed, fs_out)`.
+Every default band below is `micromotion.BAND`, 0.2–5 Hz. These functions moved to the
+`micromotion` package on 2026-07-29 and are re-exported here unchanged, so their reference
+documentation is at <https://fourms.github.io/micromotion/>.
+
+- `band_limited_qom(pos, fs, lo=0.2, hi=5.0, order=4, auto_decimate=True)` — band-limited quantity of motion from a position trajectory: band-pass filter then per-frame speed. Automatically switches to a decimate+SOS regime for very low bands (e.g. 0.1–0.5 Hz postural sway) where a direct high-order band-pass would be fragile. Returns `(speed, fs_out)`.
 - `accel_to_speed(acc, fs, highpass=0.3, order=2, normalize_gravity=False)` — integrated speed from a 3-axis accelerometer (the *stillstanding* study's "corpus method"): high-pass, integrate, high-pass again to kill drift.
-- `group_qom(points, fs, lo=0.3, hi=15.0, **kwargs)` — mean band-limited QoM (and mean speed envelope) over a group of markers/landmarks, e.g. head, shoulders, arms. Returns `(qom, speed, fs_out)`.
-- `pose_qom(landmarks, fs, lo=0.3, hi=5.0, **kwargs)` — `group_qom()` tuned for 2-D MediaPipe pose landmarks (px/s), with a band that avoids landmark jitter. (For extracting the landmarks themselves, see [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture).)
+- `group_qom(points, fs, lo=0.2, hi=5.0, **kwargs)` — mean band-limited QoM (and mean speed envelope) over a group of markers/landmarks, e.g. head, shoulders, arms. Returns `(qom, speed, fs_out)`.
+- `pose_qom(landmarks, fs, lo=0.2, hi=5.0, **kwargs)` — `group_qom()` tuned for 2-D MediaPipe pose landmarks (px/s), with a band that avoids landmark jitter. (For extracting the landmarks themselves, see [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture).)
 - `body_scale(landmarks, upper=(11, 12), lower=(23, 24))` — median torso length (shoulder-to-hip midpoint distance) as a body-size scale, for framing-invariant comparisons.
-- `normalized_qom(landmarks, fs, scale=None, lo=0.3, hi=5.0, ...)` — pose QoM divided by `body_scale()` (body-lengths per second) — invariant to camera framing/zoom.
+- `normalized_qom(landmarks, fs, scale=None, lo=0.2, hi=5.0, ...)` — pose QoM divided by `body_scale()` (body-lengths per second) — invariant to camera framing/zoom.
 - `grid_qom(frames, grid=(6, 4), region=(0.0, 1.0, 0.0, 1.0), threshold=8.0)` — spatial-grid QoM from a stack of grayscale frames: thresholded inter-frame difference averaged per grid cell; returns per-cell time series plus a mean-motion heatmap (audience-region motion mapping).
 - `envelope(x, fs, smooth=1.0, normalize=True)` — Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion/audio envelopes on a common scale.
 - `bin_series(x, fs, bin_s=1.0)` — mean of consecutive, non-overlapping bins (e.g. a per-second QoM envelope from a per-frame speed series).
