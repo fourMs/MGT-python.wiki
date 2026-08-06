@@ -8,7 +8,7 @@ Analysis methods return one of three result types:
 - `MgImage` — wraps a saved image file (`filename`, `of`, `fex`)
 - `MgList` — ordered collection; supports indexing, `len()`, `show()`, `+=`, `+`, and `as_figure()`
 
-## Quick example
+## Collecting and stacking results
 
 ```python
 import musicalgestures as mg
@@ -21,19 +21,15 @@ descriptors = mv.audio.descriptors()
 
 my_list = mg.MgList(spectrogram, tempogram, descriptors)
 my_list.show()                              # show each item
+my_list.as_figure(title='Analysis')         # stacked time-aligned plot
 
-fig = my_list.as_figure(title='Analysis')  # stacked time-aligned plot
-```
-
-## Combining figures into a stacked plot
-
-```python
-videograms = mv.videograms()
-everything = videograms + my_list
+everything = mv.videograms() + my_list      # concatenates into one flat MgList
 everything.as_figure(title='My Video').show()
 ```
 
 ## Custom titles
+
+Most, though not all, of the plotting methods take a `title`:
 
 ```python
 mv.motionplots(title='My Video - Motion')

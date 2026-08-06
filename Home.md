@@ -16,19 +16,10 @@ The Musical Gestures Toolbox contains functions to analyze and visualize video, 
 
 1. [Quick Start Tutorial](https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md)
 2. [Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)–can also be run [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
-3. Browse the detailed function documentation in this wiki
-4. [Examples Overview](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
-5. [Complete Documentation Site](https://fourms.github.io/MGT-python/)
+3. [Examples Overview](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
+4. [Complete Documentation Site](https://fourms.github.io/MGT-python/)
 
-## Recent Updates (April 2026)
-
-- CI and packaging reliability: Fixed modern setuptools compatibility by using a valid PEP 517 backend (`setuptools.build_meta`) and restoring a minimal `setup.py` shim (`setup()`) for metadata generation.
-- GitHub Actions modernization: Updated CI workflows to current action versions and removed a deprecated Node 20-based FFmpeg setup action from the Windows job.
-- GPU acceleration controls: Added optional CUDA paths for optical flow and face blurring with robust CPU fallback, and exposed `get_cuda_device_count()` to check OpenCV CUDA visibility.
-- Safer defaults for portability: `flow.dense()`, `flow.sparse()`, and `blur_faces()` now default to CPU (`use_gpu=False`), with explicit GPU opt-in.
-- Documentation alignment: Updated README/docs/API pages to reflect new GPU defaults and usage patterns, and aligned the docs citation with the SMC 2021 paper reference.
-- Test stability improvements: Added GPU-path tests and made ffprobe-dependent utility assertions more tolerant across platforms where frame/duration rounding differs slightly.
-- Notebook verification: The main toolbox notebook was executed with extended timeout and allow-errors mode to validate end-to-end execution in this environment.
+What changed in each release is kept in one place, the [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md), rather than repeated here.
 
 ## Wiki Navigation
 

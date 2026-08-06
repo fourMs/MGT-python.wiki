@@ -1,13 +1,8 @@
-Before moving on with introducing the specifics of the MG Toolbox, we will give a quick introduction to video files and formats. 
+Background concepts rather than API. For the classes and their methods see [Core Classes](https://fourms.github.io/MGT-python/user-guide/core-classes/) on the docs site.
 
-## Canonical Reference (Docs)
+---
 
-For canonical API/behavior details, use:
-
-- https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md
-- https://github.com/fourMs/MGT-python/blob/master/docs/user-guide/core-classes.md
-
-This wiki page focuses on background concepts and practical interpretation.
+Before moving on with introducing the specifics of the MG Toolbox, we will give a quick introduction to video files and formats.
 
 For researchers interested in studying humans and human motion, a regular video recording is often the easiest, fastest, and cheapest " motion capture" solution. Nowadays, everyone can access reasonably high-quality video cameras, even on their mobile phones. The cost of professional-quality video cameras is also within reach for many researchers.
 
@@ -25,7 +20,7 @@ The important thing to understand here is that a digital video file can be seen 
 
 This is a typical file dialogue with information about a file:
 
-![Video file information](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/video_info_320.png)
+![Video file information](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/video_info_320.png)
 
 Here, we can see the dimensions (640 pixels wide, 480 pixels tall) and framerate (30 frames per second).
 
@@ -41,7 +36,7 @@ In MGT, we rely on the fast and versatile [FFmpeg](https://ffmpeg.org/) that ena
 
 As this figure illustrates, a video file is just a series of matrices with numbers:
 
-![A video file is just a collection of numbers](https://github.com/fourMs/MGT-python/blob/master/wiki_pics/digital-video.png)
+![A video file is just a collection of numbers](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/digital-video.png)
 
 Each pixel is stored in a standard video file with a number between 0 and 255, where 0 means black and 255 means white. Color files have four planes, while greyscale images only need one plane.
 

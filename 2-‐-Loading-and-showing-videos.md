@@ -19,14 +19,14 @@ mv.show()                   # opens in a separate window (FFplay)
 mv.show(mode='notebook')    # embeds inline in a Jupyter notebook
 ```
 
-Use the `key` parameter to display a previously computed result:
+Use the `key` parameter to display a previously computed result. Re-running the method replaces what that key points at:
 
 ```python
 mv.motionvideo()
 mv.show(key='motion')           # shows the motion video
 
 mv.motionvideo(threshold=0.15)
-mv.show(key='motion')           # shows the newly rendered motion video
+mv.show(key='motion')           # now shows the newly rendered one
 ```
 
 ## Info

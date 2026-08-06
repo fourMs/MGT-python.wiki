@@ -1,13 +1,8 @@
-The MG Toolbox is being developed on the latest Linux, OSX, and Windows versions and should work well on all platforms. 
+For complete documentation see [Installation](https://fourms.github.io/MGT-python/installation/) on the docs site.
 
-## Canonical Reference (Docs)
+---
 
-For the most up-to-date and versioned installation guidance, use:
-
-- https://github.com/fourMs/MGT-python/blob/master/docs/installation.md
-- https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md
-
-This wiki page provides a quick practical overview.
+The MG Toolbox is being developed on the latest Linux, OSX, and Windows versions and should work well on all platforms.
 
 ## Installation
 
@@ -60,6 +55,7 @@ Restart your computer and verify the installation by running `ffmpeg -version`.
 
 Nothing extra is needed for pose estimation. The model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required). For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`; without it, `pose()` falls back to the OpenPose `body_25` backend, which also auto-downloads its weights on first use. See [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) for pose rendering, landmark-trajectory extraction, and motion-capture I/O documentation.
 
-## Problems
+## Optional extras
 
-Please help us improve the documentation of the toolbox by adding a comment in the [issues](https://github.com/fourMs/MGT-python/issues) section.
+- `pip install musicalgestures[pose]` — MediaPipe, for the default `pose()` backend and `extract_pose_landmarks()`
+- `pip install "musicalgestures[soundscape]"` — ambiscape, for the joint audio-visual workflow on [Working with ambiscape](13-‐-Working-with-ambiscape)

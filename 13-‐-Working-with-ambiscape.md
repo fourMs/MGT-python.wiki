@@ -1,6 +1,4 @@
-MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are sister toolboxes from the fourMs lab: MGT owns the pixels, ambiscape owns the samples. MGT does motion analysis, pose, visualization, and 360-degree video handling; ambiscape does soundscape levels, spatial audio, sound-event taxonomies, and long-duration session analysis. This page documents how to use them together on one recording session — the shared time base, the audio bridge, device synchronization, and the per-camera 360 workflow.
-
-The ambiscape-side version of this page is [Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python) in the ambiscape wiki.
+MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are sister toolboxes from the fourMs lab: MGT owns the pixels, ambiscape owns the samples. This page documents how to use them together on one recording session. The ambiscape-side version is [Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python) in the ambiscape wiki.
 
 ## The division of labour
 
@@ -94,6 +92,8 @@ merge_into_summary(mot, "session/analysis/summary.json")   # mot_qom_median, ...
 Namespaces: `mot_` = MGT motion, `vis_` = ambiscape vision, `aud_` = audio series exposed inside MGT.
 
 ## 360 cameras: who does what
+
+The flattening and stitching functions are not top-level exports. Import them from their modules: `stitch_dual_fisheye` and `calibrate_dual_fisheye_fov` from `musicalgestures._360video`, `flatten_gopro360` and `flatten_theta360` from `musicalgestures._remap360`. `Mg360Video` is available as `mg.Mg360Video`.
 
 | Camera | Video (MGT) | Audio (ambiscape ≥0.19) |
 |---|---|---|

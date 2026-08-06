@@ -28,11 +28,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `silhouette_waterfall()` — silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
 - `motionhistory()` — Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()` — 3D (x, y, t) silhouette point cloud (returns `MgFigure`)
-- `pose()` — skeleton estimation; MediaPipe (default; fast on plain CPU, 33 landmarks) or OpenPose (multi-person); optional per-marker motion trails (`marker_history`) (returns `MgVideo`)
-- `pose_waterfall()` — 3D spatio-temporal waterfall of pose markers in `(x, time, y)` space; `style='trajectories'` (default, continuous per-marker paths), `'markers'`, `'skeleton'`, or `'both'` (markers/skeleton at sampled time slices); `axes=False` for a clean render, `crop=True` to tighten to the data and trim whitespace; a pose-based counterpart to `silhouette_waterfall()` (returns `MgFigure`)
-- `pose_segments()` — circular (polar rose) motion plots + circular statistics (mean angle, resultant length R, circular std, range of motion, mean angular speed) for each body segment (the bone between two joints); saves a stats CSV (returns `MgFigure`)
-- `pose_center()` — centre the pose data on its global centroid (a 2D port of the MoCap Toolbox `mccenter`) (returns `MgFigure`)
-- `pose_distance()` — per-marker cumulative distance travelled plus the average across markers (a 2D port of the MoCap Toolbox `mccumdist`) (returns `MgFigure`)
+- `pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, `pose_distance()` — skeleton estimation and the plots derived from it, documented with their options and renders on [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture)
 - `flow.sparse()` — sparse optical flow (returns `MgVideo`)
 - `flow.dense()` — dense optical flow (returns `MgVideo`)
 - `blur_faces()` — face anonymisation (returns `MgVideo`)
@@ -56,10 +52,6 @@ motiongrams[0].show()   # horizontal
 motiongrams[1].show()   # vertical
 motiongrams.show(key='vertical')   # select a panel by orientation
 ```
-
-## Pose rendering
-
-`pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, and `pose_distance()` are documented in detail — with full examples and renders — on the dedicated [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) page, alongside the array-level pose/mocap toolkits (`_posetools` landmark extraction, `_mocap` QTM I/O).
 
 ## Audio–movement analysis
 
