@@ -64,7 +64,7 @@ impacts = mg.impact_events(wrists, fps=result['fps'])
 
 ## Mocap I/O (`micromotion.mocap`, re-exported as `musicalgestures._mocap`)
 
-These three moved to [micromotion](https://github.com/fourMs/micromotion) on 2026-07-29 and are re-exported here unchanged, so their signatures and return values are documented once, at <https://fourms.github.io/micromotion/>. New code should import from `micromotion` directly.
+These three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported here, so their signatures and return values are documented once, at <https://fourms.github.io/micromotion/>. New code should import from `micromotion` directly.
 
 - `read_qtm_tsv()` — robust reader for Qualisys Track Manager (QTM) TSV exports: locates the `MARKER_NAMES` header, autodetects the numeric data block, converts exact-zero XYZ gap-fills to `NaN`, falls back from UTF-8 to latin-1. Returns `(marker_names, data, fs)` with `data` of shape `(T, M, 3)`.
 - `compare_modality_envelopes()` — resample two precomputed motion envelopes onto a common one-second grid and correlate them, for example to validate a video-pose QoM envelope against a mocap QoM envelope. Returns `{"r", "n"}`.
@@ -81,7 +81,7 @@ agreement = mg.compare_modality_envelopes(mocap_env, video_env, fs_a=fs, fs_b=30
 
 The pose-rendering `MgVideo` methods (`pose()`, `pose_waterfall()`, `pose_segments()`) are core toolbox features, not tied to a specific study; `pose_center()` and `pose_distance()` are 2D ports of the MoCap Toolbox's `mccenter`/`mccumdist`.
 
-The mocap I/O and `_posetools` come from the *still standing* and Westney-comparisons studies (Jensenius). `read_qtm_tsv()` consolidates several near-duplicate QTM loaders copy-pasted across the study scripts, and `compare_modality_envelopes()` is the MediaPipe-versus-mocap validation from the *still standing* study; both now live in micromotion. `_posetools` is consolidated from the author's study extractors, *stillstanding*'s `mp_extract_westney.py` and `pose_motion.py` and the Westney-comparisons study's `concert_mediapipe.py`, `reh_pose.py` and `a1_labstage.py`, plus the cymbal-comparison study's markerless striking-wrist speed and kinematic impact detection. That last pair is reimplemented from the paper's method description, and its numeric defaults are that study's PROVISIONAL values for 120 Hz mocap hand data, to be tuned per dataset.
+The mocap I/O and `_posetools` come from the *still standing* and Westney-comparisons studies (Jensenius). `read_qtm_tsv()` is a single robust QTM loader for the formats those studies used, and `compare_modality_envelopes()` is the MediaPipe-versus-mocap validation from the *still standing* study; both live in micromotion. `_posetools` covers the studies' landmark extraction plus the cymbal-comparison study's markerless striking-wrist speed and kinematic impact detection. That last pair follows the paper's method description, and its numeric defaults are that study's provisional values for 120 Hz mocap hand data, to be tuned per dataset.
 
 ## API docs
 

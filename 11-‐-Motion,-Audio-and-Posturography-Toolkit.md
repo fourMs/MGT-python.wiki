@@ -6,9 +6,9 @@ Two of the three live in [micromotion](https://github.com/fourMs/micromotion) an
 
 ## Quantity of motion (`micromotion.qom`, re-exported as `musicalgestures._qom`)
 
-Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerometer data. These are the unified cores behind band-limited QoM in the *stillstanding* and Westney-comparisons studies. They moved out of MGT into `micromotion` on 2026-07-29 so that one implementation exists rather than two. Behaviour is unchanged and `import musicalgestures as mg` still reaches them, but new code should import from `micromotion` directly.
+Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerometer data, shared by the *stillstanding* and Westney-comparisons studies. They live in `micromotion` and are re-exported by MGT, so `import musicalgestures as mg` reaches them; new code should import from `micromotion` directly.
 
-Reference documentation, including the band each function uses and what it returns: <https://fourms.github.io/micromotion/>. The default band is `micromotion.BAND`, currently 0.2–5 Hz.
+Reference documentation, including the band each function uses and what it returns: <https://fourms.github.io/micromotion/>. The default band is `micromotion.BAND` (0.2–5 Hz).
 
 - `band_limited_qom()` — band-limited QoM from a position trajectory: band-pass filter, then per-frame speed. Switches to a decimate-and-SOS regime for very low bands, such as 0.1–0.5 Hz postural sway, where a direct high-order band-pass is fragile. Returns `(speed, fs_out)`.
 - `accel_to_speed()` — integrated speed from a 3-axis accelerometer, the *stillstanding* study's "corpus method": high-pass, integrate, then high-pass again to kill drift.
@@ -39,7 +39,7 @@ env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 
 ## Audio feature extraction (`_audiofeatures`)
 
-Scipy-only audio feature extraction for sound–motion analysis, and the one toolkit on this page that MGT still owns. These are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](5-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](10-‐-Pulse,-Cycles-and-Alignment).
+Scipy-only audio feature extraction for sound–motion analysis, and the one toolkit on this page implemented in MGT itself. These are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](5-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](10-‐-Pulse,-Cycles-and-Alignment).
 
 ### Available functions
 
@@ -67,7 +67,7 @@ centroid = mg.attack_spectral_centroid(y, sr)
 
 ## Posturography and physiology (`micromotion.balance` / `micromotion.physio`)
 
-Posturography (sway) and physiology signal features ported from the *still standing* study. These operate on plain arrays, a centre-of-pressure or marker path, a respiration waveform, with no study-specific loaders or axis conventions. They moved to `micromotion` on the same date as the QoM cores and are re-exported here as `musicalgestures._posture` and `musicalgestures._physio`. Signatures, defaults and return values: <https://fourms.github.io/micromotion/>.
+Posturography (sway) and physiology signal features from the *still standing* study. These operate on plain arrays, a centre-of-pressure or marker path, a respiration waveform, with no study-specific loaders or axis conventions. They live in `micromotion` and are re-exported as `musicalgestures._posture` and `musicalgestures._physio`. Signatures, defaults and return values: <https://fourms.github.io/micromotion/>.
 
 ### Posturography (`micromotion.balance`)
 
@@ -102,9 +102,9 @@ fractions = mg.spectral_band_fractions(
 
 ## Provenance
 
-QoM, from the *stillstanding* and Westney-comparisons studies (Jensenius). `band_limited_qom()` unifies the band-limited QoM cores used on mocap markers (mm), MediaPipe landmarks (px) and slow postural sway across both studies. `accel_to_speed()` is the *stillstanding* study's chest-accelerometer corpus method. `body_scale()` and `normalized_qom()` come from the Westney-comparisons study's framing-invariant with-and-without-audience comparison of a pianist's motion, and `grid_qom()` from its audience-region motion mapping in a concert hall.
+QoM, from the *stillstanding* and Westney-comparisons studies (Jensenius). `band_limited_qom()` is the shared band-limited QoM core for mocap markers (mm), MediaPipe landmarks (px) and slow postural sway across both studies. `accel_to_speed()` is the *stillstanding* study's chest-accelerometer corpus method. `body_scale()` and `normalized_qom()` come from the Westney-comparisons study's framing-invariant with-and-without-audience comparison of a pianist's motion, and `grid_qom()` from its audience-region motion mapping in a concert hall.
 
-Audio features, from the cymbal-comparison and Westney-comparisons studies (Jensenius). `rms_envelope()`, `energy_onsets()`, `t60_backward_decay()` and `attack_spectral_centroid()` reimplement the cymbal-comparison paper's method descriptions, and their numeric defaults are PROVISIONAL, to be tuned per dataset. `spectral_flux()` and `spectral_flux_onsets()` come from the Westney-comparisons study.
+Audio features, from the cymbal-comparison and Westney-comparisons studies (Jensenius). `rms_envelope()`, `energy_onsets()`, `t60_backward_decay()` and `attack_spectral_centroid()` follow the cymbal-comparison paper's method descriptions, and their numeric defaults are provisional, to be tuned per dataset. `spectral_flux()` and `spectral_flux_onsets()` come from the Westney-comparisons study.
 
 Posturography and physiology, from the *still standing* study (Jensenius): micromotion analyses of the international standstill championships and related datasets, covering balance, sway dynamics, sway texture, sway direction and spatial range, plus the Deichman and Equivital respiration and cardiorespiratory-artifact analyses. The from-scratch SDA, DFA and sample-entropy implementations are validated against known-answer synthetic signals in the test suite.
 

@@ -4,9 +4,9 @@ For exact filter semantics and defaults see [`_filter`](https://fourms.github.io
 
 When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](4-‐-Video‐based-Processes).
 
-The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) basically "removes" pixels (ie. turns them to black) if their luminosity is under a defined threshold. In our implementation the `threshold` parameter works in a normalized space: 0 to 1 for 0% and 100% respectively, where 100% means white.
+The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) "removes" pixels (i.e. turns them to black) if their luminosity is under a defined threshold. In MGT-python the `threshold` parameter works in a normalised space: 0 to 1 for 0% and 100% respectively, where 100% means white.
 
-Finding the right threshold value is crucial for accurate motion extraction. Let's see a few examples.
+Finding the right threshold value is crucial for accurate motion extraction. A few examples follow.
 
 ## Example 1 | `threshold=0`
 
@@ -33,7 +33,7 @@ Adding just a little bit of thresholding (0.02 here) will drastically improve th
 
 ## Example 3 | `threshold=0.1`
 
-The standard threshold value (0.1) generally works well for many types of videos.
+A moderate threshold such as 0.1 generally works well for many types of videos. (The `MgVideo` default is 0.05.)
 
 |![Vertical motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/filtering_filter10_mgx.png)|
 |:-:|
@@ -50,4 +50,4 @@ A more extreme value (for example 0.5) will remove quite a lot of the content, b
 |![Horizontal motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/filtering_filter50_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, 50% threshold filter*|
 
-As the above examples have shown, choosing the threshold value is important for the final output result. While it often works to use the default value (0.1), you may improve the result by testing different thresholds.
+As the above examples have shown, choosing the threshold value is important for the final output result. While it often works to use the default value (0.05), you may improve the result by testing different thresholds.

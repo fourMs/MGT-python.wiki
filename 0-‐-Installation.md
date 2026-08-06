@@ -6,7 +6,7 @@ The MG Toolbox is being developed on the latest Linux, OSX, and Windows versions
 
 ## Installation
 
-1. Python: the toolbox relies on Python 3, so you must install that on your system. If you don't know where to start, we suggest installing [Anaconda](https://www.anaconda.com/products/individual). Then you get Python and many other useful libraries to run MGT. 
+1. Python: the toolbox relies on Python 3, so you must install that on your system. If you do not know where to start, install [Anaconda](https://www.anaconda.com/products/individual). Then you get Python and many other useful libraries to run MGT. 
 2. FFmpeg: the toolbox uses many functions from the multimedia library [FFmpeg](https://ffmpeg.org/download.html). See below for OS-specific install advice.
 3. MGT: install the latest release of MGT using pip: `pip install musicalgestures`. This will also pull in some other relevant Python libraries (e.g., pandas, numpy, librosa). 
 4. iPython: to check whether the toolbox is installed properly, you can run `import musicalgestures as mg` in an iPython window. 
@@ -20,7 +20,7 @@ If you want to download the latest version of the toolbox (which may not yet hav
 
 Then, you need to install it by typing `pip install . ` from the location of the files. 
 
-For standard use, however, we suggest to use the PyPi install option (above). 
+For standard use, however, the PyPi install option (above) is recommended. 
 
 ## OS-specific installation instructions
 

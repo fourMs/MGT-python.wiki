@@ -1,15 +1,15 @@
 <img align=right src="https://github.com/fourMs/MGT-python/assets/114316/596fa40b-6814-4fe4-adda-74af6283f28f">
 
-The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualization techniques such as motion videos, motion history images, and motiongrams; techniques that, in different ways, allow for looking at video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
+The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualisation techniques such as motion videos, motion history images, and motiongrams; techniques that, in different ways, allow for looking at video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
 
-The toolbox was initially developed to analyze music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
+The toolbox targets music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
 
 ## Functionality
 
-The Musical Gestures Toolbox contains functions to analyze and visualize video, audio, and motion capture data. There are three categories of functions:
+The Musical Gestures Toolbox contains functions to analyse and visualise video, audio, and motion capture data. There are three categories of functions:
 
-- Preprocessing (trimming, cropping, color adjustments, etc.)
-- Visualization (video playback, image display, plotting)
+- Preprocessing (trimming, cropping, colour adjustments, etc.)
+- Visualisation (video playback, image display, plotting)
 - Processing (videograms, average images, motion images, etc.)
 
 ## Getting Started Options
@@ -29,13 +29,12 @@ This wiki provides detailed documentation for individual MGT functions:
 - [Video Basics](1-‐-Video-Basics) - Understanding video processing concepts
 - [Loading Videos](2-‐-Loading-and-showing-videos) - How to load and display videos
 - [Preprocessing](3-‐-Preprocessing) - Video preprocessing techniques
-- [Video Analysis](4-‐-Video‐based-Processes) - Motion analysis and visualization
+- [Video Analysis](4-‐-Video‐based-Processes) - Motion analysis and visualisation
 - [Audio Analysis](5-‐-Audio‐based-Processes) - Audio processing functions
 - [Output Management](6-‐-Figures,-Images,-Lists) - Working with results
 - [Filtering Effects](7-‐-The-Effects-of-Filtering) - Understanding filter parameters
 - [Function Chaining](8-‐-Chaining) - Combining multiple operations
 - [File Naming](9-‐-Output-File-Names) - Output file conventions
-- [Working with ambiscape](13-‐-Working-with-ambiscape) - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
 
 ### Sound–Motion Analysis Toolkit
 
@@ -44,6 +43,11 @@ Signal-level numpy/scipy functions (mostly not `MgVideo`/`MgAudio` methods) for 
 - [Pulse, Cycles and Alignment](10-‐-Pulse,-Cycles-and-Alignment) - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
 - [Motion, Audio and Posturography Toolkit](11-‐-Motion,-Audio-and-Posturography-Toolkit) - Band-limited QoM cores for position/pose/accelerometer data; scipy-only audio RMS/flux onsets, T60 decay, attack spectral centroid; sway metrics, complexity/dynamics measures, respiration rate
 - [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) - `MgVideo.pose()` skeleton rendering; MediaPipe landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
+
+### 360 Video and Joint Sessions
+
+- [Working with ambiscape](13-‐-Working-with-ambiscape) - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
+- [360 Video Anglegrams and AEM](14-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
 
 ## Backend
 

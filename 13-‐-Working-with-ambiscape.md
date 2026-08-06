@@ -95,14 +95,14 @@ Namespaces: `mot_` = MGT motion, `vis_` = ambiscape vision, `aud_` = audio serie
 
 The flattening and stitching functions are not top-level exports. Import them from their modules: `stitch_dual_fisheye` and `calibrate_dual_fisheye_fov` from `musicalgestures._360video`, `flatten_gopro360` and `flatten_theta360` from `musicalgestures._remap360`. `Mg360Video` is available as `mg.Mg360Video`.
 
-| Camera | Video (MGT) | Audio (ambiscape ≥0.19) |
+| Camera | Video (MGT) | Audio (ambiscape) |
 |---|---|---|
 | Insta360 X3/X4 (two `.insv` lens files) | `stitch_dual_fisheye(front, back)` or `Mg360Video.from_dual_fisheye()`; `calibrate_dual_fisheye_fov()` finds the true lens FOV from a probe frame | drop the `.insv` in a session folder — ingests directly. Caveat: Insta360 4-channel audio is not B-format ambisonics; treat spatial metrics from it as unreliable |
 | GoPro MAX / MAX2 (`.360`, custom EAC) | `flatten_gopro360(path)` — probe-driven (also accepts chunk-merged `.mkv`); MAX2 resolutions are scaled and experimental | ingests the 4-channel AmbiX PCM track automatically (best-stream selection beats the stereo AAC), cached at 24-bit |
 | Ricoh Theta S (legacy dual-fisheye `.MP4`) | `flatten_theta360(path)` — explicit invocation (the rotated lenses defeat plain `v360`); `fov_deg`/`roll_deg` tunable | mono audio; ingests as-is |
 | Garmin VIRB 360 (`.MP4`/`.GLV`) | already equirectangular — nothing to flatten; RAW-mode 200° hemisphere pairs go through `stitch_dual_fisheye` | 4-channel AmbiX with an empty Z: azimuth valid, elevation meaningless; prefer in-camera originals over VIRB Edit exports |
 
-Notes that save an afternoon: Insta360 `.lrv` proxies carry the same-bitrate audio as the `.insv` (fine for audio-only work); GoPro `.lrv` is plain dual-fisheye; iPhone spatial captures hold a 4-channel APAC track no non-Apple tool decodes — transfer originals and decode via `afconvert` on macOS 15+ before ambiscape can use it. GoPro and Theta S flattening are validated against real camera footage (the AMBIENT lab's 2023 four-camera comparison recordings): GoPro output is verified upright with continuous wrap, and Theta output matches the RICOH THETA app's own equirect export up to a yaw offset. MAX2 remains probe-scaled and experimental until a real MAX2 file is tested.
+Notes that save an afternoon: Insta360 `.lrv` proxies carry the same-bitrate audio as the `.insv` (fine for audio-only work); GoPro `.lrv` is plain dual-fisheye; iPhone spatial captures hold a 4-channel APAC track no non-Apple tool decodes — transfer originals and decode via `afconvert` on macOS 15+ before ambiscape can use it. GoPro and Theta S flattening are validated against real camera footage (the AMBIENT lab's four-camera comparison recordings, see the dataset below): GoPro output is verified upright with continuous wrap, and Theta output matches the RICOH THETA app's own equirect export up to a yaw offset. MAX2 support is probe-scaled and experimental; treat its output as approximate.
 
 ## A worked example
 
@@ -118,5 +118,6 @@ The Belfort (Bruges) session, 2026-07-24 — five devices, 36.5 minutes: iPhone 
 - [ambiscape wiki: Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python) — the same integration from the audio side
 - [ambiscape wiki: Field Recording Protocol](https://github.com/fourMs/ambiscape/wiki/Field-Recording-Protocol) — how to record so alignment is trivial
 - [Video Analysis](4-‐-Video‐based-Processes) — what to run on the flattened 360 video
+- [360 Video Anglegrams and AEM](14-‐-360-Video-Anglegrams-and-AEM) — directional motion analysis and audio-energy overlays on the flattened video
 - The two lab papers behind the camera facts: Guo, Riaz & Jensenius (SMC 2024) on the video formats; Riaz, Guo & Jensenius on the spatial audio tracks
 - The papers' recordings are published as a dataset: [10.5281/zenodo.21611765](https://doi.org/10.5281/zenodo.21611765) — one original file per camera with measured cross-device timing; the corpus the flattening code was validated against

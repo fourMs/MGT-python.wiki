@@ -2,11 +2,11 @@ Background concepts rather than API. For the classes and their methods see [Core
 
 ---
 
-Before moving on with introducing the specifics of the MG Toolbox, we will give a quick introduction to video files and formats.
+Before moving on to the specifics of the MG Toolbox, this page gives a quick introduction to video files and formats.
 
 For researchers interested in studying humans and human motion, a regular video recording is often the easiest, fastest, and cheapest " motion capture" solution. Nowadays, everyone can access reasonably high-quality video cameras, even on their mobile phones. The cost of professional-quality video cameras is also within reach for many researchers.
 
-One of the positive things about video analysis is that it opens a broad range of analysis techniques, from purely qualitative to purely quantitative methods. For example, having a video recording that can be played back multiple times and at various speeds is very useful for visual inspection. And, as we shall see later, even a regular video recording can be used to extract meaningful quantitative motion data. Furthermore, it is common to use video recordings as a reference with sensor-based motion-tracking technologies. In such cases, the video recording can help qualitatively interpret numerical results.
+One of the positive things about video analysis is that it opens a broad range of analysis techniques, from purely qualitative to purely quantitative methods. For example, having a video recording that can be played back multiple times and at various speeds is very useful for visual inspection. As later pages show, even a regular video recording can be used to extract meaningful quantitative motion data. Furthermore, it is common to use video recordings as a reference with sensor-based motion-tracking technologies. In such cases, the video recording can help qualitatively interpret numerical results.
 
 ## What is a video file?
 
@@ -22,15 +22,15 @@ This is a typical file dialogue with information about a file:
 
 ![Video file information](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/video_info_320.png)
 
-Here, we can see the dimensions (640 pixels wide, 480 pixels tall) and framerate (30 frames per second).
+The dialogue shows the dimensions (640 pixels wide, 480 pixels tall) and framerate (30 frames per second).
 
 ## Compression
 
 The video file's properties above show that the video stream has been compressed with the H.264 standard. This is the most common video compression codec these days. It is a *lossy codec*, meaning it throws away lots of data when compressing the file. The H.264 standard is also a *time-based* compression codec, meaning that it compares frames over time and only stores the information that changes between so-called keyframes. This is an efficient way of creating good-looking videos, but it is less ideal for analytical purposes.
 
-For analysis, we often prefer Motion JPEG (MJPEG), a format that stores a complete image for each frame. This leads to larger video files but faster and easier processing.
+For analysis, Motion JPEG (MJPEG) is often preferable, a format that stores a complete image for each frame. This leads to larger video files but faster and easier processing.
 
-In MGT, we rely on the fast and versatile [FFmpeg](https://ffmpeg.org/) that enables us to work with basically any video encoder or container. For some functions that rely more on computer vision techniques or render text-based analysis from a video, we rely on [OpenCV](https://github.com/opencv/opencv). Since the latter works best with MJPEG encoding and .AVI containers, your videos will automatically convert to this format if you use those functions.
+MGT relies on the fast and versatile [FFmpeg](https://ffmpeg.org/), which handles basically any video encoder or container. Some functions that rely more on computer vision techniques or render text-based analysis from a video use [OpenCV](https://github.com/opencv/opencv) instead. Since the latter works best with MJPEG encoding and .AVI containers, your videos will automatically convert to this format if you use those functions.
 
 ## Video as a stream of numbers
 
@@ -55,4 +55,4 @@ Even though a controlled environment may be the best choice from a purely scient
 
 -   Image quality: It is always best to record at the highest possible spatial (number of pixels), temporal (frames per second), and compression (format and ratio) settings the camera allows for. However, the most important thing is to find a balance between image quality, file size, and processing time.
 
-As mentioned, a video recording can be used as the starting point for qualitative and quantitative analysis. We will look at several possibilities, moving from more qualitative visualization methods to advanced motion capture techniques.
+As mentioned, a video recording can be used as the starting point for qualitative and quantitative analysis. The following pages look at several possibilities, moving from more qualitative visualisation methods to advanced motion capture techniques.
