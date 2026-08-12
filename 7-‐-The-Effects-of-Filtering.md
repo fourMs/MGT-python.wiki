@@ -8,6 +8,31 @@ The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_process
 
 Finding the right threshold value is crucial for accurate motion extraction. A few examples follow.
 
+> **The examples below are about the picture. What the threshold costs a
+> *measurement* is a different question, and it has now been measured.** On 83
+> clips of everyday sound-producing actions --- each an event embedded in
+> stillness --- scored by how far the action stands above the lead-in it
+> interrupts: no threshold *improves* the separation. More clips lose contrast
+> than gain it at every step, consistently enough not to be chance (55 of 83 at
+> the `threshold=0.05` default, sign test p = 0.004), but the median cost at
+> that default is **0.4 %**, against a per-clip spread of 0.39 to 2.66. The
+> direction is real and the size is swamped, so the value that makes a
+> motiongram legible is very nearly free for machine analysis of this kind of
+> material. Use `threshold=0.0` when you want the untouched signal.
+>
+> Two limits on that. It scores one criterion, and a threshold could be free
+> for it while costing something nobody has measured. And smaller samples of
+> the same code said 1.2 % at 23 clips and no effect at all at 6 --- the corpus
+> is heavy-tailed enough that small samples were confidently wrong.
+>
+> **The trap worth knowing.** A threshold also moves any landmark computed from
+> the same series --- an onset, for instance. Scored at each threshold's own
+> onset the loss above reads as 23 %; with the boundary held still it is 9 %.
+> The difference is the onset shifting under the threshold and dragging frames
+> across the very boundary the statistic is measured against. That is not
+> specific to motion.
+
+
 ## Example 1 | `threshold=0`
 
 Here is an example of extracting the motion without any threshold. This will result in a result in which much of the background noise will be visible, including traces of keyframes if the video file has been compressed.

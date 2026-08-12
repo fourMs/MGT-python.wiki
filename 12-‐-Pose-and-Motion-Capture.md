@@ -4,6 +4,21 @@ Three sources of pose and motion-capture data feeding the downstream signal anal
 
 ## Pose rendering (`MgVideo.pose()`)
 
+> **Backend availability depends on your OpenCV.** The OpenPose backends
+> (`body_25`, `coco`, `mpi`) are Caffe models, and OpenCV removed its Caffe
+> importer in 5.0 --- on OpenCV 5 they cannot run at all, and `pose()` raises a
+> `MgDependencyError` saying so rather than failing deep in the run. MediaPipe
+> is unaffected: it carries its own weights and never touches `cv2.dnn`. If you
+> need the OpenPose skeletons, `pip install 'opencv-python<5'`. See
+> [Installation](0-‐-Installation).
+>
+> **A caution on what MediaPipe reports.** It always emits 33 landmarks, and
+> the visibility column is not a statement about whether a body part is in
+> frame. On a close-up of a hand it will return a full skeleton, legs included,
+> at high confidence. Do not use landmark visibility to decide how much of a
+> body the camera can see; it does not answer that question.
+
+
 All pose-rendering methods are called on an `MgVideo` object and return a result you can display or chain into further methods (for the complete `MgVideo` method index see [Video Analysis](4-‐-Video‐based-Processes)).
 
 - `pose()` — skeleton estimation; MediaPipe (default; fast on plain CPU, 33 landmarks) or OpenPose (multi-person); optional per-marker motion trails (`marker_history`) (returns `MgVideo`)

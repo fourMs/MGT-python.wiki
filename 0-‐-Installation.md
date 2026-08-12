@@ -53,7 +53,11 @@ Restart your computer and verify the installation by running `ffmpeg -version`.
 
 ## Pose models
 
-Nothing extra is needed for pose estimation. The model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required). For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`; without it, `pose()` falls back to the OpenPose `body_25` backend, which also auto-downloads its weights on first use. See [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) for pose rendering, landmark-trajectory extraction, and motion-capture I/O documentation.
+For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`. Model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required).
+
+**On OpenCV 5, MediaPipe is not optional.** OpenCV removed its Caffe importer in 5.0, and the OpenPose backends (`body_25`, `coco`, `mpi`) are Caffe models, so they cannot run there at all. Without MediaPipe installed, `pose()` used to announce a fallback to `body_25` and then fail on it; from 1.11.0 it raises a `MgDependencyError` naming the two ways out --- install MediaPipe, or install OpenCV 4 (`pip install 'opencv-python<5'`) if you need the OpenPose skeletons. The two backends are not interchangeable: MediaPipe returns 33 landmarks against BODY_25's 25, so switching changes what the columns mean.
+
+On OpenCV 4 the fallback still works: without MediaPipe, `pose()` uses the OpenPose `body_25` backend, which auto-downloads its weights on first use. See [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) for pose rendering, landmark-trajectory extraction, and motion-capture I/O documentation.
 
 ## Optional extras
 
