@@ -9,21 +9,26 @@ The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_process
 Finding the right threshold value is crucial for accurate motion extraction. A few examples follow.
 
 > **The examples below are about the picture. What the threshold costs a
-> *measurement* is a different question, and it has now been measured.** On 83
+> *measurement* is a different question, and it has now been measured.** On 345
 > clips of everyday sound-producing actions --- each an event embedded in
 > stillness --- scored by how far the action stands above the lead-in it
 > interrupts: no threshold *improves* the separation. More clips lose contrast
-> than gain it at every step, consistently enough not to be chance (55 of 83 at
-> the `threshold=0.05` default, sign test p = 0.004), but the median cost at
-> that default is **0.4 %**, against a per-clip spread of 0.39 to 2.66. The
+> than gain it at every step, and at the lower thresholds not by chance (202 of
+> 345 at the `threshold=0.05` default, sign test p = 0.002), but the median cost
+> at that default is **0.2 %**, against a per-clip spread of 0.39 to 2.66. The
 > direction is real and the size is swamped, so the value that makes a
 > motiongram legible is very nearly free for machine analysis of this kind of
 > material. Use `threshold=0.0` when you want the untouched signal.
 >
-> Two limits on that. It scores one criterion, and a threshold could be free
-> for it while costing something nobody has measured. And smaller samples of
-> the same code said 1.2 % at 23 clips and no effect at all at 6 --- the corpus
-> is heavy-tailed enough that small samples were confidently wrong.
+> At `threshold=0.2` the direction stops being significant (187 of 345,
+> p = 0.13), so heavier filtering is not reliably worse either --- it simply
+> stops doing anything consistent.
+>
+> One limit, and one warning about samples. It scores a single criterion, and a
+> threshold could be free for it while costing something nobody has measured.
+> And watch how the number moved as the sample grew: 6 clips said no effect,
+> 23 said 1.2 %, 83 said 0.4 %, 345 says 0.2 %. The corpus is heavy-tailed and
+> the small samples were confidently wrong.
 >
 > **The trap worth knowing.** A threshold also moves any landmark computed from
 > the same series --- an onset, for instance. Scored at each threshold's own
