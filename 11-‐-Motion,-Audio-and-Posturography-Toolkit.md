@@ -20,6 +20,25 @@ Reference documentation, including the band each function uses and what it retur
 - `envelope()` — Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion and audio envelopes on a common scale.
 - `bin_series()` — mean of consecutive, non-overlapping bins, for example a per-second QoM envelope from a per-frame speed series.
 
+### The trap: averaging the raw acceleration magnitude
+
+Recorded 2026-08-13, because it has been shipped as a result at least once.
+
+The high-pass inside `accel_to_speed()` is not a refinement, and skipping it does not give a rougher answer. It gives a different quantity.
+
+A stationary accelerometer reads 1 g, because gravity is an acceleration and the sensor cannot tell it from any other. The time-average of the raw vector norm is therefore 1 g plus a small movement term, and between people it varies mostly by how each device happens to be calibrated. Nor is it a measure of tilt, which is the usual second guess: the norm of a vector does not change when the vector is rotated, so a sensor tilted by any angle still reads exactly 1 g while it is still.
+
+What that costs, measured on a standstill competition with 56 entrants ranked on the mean of the raw norm from head-worn accelerometers:
+
+- Eleven of the 56 scored below 1 g, the lowest by 9.3 per cent. A correctly calibrated sensor held still cannot do that, since gravity is a floor and movement can only add to it. The whole field spanned 0.907 to 1.139 g, a range of 25 per cent of its own smallest value.
+- Against band-limited quantity of motion from the same recordings, the score correlated at rho = 0.16, p = 0.25. Real movement over the same field spanned a factor of 7.8, from 6.07 to 47.46 mm/s, so there was plenty to correlate with.
+- Grouped by which of the eight sensor units a competitor wore, the score separated the groups at H = 48.1, p = 3.4e-08. Band-limited movement did not, H = 6.8, p = 0.45. The event ranked its instruments.
+- Rescoring on movement moves 40 of the 56 by more than ten places, the largest by 53, and shares nobody with the original podium.
+
+Any of `accel_to_speed()`, `band_limited_qom()`, subtracting the mean, or working in the velocity domain avoids this, and none of them is more work than taking an average. Where the units of a file are unknown, `micromotion.identify_acceleration_unit()` reads them off the same gravity constant.
+
+Two habits generalise past accelerometers. A sensor's own constant offset survives every average, and no rank statistic will complain about it, so check that a score's range is physically possible before asking whether it is interesting. And where a measure separates devices better than it separates people, it is a measure of the devices.
+
 ### Quick example
 
 ```python
