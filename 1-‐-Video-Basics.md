@@ -41,6 +41,40 @@ As this figure illustrates, a video file is just a series of matrices with numbe
 Each pixel is stored in a standard video file with a number between 0 and 255, where 0 means black and 255 means white. Color files have four planes, while greyscale images only need one plane.
 
 
+## The frame rate is a number in the file, not a fact about time
+
+The properties above include a frame rate, and it is easy to read it as a measurement. It is not.
+It is a number the container declares, and everything MGT reports about *when* something happened
+is that number multiplied or divided by something: a time axis in seconds, a movement tempo in
+beats per minute, a filter band in hertz, a speed in pixels per second. Get it wrong and nothing
+fails. The answer is rescaled by the ratio of the two rates and still looks like a measurement.
+
+The scale of it is worth seeing once. On a 29.97 frames-per-second clip whose movement has a true
+rhythm of 2.00 Hz, the rate taken from the file gives 2.00 Hz, 120 beats a minute. Told the clip
+is 25 frames a second, the same code returns 100 beats a minute; told 20, it returns 80; told 15,
+it returns 60. None of those is an error message and any of them could be a dancer's step rate.
+Two analysis scripts in one study did exactly this, holding the rate as a constant of 20 in one
+and 15 in the other against footage that was 25 throughout, and the mistake was invisible from the
+output because it was consistent.
+
+So when a function asks for a frame rate, hand it the file's: `mv.fps`, or the `fps` field the
+pose extractor returns, rather than a number typed into the script. Where a rate has to be written
+down — in a filename, a notebook, a methods section — write down where it came from too.
+
+There is a second, quieter version of this. A file's header describes the file; it does not
+guarantee the contents. A clip encoded at 25 frames a second from a source that only changed five
+times a second declares 25, contains the right number of frames for 25, lasts exactly as long as
+25 implies, and four fifths of its frames are repeats of the one before. Every check based on the
+header agrees with itself. Only decoding the frames and comparing them tells you, and that is
+cheap enough to be worth doing when a recording chain is unfamiliar. It matters most for anything
+that measures change between frames, which is most of what this toolbox does: repeated frames read
+as stillness that was never there.
+
+MGT's own handling of the rate, including which functions accept one and a defect in six of them
+on non-integer rates, is set out under
+[the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it)
+in the documentation.
+
 ## Recording video for analysis
 
 Remember that a video recording meant for analytical purposes is quite different from a video recording shot for documentary or artistic purposes. The latter type of video is usually based on creating an aesthetically pleasing result, which often includes continuous variation in the shots through changes in the lighting, background, zooming, panning, etc. A video recording for analysis is quite the opposite: it is best to record it in a controlled studio or lab setting with as few camera changes as possible. This ensures that it is the *content* of the recording, that is, the human motion, which is in focus, not the motion of the camera or the environment.
