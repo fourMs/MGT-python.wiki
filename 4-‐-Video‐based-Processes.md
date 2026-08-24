@@ -53,6 +53,41 @@ motiongrams[1].show()   # vertical
 motiongrams.show(key='vertical')   # select a panel by orientation
 ```
 
+## Long recordings
+
+`motion()` and its relatives are built for a clip and for someone looking at the result, and
+two of their defaults are expensive at session length. Measured on 120 s of 1080p:
+
+| call | time |
+|---|---|
+| `motion_analysis='all'`, motiongrams on | 245 s |
+| `motion_analysis='qom'`, motiongrams on | 215 s |
+| `motion_analysis='qom'`, motiongrams off | 62 s |
+
+The motiongrams are about 71 per cent of the cost and the area of motion another 12, so on a
+long session ask only for what you will read:
+
+```python
+mv = mg.MgVideo('/path/to/session.mp4')
+mv.motion(motion_analysis='qom', save_motiongrams=False)
+```
+
+Two things worth knowing before starting an overnight run, both fixed in 2026 releases rather
+than worked around:
+
+- **Motion extraction is linear in frame count from 1.14.1.** Before that every accumulator
+  grew with `np.append` inside the frame loop, which copies the whole array each time, so the
+  cost was quadratic. It was invisible on a clip and fatal on a session: a 2 h 38 min
+  recording extrapolated to about 215 hours, and takes about 5.3 h after the fix. **Output is
+  byte-identical**, so no earlier result changes.
+- **Videos longer than about twenty minutes could not be opened at all before 1.14.2.**
+  `get_framecount` allowed ffprobe a flat ten seconds and, on timeout, escalated to a slower
+  method that timed out in turn. The allowance scales with the file now, and a timeout falls
+  back to the container's own frame count with a warning rather than refusing the file.
+
+If you are on an older release and `MgVideo()` raises `Could not count frames. (Is this a
+video file?)` on an ordinary long MP4, that is this bug and not your file.
+
 ## Audio–movement analysis
 
 These `MgVideo` methods compare a single performer's sound with their movement (the video must have an audio track). Each returns an `MgFigure` with numeric results in `.data`; most also save a CSV.
