@@ -20,7 +20,7 @@ The important thing to understand here is that a digital video file can be seen 
 
 This is a typical file dialogue with information about a file:
 
-![Video file information](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/video_info_320.png)
+![Video file information](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/video_info_320.png)
 
 The dialogue shows the dimensions (640 pixels wide, 480 pixels tall) and framerate (30 frames per second).
 
@@ -36,7 +36,7 @@ MGT relies on the fast and versatile [FFmpeg](https://ffmpeg.org/), which handle
 
 As this figure illustrates, a video file is just a series of matrices with numbers:
 
-![A video file is just a collection of numbers](https://raw.githubusercontent.com/fourMs/MGT-python/master/wiki_pics/digital-video.png)
+![A video file is just a collection of numbers](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/digital-video.png)
 
 Each pixel is stored in a standard video file with a number between 0 and 255, where 0 means black and 255 means white. Color files have four planes, while greyscale images only need one plane.
 
