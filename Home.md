@@ -48,6 +48,7 @@ Signal-level numpy/scipy functions (mostly not `MgVideo`/`MgAudio` methods) for 
 
 - [Working with ambiscape](13-‐-Working-with-ambiscape) - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
 - [360 Video Anglegrams and AEM](14-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
+- [Segmentation and Annotation](15-‐-Segmentation-and-Annotation) - Turning a long recording into material a person can annotate
 
 ## Backend
 
