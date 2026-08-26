@@ -79,7 +79,28 @@ zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h)
 
 `zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains.
 
-## 6. Bring somebody else's annotations in
+## 6. What in the recording is not the person you are studying
+
+```python
+from musicalgestures._plate import room_plate, occupancy_track, restless_regions
+
+plate, _ = room_plate('session.mp4')              # the empty room
+idx, occ = occupancy_track('session.mp4', plate)  # how much of the frame is a person
+mask = restless_regions(stack)                    # pixels that change regardless
+```
+
+`room_plate` takes the per-pixel **median** over sampled frames, not the mean: a mean keeps
+a faint ghost of everyone who crossed, and subtracting a ghost leaves holes shaped like
+people. Occupancy then answers what quantity of motion cannot — somebody standing still has
+no motion and plenty of occupancy.
+
+`restless_regions` marks what changes whether or not anyone is there: a screen showing a
+video call, a window, somebody sitting at a table. On one corpus that was **2.8 to 7.1 per
+cent of all measured motion**. Median absolute deviation rather than range, because a screen
+changes in nearly every frame while a dancer occupies a pixel occasionally, and a range marks
+both alike — which would mask the subject along with the distraction.
+
+## 7. Bring somebody else's annotations in
 
 ```python
 from musicalgestures._elan import read_elan_csv
@@ -90,6 +111,18 @@ offset, r, agree, tried = align_by_audio(their_env, our_env, fs=20.0)
 ```
 
 `read_elan_csv` keeps the provenance line naming the file the times belong to, because taking the numbers and discarding that is how annotations land silently on the wrong timeline. `align_by_audio` finds where a short recording sits inside a long one, which is what puts them right.
+
+## 8. Describe the room itself
+
+```python
+from musicalgestures._soundscape import soundscape_features
+F = soundscape_features('session.mp4')     # a video is a valid input
+```
+
+Level, spectral centroid, flatness, and ten octave bands at 1 Hz, so they join a motion
+series. Worth doing before comparing two recordings: on one corpus, two rooms recording the
+same event differed by 17–22 dB in the octave where speech lives, which no amount of level
+normalisation recovers.
 
 ## What to distrust
 
