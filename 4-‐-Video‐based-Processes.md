@@ -21,7 +21,13 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `heatmap()` — where the video changes most (returns `MgImage`)
 - `motiontempo()` — dominant movement tempo in Hz/BPM (returns `MgFigure`)
 - `motiondescriptors()` — scalar movement descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC — spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
-- `motionvectors()` — codec motion-vector visualisation (returns `MgVideo`)
+- `motionvectors()` — codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
+- `motionvectordata()` — the same vectors as numbers, one row per frame
+- `motionvectoroverview()` — every motion-vector view on one sheet, from a single decode (returns `MgFigure`)
+- `motionscape()` — a Sapp-style scape: quantity of motion at every timescale (returns `MgFigure`)
+- `motionvectorhistory()` — where motion went, coloured by direction (returns `MgImage`)
+- `motionvectorgrams()` — motiongrams from the vectors (returns `MgList`)
+- `motionvectorwaterfall()` — motion profiles cascading through time (returns `MgFigure`)
 - `eulerian()` — Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()` — sonification of the motiongram (returns `MgAudio`)
 - `stroboscope()` — chronophotography: silhouettes over time on one frame (returns `MgImage`)
@@ -87,6 +93,44 @@ than worked around:
 
 If you are on an older release and `MgVideo()` raises `Could not count frames. (Is this a
 video file?)` on an ordinary long MP4, that is this bug and not your file.
+
+## Surveying a lot of material
+
+Frame differencing computes displacement that an inter-frame codec has **already computed**
+in order to compress the file. Reading its answer back is close to the cost of reading the
+file, so it is the cheap way to get a first look at hours of archive video.
+
+```python
+mv = mg.MgVideo('/path/to/session.mp4')
+mv.motionvectoroverview()   # one sheet: spatial, temporal and spatio-temporal
+mv.motionscape()            # the same motion at every timescale
+```
+
+Measured on a 100-minute 1920x1080 recording: decoding takes 2.2 s per 6000 frames and
+decoding *with* the vectors 2.7 s, so a whole session is about **five minutes** — against
+roughly twenty-four for the same views computed one at a time, and far more for
+differencing the pixels. Resolution barely affects the agreement with frame differencing
+(r ≈ 0.73 at 320 wide, 0.82 at 1920), higher frame rates help, and heavier compression does
+not hurt.
+
+Three things to know before relying on it:
+
+- **Filter by picture type, or the signal is much worse than the codec is offering.** Against
+  exact quantity of motion the magnitude correlates at r = 0.87 on P-frames alone and 0.54
+  once B-frames are pooled in, because a B-frame's vectors point both ways over varying
+  temporal distances. The functions here do this for you.
+- **Codec decides whether it works at all.** FFmpeg exports motion vectors for H.264 and
+  MPEG-4 Part 2 and, in current builds, for nothing else: HEVC and VP9 decode perfectly and
+  return *zero* vectors. `motionvectordata()` warns rather than handing back zeros that read
+  as stillness.
+- **It measures the encoder, not the scene.** On a region with no detail every candidate
+  vector predicts equally well, so the encoder copies whatever its neighbours used. Expect
+  the field to be inherited rather than observed wherever the picture is flat, and the
+  agreement with frame differencing to fall in windows with little movement (median r = 0.86
+  where there is motion, 0.57 where there is not).
+
+Reading vectors as data needs PyAV — `pip install musicalgestures[motionvectors]`. Drawing
+them with `motionvectors()` needs only FFmpeg.
 
 ## Audio–movement analysis
 

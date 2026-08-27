@@ -81,3 +81,22 @@ A more extreme value (for example 0.5) will remove quite a lot of the content, b
 |*Vertical (upper) and horizontal (lower) motiongrams, 50% threshold filter*|
 
 As the above examples have shown, choosing the threshold value is important for the final output result. While it often works to use the default value (0.05), you may improve the result by testing different thresholds.
+
+## `threshold` changed meaning in 1.19.0
+
+Before 1.19.0, `threshold` on the FFmpeg path did **not** threshold the frame difference.
+`filter_frame_ffmpeg` passed the original video as FFmpeg's `threshold` input, and that
+filter emits its `min` where its *first* input is below the threshold — so the parameter
+masked motion wherever the **picture** was dark and passed every difference through
+untouched wherever the picture was bright. A darkness mask, documented as a noise gate.
+
+The numpy path (`filter_frame`, used by `impacts()` and `directograms()`) always thresholded
+the difference, so the same number meant two different things depending on which function
+you called. `filtertype='Binary'` was correct throughout and is unchanged.
+
+**This changes every quantity-of-motion number produced before 1.19.0.** On a corpus of six
+100-minute recordings the median quantity of motion fell by 67 to 90 per cent once the noise
+was actually gated, and dynamic range opened correspondingly — one recording's
+99th-percentile-to-median ratio went from 3.3 to 19.3. Recordings that looked like they had
+little dynamic range mostly had a lot of noise. Anything comparing motion magnitudes across
+files computed before 1.19.0 should be recomputed.
