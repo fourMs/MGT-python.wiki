@@ -25,15 +25,27 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionvectordata()` — the same vectors as numbers, one row per frame
 - `motionvectoroverview()` — every motion-vector view on one sheet, from a single decode (returns `MgFigure`)
 - `motionscape()` — a Sapp-style scape: quantity of motion at every timescale (returns `MgFigure`)
+
+  <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionvectoroverview.png" width="560" alt="Motion-vector overview sheet of the bundled dancer example">
+
+  *`motionvectoroverview()` on the bundled `dancer.avi`: the amount map draws the arc the arms swept around a body that never moved its feet, and the motiongrams carry the same dance as oscillations against time.*
+
+  <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionscape.png" width="560" alt="Motionscape of the bundled dancer example">
+
+  *`motionscape()` on the same recording: bright columns at the base are single bursts, the dark mass around 0.7–0.8 minutes is stillness long enough to survive widening windows, and the arches show where neighbouring episodes merge.*
 - `motionvectorhistory()` — where motion went, coloured by direction (returns `MgImage`)
 - `motionvectorgrams()` — motiongrams from the vectors (returns `MgList`)
 - `motionvectorwaterfall()` — motion profiles cascading through time (returns `MgFigure`)
 - `eulerian()` — Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()` — sonification of the motiongram (returns `MgAudio`)
-- `pose_timeline()` — postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`)
+- `pose_timeline()` — postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`); documented with renders on [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture)
 - `plate()` — the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
 - `multishot()` — chronophotography: many moments of the recording in one picture. Moments chosen for **spatial separation** on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture `stroboscope()` used to make (returns `MgImage`)
 - `stroboscope()` — **deprecated**, delegates to `multishot()`, removed at 2.0
+
+  <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_multishot.png" width="420" alt="Multishot chronophotograph of the bundled dancer example">
+
+  *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor — a Marey-style chronophotograph of the arms. A subject who travels reads as separate figures across the room.*
 - `silhouette_waterfall()` — silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
 - `motionhistory()` — Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()` — 3D (x, y, t) silhouette point cloud (returns `MgFigure`)

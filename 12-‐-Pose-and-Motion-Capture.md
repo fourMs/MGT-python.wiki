@@ -77,6 +77,40 @@ impacts = mg.impact_events(wrists, fps=result['fps'])
 
 ---
 
+## Pose timeline (`MgVideo.pose_timeline()`)
+
+Postures and trajectories over time, flat enough to read at a glance — three views of one
+pose pipeline behind one function, added in 1.23.0.
+
+- **`view='strip'`** — postures at regular instants, each centred and scaled so two are
+  comparable even when the dancer stood at different distances. `trajectories='traces'`
+  gives every landmark a fading history behind its own posture; `'spatial'` threads head,
+  pelvis and feet through the postures instead.
+- **`view='room'`** — skeletons where they actually stood, with the route drawn over them.
+  Worth reaching for only when the subject travels; on a recording made on one spot the
+  skeletons pile up and `strip` is the view that reads.
+- **`view='bands'`** — one row per body region carrying its joint angles, so **a held
+  posture is a flat band** — which `posegram` cannot show, since it carries landmark
+  *speed* and a held limb has none. Frames the detector missed stay white: gaps are shown,
+  not interpolated.
+
+<img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_pose_timeline_strip.png" alt="pose_timeline strip view of the bundled dancer example">
+
+*The bundled `dancer.avi` as a strip: twelve postures, one glance.*
+
+<img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_pose_timeline_bands.png" alt="pose_timeline bands view of the bundled dancer example">
+
+*The same recording as bands: the arm and hand rows carry the dance, the legs hold still,
+and the white columns are frames the detector missed.*
+
+### Quick example
+
+```python
+video = mg.MgVideo('session.mp4')
+video.pose_timeline(view='strip', trajectories='traces')   # -> MgFigure
+video.pose_timeline(view='bands')
+```
+
 ## Mocap I/O (`micromotion.mocap`, re-exported as `musicalgestures._mocap`)
 
 These three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported here, so their signatures and return values are documented once, at <https://fourms.github.io/micromotion/>. New code should import from `micromotion` directly.
