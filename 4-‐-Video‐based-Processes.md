@@ -30,6 +30,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionvectorwaterfall()` — motion profiles cascading through time (returns `MgFigure`)
 - `eulerian()` — Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()` — sonification of the motiongram (returns `MgAudio`)
+- `pose_timeline()` — postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`)
 - `plate()` — the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
 - `multishot()` — chronophotography: many moments of the recording in one picture. Moments chosen for **spatial separation** on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture `stroboscope()` used to make (returns `MgImage`)
 - `stroboscope()` — **deprecated**, delegates to `multishot()`, removed at 2.0
