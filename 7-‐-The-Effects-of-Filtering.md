@@ -147,3 +147,29 @@ threshold and harder with a measured one. Both are kept for that reason:
 One detail specific to motion vectors: H.264 codes to quarter-pel, so a gate at or below
 **0.25 px** removes nothing at all --- 0.25 is the smallest non-zero displacement the format
 can express.
+
+---
+
+## Two chronophotographs, and which to use
+
+`stroboscope()` and `multishot()` both put many moments of a recording into one picture, and
+they differ in two ways that decide which you want.
+
+| | `stroboscope()` | `multishot()` |
+|---|---|---|
+| frame choice | even intervals | selected for spatial separation |
+| background | mean average frame | `room_plate`, a stratified median |
+| segmentation | MediaPipe or background subtraction | plate difference, shadows rejected by ratio |
+| time cue | colourises early → late | none |
+
+**Even sampling is what makes two bodies land in the same place**, and a mean average
+background keeps a faint ghost of everyone who crossed — which is exactly what a median
+plate exists to remove. Against that, `stroboscope()`'s MediaPipe segmentation is the better
+mask, and its colour ramp says something `multishot()` does not.
+
+So: `stroboscope()` when the **time order** matters, `multishot()` when the **bodies must not
+overlap**.
+
+Both assume a subject who moves through space. On a seated musician they return moving limbs
+stacked in one place, because a static torso becomes part of the background and separation
+has nothing to separate. That is the picture reflecting the recording rather than a fault.
