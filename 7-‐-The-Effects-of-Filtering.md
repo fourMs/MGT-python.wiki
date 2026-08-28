@@ -100,3 +100,50 @@ was actually gated, and dynamic range opened correspondingly — one recording's
 99th-percentile-to-median ratio went from 3.3 to 19.3. Recordings that looked like they had
 little dynamic range mostly had a lot of noise. Anything comparing motion magnitudes across
 files computed before 1.19.0 should be recomputed.
+---
+
+## Letting the recording choose the threshold
+
+Everything above picks a threshold and applies it everywhere. That works while the material
+is uniform, and stops working the moment two recordings have different noise. On a corpus of
+six dance recordings the same `threshold=0.05` lit **0.52** times the area the dancers
+covered in one and **1.90** times it in another --- simultaneously too tight and too loose,
+at one number.
+
+[`noise_floor`](https://fourms.github.io/MGT-python/musicalgestures/_noisefloor/) measures
+the floor instead. The [room plate](https://fourms.github.io/MGT-python/musicalgestures/_plate/)
+says which pixels have nobody in front of them, and whatever their frame-to-frame difference
+shows, nothing there moved. The gate is a quantile of that distribution, so the parameter you
+choose is a **false-positive rate** and not a brightness.
+
+```python
+import musicalgestures as mg
+
+floor = mg.frame_difference_floor("session.mp4")     # grey levels, 0-255
+floor = mg.motion_vector_floor("session.mp4")        # pixels of displacement
+```
+
+Both return a dict: `threshold`, `refused`, `reason`, `foreground_kept` --- the last being
+how much of the moving part the gate would leave standing, which is the cost of accepting it.
+
+### It is allowed to say no
+
+A detector with no way to decline will invent an answer. Otsu will split pure noise and
+report a threshold looking exactly like a real one. So this refuses when there are too few
+samples, and when the gate would keep almost none of the moving part --- a camera move, a
+light change, a recording with nothing in it. A refusal carries `threshold: None`, so there
+is nothing to use by mistake.
+
+### Which one to use
+
+Equalising the false-positive rate makes **maps and pictures** comparable across recordings.
+It does **not** make **magnitudes** comparable: every recording ends up at its own operating
+point. Comparing quantity of motion across sessions is therefore *easier* with one fixed
+threshold and harder with a measured one. Both are kept for that reason:
+
+- comparing magnitudes across recordings → one fixed `threshold` everywhere
+- comparing pictures, maps, or where movement happened → a measured floor per recording
+
+One detail specific to motion vectors: H.264 codes to quarter-pel, so a gate at or below
+**0.25 px** removes nothing at all --- 0.25 is the smallest non-zero displacement the format
+can express.
