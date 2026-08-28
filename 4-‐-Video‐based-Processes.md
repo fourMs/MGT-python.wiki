@@ -30,9 +30,9 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionvectorwaterfall()` — motion profiles cascading through time (returns `MgFigure`)
 - `eulerian()` — Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()` — sonification of the motiongram (returns `MgAudio`)
-- `stroboscope()` — chronophotography: silhouettes at **even intervals** over time on one frame, tinted early→late (returns `MgImage`)
 - `plate()` — the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
-- `multishot()` — the same picture, but moments chosen for **spatial separation** and composited onto the median `room_plate` rather than a mean average, so bodies do not land on top of each other and the background carries no ghost of who crossed it (returns `MgImage`)
+- `multishot()` — chronophotography: many moments of the recording in one picture. Moments chosen for **spatial separation** on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture `stroboscope()` used to make (returns `MgImage`)
+- `stroboscope()` — **deprecated**, delegates to `multishot()`, removed at 2.0
 - `silhouette_waterfall()` — silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
 - `motionhistory()` — Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()` — 3D (x, y, t) silhouette point cloud (returns `MgFigure`)

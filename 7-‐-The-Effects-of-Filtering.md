@@ -150,26 +150,29 @@ can express.
 
 ---
 
-## Two chronophotographs, and which to use
+## Chronophotography: one function, two readings
 
-`stroboscope()` and `multishot()` both put many moments of a recording into one picture, and
-they differ in two ways that decide which you want.
+`multishot()` puts many moments of a recording into one picture. It absorbed
+`stroboscope()`, which made the same picture a different way; that name still works and
+delegates, and goes at 2.0.
 
-| | `stroboscope()` | `multishot()` |
+| | default | `stroboscope()`'s way |
 |---|---|---|
-| frame choice | even intervals | selected for spatial separation |
-| background | mean average frame | `room_plate`, a stratified median |
-| segmentation | MediaPipe or background subtraction | plate difference, shadows rejected by ratio |
-| time cue | colourises early → late | none |
+| frame choice | spatial separation | `select='even'` |
+| background | median `room_plate` | `background='average'` |
+| time cue | none | `colorize=True` |
 
 **Even sampling is what makes two bodies land in the same place**, and a mean average
-background keeps a faint ghost of everyone who crossed — which is exactly what a median
-plate exists to remove. Against that, `stroboscope()`'s MediaPipe segmentation is the better
-mask, and its colour ramp says something `multishot()` does not.
-
-So: `stroboscope()` when the **time order** matters, `multishot()` when the **bodies must not
-overlap**.
+background keeps a faint ghost of everyone who crossed — which is what a median plate exists
+to remove. That is why the defaults are what they are. But even spacing answers a real
+question, and it is the one the time tint belongs to: how a body looked at regular instants,
+the Muybridge reading, against where it went.
 
 Both assume a subject who moves through space. On a seated musician they return moving limbs
 stacked in one place, because a static torso becomes part of the background and separation
 has nothing to separate. That is the picture reflecting the recording rather than a fault.
+
+**A note on segmentation.** `segmenter='auto'` uses MediaPipe when it is installed, which is
+the better mask where figure and ground are close in brightness. It masks only what the pose
+detector finds, though — a small dark figure against a dark background is often not detected
+at all, and then it falls back to the plate and says so.
