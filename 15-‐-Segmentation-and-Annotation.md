@@ -85,7 +85,7 @@ zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h,
 
 `concordance` is the one with no equivalent elsewhere in the toolbox: it puts every instance of a category side by side. Coding 183 of something one at a time, hours apart, is how a category drifts.
 
-`zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock, and `video=` takes named (rows, time) arrays—a videogram and a motiongram, say—with a switch when there is more than one.
+`zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock; `video=` takes named (rows, time) arrays—a videogram and a motiongram, say—with a switch when there is more than one; and `player=` puts the recording itself above the strips, referenced by relative name so the page still needs no server—click the timeline to seek, and a playhead crosses every band. For any single video, `MgVideo.zoompage()` builds the whole page in one call, extraction and all.
 
 ## 6. What in the recording is not the person you are studying
 
