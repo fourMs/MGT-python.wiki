@@ -55,11 +55,11 @@ Restart your computer and verify the installation by running `ffmpeg -version`.
 
 For the default MediaPipe backend, install the optional extra with `pip install musicalgestures[pose]`. Model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required).
 
-**On OpenCV 5, MediaPipe is not optional.** OpenCV removed its Caffe importer in 5.0, and the OpenPose backends (`body_25`, `coco`, `mpi`) are Caffe models, so they cannot run there at all. Without MediaPipe installed, `pose()` used to announce a fallback to `body_25` and then fail on it; from 1.11.0 it raises a `MgDependencyError` naming the two ways out --- install MediaPipe, or install OpenCV 4 (`pip install 'opencv-python<5'`) if you need the OpenPose skeletons. The two backends are not interchangeable: MediaPipe returns 33 landmarks against BODY_25's 25, so switching changes what the columns mean.
+**On OpenCV 5, MediaPipe is not optional.** OpenCV removed its Caffe importer in 5.0, and the OpenPose backends (`body_25`, `coco`, `mpi`) are Caffe models, so they cannot run there at all. Without MediaPipe installed, `pose()` raises a `MgDependencyError` naming the two ways out—install MediaPipe, or install OpenCV 4 (`pip install 'opencv-python<5'`) if you need the OpenPose skeletons. The two backends are not interchangeable: MediaPipe returns 33 landmarks against BODY_25's 25, so switching changes what the columns mean.
 
 On OpenCV 4 the fallback still works: without MediaPipe, `pose()` uses the OpenPose `body_25` backend, which auto-downloads its weights on first use. See [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) for pose rendering, landmark-trajectory extraction, and motion-capture I/O documentation.
 
 ## Optional extras
 
-- `pip install musicalgestures[pose]` — MediaPipe, for the default `pose()` backend and `extract_pose_landmarks()`
-- `pip install "musicalgestures[soundscape]"` — ambiscape, for the joint audio-visual workflow on [Working with ambiscape](13-‐-Working-with-ambiscape)
+- `pip install musicalgestures[pose]`—MediaPipe, for the default `pose()` backend and `extract_pose_landmarks()`
+- `pip install "musicalgestures[soundscape]"`—ambiscape, for the joint audio-visual workflow on [Working with ambiscape](13-‐-Working-with-ambiscape)

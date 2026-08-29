@@ -2,7 +2,7 @@ For complete documentation see the [API reference](https://fourms.github.io/MGT-
 
 ---
 
-Most of this toolbox turns a video into a picture. This page is about the other thing: turning a long recording into material a **person** can annotate, and then looking at what they annotated.
+Most of this toolbox turns a video into a picture. This page is about the other thing: turning a long recording into material a person can annotate, and then looking at what they annotated.
 
 It exists because hours of video defeat the usual approach. You cannot scrub a two-and-a-half-hour session looking for the interesting parts, and a motiongram of one is a thin smear.
 
@@ -37,7 +37,7 @@ Two cautions, both learned the hard way.
 
 **Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level; on one recording that cost twenty-eight times the detected speech.
 
-**`laughter_segments` returns proposals, not findings**, and its scores sit low — a threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
+**`laughter_segments` returns proposals, not findings**, and its scores sit low—a threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
 
 ## 3. Cut motion into spans, and build the levels
 
@@ -50,7 +50,7 @@ phrases = segment_actions(qom, fps, threshold=0.15, min_duration=3.0,
 h = Hierarchy(levels={'motion': phrases, 'speech': speech, 'laughter': laughs})
 ```
 
-`range_percentiles=(50., 99.)` measures the range from the median up rather than from the 1st percentile. The threshold is a fraction of *movement above rest*, so the bottom of the range has to be rest — and the quietest one per cent usually is not, because sensor noise and anything moving in shot put a floor under everything.
+`range_percentiles=(50., 99.)` measures the range from the median up rather than from the 1st percentile. The threshold is a fraction of *movement above rest*, so the bottom of the range has to be rest—and the quietest one per cent usually is not, because sensor noise and anything moving in shot put a floor under everything.
 
 ## 4. Export for a person
 
@@ -61,7 +61,7 @@ to_elan(h, 'session.mp4', 'session.eaf', nest=False,
         vocabularies={'quality': ['light', 'heavy', 'sudden', 'sustained']})
 ```
 
-`nest=False` gives independent tiers. Nesting is right for a hierarchy — actions inside phrases inside parts — and wrong for layers that merely coincide: speech is not inside motion. `vocabularies` gives the annotator a drop-down, which is what stops `ENJOYMENT`, `Enjoyment` and `enjoyment` becoming three categories.
+`nest=False` gives independent tiers. Nesting is right for a hierarchy—actions inside phrases inside parts—and wrong for layers that merely coincide: speech is not inside motion. `vocabularies` gives the annotator a drop-down, which is what stops `ENJOYMENT`, `Enjoyment` and `enjoyment` becoming three categories.
 
 ## 5. Look at what is there
 
@@ -89,16 +89,16 @@ idx, occ = occupancy_track('session.mp4', plate)  # how much of the frame is a p
 mask = restless_regions(stack)                    # pixels that change regardless
 ```
 
-`room_plate` takes the per-pixel **median** over sampled frames, not the mean: a mean keeps
+`room_plate` takes the per-pixel median over sampled frames, not the mean: a mean keeps
 a faint ghost of everyone who crossed, and subtracting a ghost leaves holes shaped like
-people. Occupancy then answers what quantity of motion cannot — somebody standing still has
+people. Occupancy then answers what quantity of motion cannot—somebody standing still has
 no motion and plenty of occupancy.
 
 `restless_regions` marks what changes whether or not anyone is there: a screen showing a
-video call, a window, somebody sitting at a table. On one corpus that was **2.8 to 7.1 per
-cent of all measured motion**. Median absolute deviation rather than range, because a screen
+video call, a window, somebody sitting at a table. On one corpus that was 2.8 to 7.1 per
+cent of all measured motion. Median absolute deviation rather than range, because a screen
 changes in nearly every frame while a dancer occupies a pixel occasionally, and a range marks
-both alike — which would mask the subject along with the distraction.
+both alike—which would mask the subject along with the distraction.
 
 ## 7. Bring somebody else's annotations in
 

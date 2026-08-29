@@ -75,6 +75,6 @@ several implementations, so the same measure computed in two of them agrees.
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
 version: [10.5281/zenodo.21949007](https://doi.org/10.5281/zenodo.21949007).
 
-Where the exact behaviour matters, name the version you ran as well — version 1.11.1 is
+Where the exact behaviour matters, name the version you ran as well—version 1.11.1 is
 [10.5281/zenodo.21949008](https://doi.org/10.5281/zenodo.21949008). `CITATION.cff` in the
 repository carries the same information in machine-readable form.

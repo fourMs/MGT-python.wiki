@@ -4,9 +4,9 @@ For complete documentation see [Working with Results](https://fourms.github.io/M
 
 Analysis methods return one of three result types:
 
-- `MgFigure` — wraps a Matplotlib figure with its raw data (`figure`, `figure_type`, `data`, `image`, `layers`)
-- `MgImage` — wraps a saved image file (`filename`, `of`, `fex`)
-- `MgList` — ordered collection; supports indexing, `len()`, `show()`, `+=`, `+`, and `as_figure()`
+- `MgFigure`—wraps a Matplotlib figure with its raw data (`figure`, `figure_type`, `data`, `image`, `layers`)
+- `MgImage`—wraps a saved image file (`filename`, `of`, `fex`)
+- `MgList`—ordered collection; supports indexing, `len()`, `show()`, `+=`, `+`, and `as_figure()`
 
 ## Results are also kept on the object
 
@@ -25,18 +25,12 @@ looks them up, which is why `mv.show(key='plot')` finds a plot only after
 [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/)
 page.
 
-Several attributes were renamed to say what they hold, and the old names keep
-working until 2.0: `motiongram_x` and `motiongram_y` are
-`motiongram_vertical_image` and `motiongram_horizontal_image` (named for the
-picture rather than the axis that was collapsed, which read backwards), the
-videograms match, and `motion_plot`, `ssm_fig`, `ssm_combined`, `pose_average`,
-`pose_trajectories` and `movement_beat_statistics` all gained the suffix for
-their type.
-
-One has no old-name alias, deliberately. `pixelarray()` is the method that
-computes the frame average, and its result used to be stored as `pixelarray`
-too, which hid the method and made a second call raise `TypeError`. The result
-is `frameaverage_image` now and the method keeps its name.
+The naming convention: an attribute says what it holds and ends with its type,
+so a motiongram picture is `motiongram_vertical_image`, a plot is
+`motion_plot_image`, and the average frame `pixelarray()` computes is stored
+as `frameaverage_image`. A handful of shorter names from earlier releases
+still resolve as deprecated aliases and disappear at 2.0; if a warning names
+one, switch to the name it points at.
 
 ## Collecting and stacking results
 

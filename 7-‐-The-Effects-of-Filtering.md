@@ -10,18 +10,18 @@ Finding the right threshold value is crucial for accurate motion extraction. A f
 
 > **The examples below are about the picture. What the threshold costs a
 > *measurement* is a different question, and it has now been measured.** On 345
-> clips of everyday sound-producing actions --- each an event embedded in
-> stillness --- scored by how far the action stands above the lead-in it
+> clips of everyday sound-producing actions—each an event embedded in
+> stillness—scored by how far the action stands above the lead-in it
 > interrupts: no threshold *improves* the separation. More clips lose contrast
 > than gain it at every step, and at the lower thresholds not by chance (202 of
 > 345 at the `threshold=0.05` default, sign test p = 0.002), but the median cost
-> at that default is **0.2 %**, against a per-clip spread of 0.39 to 2.66. The
+> at that default is 0.2 %, against a per-clip spread of 0.39 to 2.66. The
 > direction is real and the size is swamped, so the value that makes a
 > motiongram legible is very nearly free for machine analysis of this kind of
 > material. Use `threshold=0.0` when you want the untouched signal.
 >
 > At `threshold=0.2` the direction stops being significant (187 of 345,
-> p = 0.13), so heavier filtering is not reliably worse either --- it simply
+> p = 0.13), so heavier filtering is not reliably worse either—it simply
 > stops doing anything consistent.
 >
 > One limit, and one warning about samples. It scores a single criterion, and a
@@ -31,7 +31,7 @@ Finding the right threshold value is crucial for accurate motion extraction. A f
 > the small samples were confidently wrong.
 >
 > **The trap worth knowing.** A threshold also moves any landmark computed from
-> the same series --- an onset, for instance. Scored at each threshold's own
+> the same series—an onset, for instance. Scored at each threshold's own
 > onset the loss above reads as 23 %; with the boundary held still it is 9 %.
 > The difference is the onset shifting under the threshold and dragging frames
 > across the very boundary the statistic is measured against. That is not
@@ -82,39 +82,32 @@ A more extreme value (for example 0.5) will remove quite a lot of the content, b
 
 As the above examples have shown, choosing the threshold value is important for the final output result. While it often works to use the default value (0.05), you may improve the result by testing different thresholds.
 
-## `threshold` changed meaning in 1.19.0
+## What `threshold` actually gates
 
-Before 1.19.0, `threshold` on the FFmpeg path did **not** threshold the frame difference.
-`filter_frame_ffmpeg` passed the original video as FFmpeg's `threshold` input, and that
-filter emits its `min` where its *first* input is below the threshold — so the parameter
-masked motion wherever the **picture** was dark and passed every difference through
-untouched wherever the picture was bright. A darkness mask, documented as a noise gate.
+`threshold` gates the frame difference: a pixel whose change since the previous frame is
+below the threshold contributes nothing, whatever the picture's own brightness there. The
+same semantics hold on both processing paths, so the number means one thing wherever you
+set it, and `filtertype='Binary'` keeps its separate meaning of all-or-nothing per pixel.
 
-The numpy path (`filter_frame`, used by `impacts()` and `directograms()`) always thresholded
-the difference, so the same number meant two different things depending on which function
-you called. `filtertype='Binary'` was correct throughout and is unchanged.
-
-**This changes every quantity-of-motion number produced before 1.19.0.** On a corpus of six
-100-minute recordings the median quantity of motion fell by 67 to 90 per cent once the noise
-was actually gated, and dynamic range opened correspondingly — one recording's
-99th-percentile-to-median ratio went from 3.3 to 19.3. Recordings that looked like they had
-little dynamic range mostly had a lot of noise. Anything comparing motion magnitudes across
-files computed before 1.19.0 should be recomputed.
+One compatibility note matters for old outputs: quantity-of-motion numbers produced by
+releases before 1.19.0 are not comparable with current output—on typical full-length
+recordings most of the old signal was ungated sensor noise—so recompute rather than mix
+the two in one analysis.
 ---
 
 ## Letting the recording choose the threshold
 
 Everything above picks a threshold and applies it everywhere. That works while the material
 is uniform, and stops working the moment two recordings have different noise. On a corpus of
-six dance recordings the same `threshold=0.05` lit **0.52** times the area the dancers
-covered in one and **1.90** times it in another --- simultaneously too tight and too loose,
+six dance recordings the same `threshold=0.05` lit 0.52 times the area the dancers
+covered in one and 1.90 times it in another—simultaneously too tight and too loose,
 at one number.
 
 [`noise_floor`](https://fourms.github.io/MGT-python/musicalgestures/_noisefloor/) measures
 the floor instead. The [room plate](https://fourms.github.io/MGT-python/musicalgestures/_plate/)
 says which pixels have nobody in front of them, and whatever their frame-to-frame difference
 shows, nothing there moved. The gate is a quantile of that distribution, so the parameter you
-choose is a **false-positive rate** and not a brightness.
+choose is a false-positive rate and not a brightness.
 
 ```python
 import musicalgestures as mg
@@ -123,21 +116,21 @@ floor = mg.frame_difference_floor("session.mp4")     # grey levels, 0-255
 floor = mg.motion_vector_floor("session.mp4")        # pixels of displacement
 ```
 
-Both return a dict: `threshold`, `refused`, `reason`, `foreground_kept` --- the last being
+Both return a dict: `threshold`, `refused`, `reason`, `foreground_kept`—the last being
 how much of the moving part the gate would leave standing, which is the cost of accepting it.
 
 ### It is allowed to say no
 
 A detector with no way to decline will invent an answer. Otsu will split pure noise and
 report a threshold looking exactly like a real one. So this refuses when there are too few
-samples, and when the gate would keep almost none of the moving part --- a camera move, a
+samples, and when the gate would keep almost none of the moving part—a camera move, a
 light change, a recording with nothing in it. A refusal carries `threshold: None`, so there
 is nothing to use by mistake.
 
 ### Which one to use
 
-Equalising the false-positive rate makes **maps and pictures** comparable across recordings.
-It does **not** make **magnitudes** comparable: every recording ends up at its own operating
+Equalising the false-positive rate makes maps and pictures comparable across recordings.
+It does not make magnitudes comparable: every recording ends up at its own operating
 point. Comparing quantity of motion across sessions is therefore *easier* with one fixed
 threshold and harder with a measured one. Both are kept for that reason:
 
@@ -145,7 +138,7 @@ threshold and harder with a measured one. Both are kept for that reason:
 - comparing pictures, maps, or where movement happened → a measured floor per recording
 
 One detail specific to motion vectors: H.264 codes to quarter-pel, so a gate at or below
-**0.25 px** removes nothing at all --- 0.25 is the smallest non-zero displacement the format
+**0.25 px** removes nothing at all—0.25 is the smallest non-zero displacement the format
 can express.
 
 ---
@@ -163,7 +156,7 @@ delegates, and goes at 2.0.
 | time cue | none | `colorize=True` |
 
 **Even sampling is what makes two bodies land in the same place**, and a mean average
-background keeps a faint ghost of everyone who crossed — which is what a median plate exists
+background keeps a faint ghost of everyone who crossed—which is what a median plate exists
 to remove. That is why the defaults are what they are. But even spacing answers a real
 question, and it is the one the time tint belongs to: how a body looked at regular instants,
 the Muybridge reading, against where it went.
@@ -174,5 +167,5 @@ has nothing to separate. That is the picture reflecting the recording rather tha
 
 **A note on segmentation.** `segmenter='auto'` uses MediaPipe when it is installed, which is
 the better mask where figure and ground are close in brightness. It masks only what the pose
-detector finds, though — a small dark figure against a dark background is often not detected
+detector finds, though—a small dark figure against a dark background is often not detected
 at all, and then it falls back to the plate and says so.

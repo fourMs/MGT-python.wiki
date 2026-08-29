@@ -59,7 +59,7 @@ output because it was consistent.
 
 So when a function asks for a frame rate, hand it the file's: `mv.fps`, or the `fps` field the
 pose extractor returns, rather than a number typed into the script. Where a rate has to be written
-down — in a filename, a notebook, a methods section — write down where it came from too.
+down—in a filename, a notebook, a methods section—write down where it came from too.
 
 There is a second, quieter version of this. A file's header describes the file; it does not
 guarantee the contents. A clip encoded at 25 frames a second from a source that only changed five
