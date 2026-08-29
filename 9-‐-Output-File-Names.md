@@ -2,6 +2,11 @@ For complete documentation see [Preprocessing](https://fourms.github.io/MGT-pyth
 
 ---
 
+Every analysis writes files, and after an afternoon of work a folder can hold dozens.
+The naming rules here decide what each file is called and whether a re-run replaces
+the old file or sits beside it—worth two minutes before your first long session, and
+exactly where to look when a file seems to have vanished.
+
 Every analysis method accepts two parameters that control output file naming:
 
 - `target_name`—the output file path. If `None` (default), a suffix is appended to the source filename in the same directory. For example, `history` on `dance.avi` gives `dance_history.avi`.

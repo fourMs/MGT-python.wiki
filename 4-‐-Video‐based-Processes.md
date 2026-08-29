@@ -2,6 +2,13 @@ For complete documentation see [Video Analysis](https://fourms.github.io/MGT-pyt
 
 ---
 
+How do you look at an hour of movement without watching an hour of video? By turning
+the video into pictures that summarise it. A motion video keeps only what changed
+between frames, so a still body disappears and a moving arm remains. A motiongram
+compresses the whole recording into one image where time runs along one axis—a dancer
+crossing the room draws a diagonal line, and a jump draws a spike. The methods on this
+page make those pictures, and each entry says what its picture can and cannot show.
+
 All video analysis methods are called on an `MgVideo` object and return a result you can display or chain into further methods.
 
 ## Available methods
@@ -28,7 +35,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionvectoroverview.png" width="560" alt="Motion-vector overview sheet of the bundled dancer example">
 
-  *`motionvectoroverview()` on the bundled `dancer.avi`: the amount map draws the arc the arms swept around a body that never moved its feet, and the motiongrams carry the same dance in the classic orientations—the horizontal motiongram holds the arm oscillations, since this dance is vertical movement, and the vertical motiongram runs time downward.*
+  *`motionvectoroverview()` on the bundled `dancer.avi`: the amount map draws the arc the arms swept around a body that never moved its feet, and the motiongrams carry the same dance in the classic orientations—the y-motiongram holds the arm oscillations, since this dance is vertical movement, and the x-motiongram runs time downward.*
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionscape.png" width="560" alt="Motionscape of the bundled dancer example">
 
@@ -66,7 +73,7 @@ mv = mg.MgVideo('/path/to/video.avi')
 
 motion_video = mv.motion()
 motion_video.show()
-mv.show(key='horizontal')    # horizontal motiongram
+mv.show(key='horizontal')    # y-motiongram
 
 motiongrams = mv.motiongrams()
 motiongrams[0].show()   # horizontal

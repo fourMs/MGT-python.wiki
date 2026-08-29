@@ -2,6 +2,12 @@ For complete documentation see the [API reference](https://fourms.github.io/MGT-
 
 ---
 
+Annotating a recording means writing down what happens and when: this phrase starts
+here, this laugh belongs to that exchange. The tools on this page prepare that work
+—cutting hours into candidate pieces, proposing where speech and laughter are—and
+then read the finished annotations back in, so a person's judgements and the measured
+signals can be analysed together.
+
 Most of this toolbox turns a video into a picture. This page is about the other thing: turning a long recording into material a person can annotate, and then looking at what they annotated.
 
 It exists because hours of video defeat the usual approach. You cannot scrub a two-and-a-half-hour session looking for the interesting parts, and a motiongram of one is a thin smear.

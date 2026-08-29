@@ -1,3 +1,9 @@
+Not everything arrives as a video. A motion-capture system gives positions, an
+accelerometer gives movement, a force plate gives sway, and all of them are just
+columns of numbers over time. The functions here work directly on such numbers—how
+much motion, what the audio features are, how a standing body sways—so the same
+analysis serves whatever measurement device produced the data.
+
 Plain numpy/scipy signal-level toolkits for sound–motion–body analysis. No `MgVideo`/`MgAudio` object is required, just numpy arrays: position, pose and accelerometer trajectories, waveforms, sway paths, physiological waveforms. This page covers three toolkits used across the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius): quantity of motion, audio features, and posturography with physiology.
 
 Two of the three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported by MGT. Where that is the case this page names the functions and says what they are for; the signatures, defaults and return values are documented once, in micromotion, so the two cannot drift apart.

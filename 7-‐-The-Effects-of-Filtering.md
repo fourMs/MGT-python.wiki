@@ -2,6 +2,12 @@ For exact filter semantics and defaults see [`_filter`](https://fourms.github.io
 
 ---
 
+A camera never records a perfectly still image: sensor noise makes every pixel flicker
+a little, even of an empty room. A threshold is the rule that says "ignore changes
+smaller than this", so that the flicker does not count as dance. Set it too low and
+the noise pollutes every measurement; set it too high and quiet movement disappears
+with it. This page shows, in pictures, what different settings keep and discard.
+
 When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](4-‐-Video‐based-Processes).
 
 The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) "removes" pixels (i.e. turns them to black) if their luminosity is under a defined threshold. In MGT-python the `threshold` parameter works in a normalised space: 0 to 1 for 0% and 100% respectively, where 100% means white.
@@ -47,27 +53,27 @@ source = musicalgestures.MgVideo('/path/to/source/video.avi', starttime=5, endti
 motiongrams = source.motiongrams(threshold=0.0)
 ```
 
-|![Vertical motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_nofilter_mgx.png)|
+|![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_nofilter_mgx.png)|
 |:-:|
-|![Horizontal motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_nofilter_mgy.png)|
+|![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_nofilter_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, no threshold filter*|
 
 ## Example 2 | `threshold=0.02`
 
 Adding just a little bit of thresholding (0.02 here) will drastically improve the final result.
 
-|![Vertical motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter02_mgx.png)|
+|![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter02_mgx.png)|
 |:-:|
-|![Horizontal motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter02_mgy.png)|
+|![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter02_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
 
 ## Example 3 | `threshold=0.1`
 
 A moderate threshold such as 0.1 generally works well for many types of videos. (The `MgVideo` default is 0.05.)
 
-|![Vertical motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter10_mgx.png)|
+|![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter10_mgx.png)|
 |:-:|
-|![Horizontal motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter10_mgy.png)|
+|![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter10_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, 10% threshold filter*|
 
 ## Example 4 | `threshold=0.5`
@@ -75,9 +81,9 @@ A moderate threshold such as 0.1 generally works well for many types of videos. 
 A more extreme value (for example 0.5) will remove quite a lot of the content, but may be useful in some cases with very noisy videos.
 
 
-|![Vertical motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter50_mgx.png)|
+|![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter50_mgx.png)|
 |:-:|
-|![Horizontal motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter50_mgy.png)|
+|![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter50_mgy.png)|
 |*Vertical (upper) and horizontal (lower) motiongrams, 50% threshold filter*|
 
 As the above examples have shown, choosing the threshold value is important for the final output result. While it often works to use the default value (0.05), you may improve the result by testing different thresholds.

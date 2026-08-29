@@ -2,6 +2,12 @@ For complete documentation see [Preprocessing](https://fourms.github.io/MGT-pyth
 
 ---
 
+Most recordings contain more than the part you want to study: setup before the dancing,
+talk after it, a camera slightly tilted, a room around the body. Preprocessing is the
+cropping and trimming you would do to a photograph before framing it, applied once when
+the video is loaded, so that every analysis afterwards sees only the material that
+matters.
+
 All preprocessing is applied at load time via `MgVideo` constructor arguments. Steps execute in this order: trim → skip → fix → rotate → contrast/brightness → crop → grayscale.
 
 ```python

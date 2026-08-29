@@ -1,3 +1,9 @@
+Clapping, drumming and stepping all produce a series of moments in time, and rhythm
+lives in the gaps between them. The functions on this page work on exactly that: lists
+of event times and simple curves, finding the pulse, grouping strokes into cycles, and
+measuring whether one stream leads or lags another—movement against sound, or one
+performer against the other.
+
 Plain numpy/scipy functions for pulse-level analysis of any 1-D signal or event-time array (onset-detection functions, quantity-of-motion curves, accelerometer speed, audio envelopes, ...). No `MgVideo`/`MgAudio` object is required. This page covers two closely related toolkits: peak-picking and cycle analysis (segmenting a stream of onsets into rhythmic cycles) and audio–motion alignment (lead/lag and event-matching between two independently-clocked streams).
 
 ---

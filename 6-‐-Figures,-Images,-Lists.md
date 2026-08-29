@@ -2,6 +2,10 @@ For complete documentation see [Working with Results](https://fourms.github.io/M
 
 ---
 
+Every analysis hands something back: a picture, a video, or a plot. This page is about
+what those returned things are and how to show, save and combine them—including the
+naming rule that lets you find a result again later on the object you made it from.
+
 Analysis methods return one of three result types:
 
 - `MgFigure`—wraps a Matplotlib figure with its raw data (`figure`, `figure_type`, `data`, `image`, `layers`)
@@ -26,7 +30,7 @@ looks them up, which is why `mv.show(key='plot')` finds a plot only after
 page.
 
 The naming convention: an attribute says what it holds and ends with its type,
-so a motiongram picture is `motiongram_vertical_image`, a plot is
+so a motiongram picture is `motiongram_x_image`, a plot is
 `motion_plot_image`, and the average frame `pixelarray()` computes is stored
 as `frameaverage_image`. A handful of shorter names from earlier releases
 still resolve as deprecated aliases and disappear at 2.0; if a warning names

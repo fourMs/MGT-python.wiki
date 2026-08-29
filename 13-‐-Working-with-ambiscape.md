@@ -1,3 +1,8 @@
+A recording session usually produces both video and sound, and the two want different
+tools: one toolbox understands pictures, the other understands audio in space. This
+page is the seam between them—how to run both on one session and put the results on
+one clock.
+
 MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are sister toolboxes from the fourMs lab: MGT owns the pixels, ambiscape owns the samples. This page documents how to use them together on one recording session. The ambiscape-side version is [Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python) in the ambiscape wiki.
 
 ## The division of labour

@@ -1,3 +1,10 @@
+A pixel measure can say that something moved; a skeleton can say that the left arm
+did. Pose estimation finds the body's joints in ordinary video—head, shoulders,
+elbows, down to the feet—and tracks where each one goes, and marker-based motion
+capture measures the same thing with reflective markers and specialised cameras, far
+more precisely. This page covers both: drawing skeletons and their trajectories, and
+reading the numbers behind them.
+
 Three sources of pose and motion-capture data feeding the downstream signal analysis on the other Sound–Motion Analysis Toolkit pages: rendered skeleton video and plots via `MgVideo.pose()` and friends, markerless landmark trajectories via `_posetools`, and marker-based motion capture I/O via `_mocap`. The rendering methods return `MgVideo`, `MgFigure` or `MgImage` objects for visualization. `_posetools` and `_mocap` hand back plain numpy trajectory arrays instead.
 
 ---

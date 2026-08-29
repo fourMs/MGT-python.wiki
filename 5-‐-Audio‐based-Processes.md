@@ -2,6 +2,12 @@ For complete documentation see [Audio Analysis](https://fourms.github.io/MGT-pyt
 
 ---
 
+Sound can be looked at too. A waveform shows how loud the recording is from moment to
+moment, which for a dance session mostly means footsteps, breath, music and talk. A
+spectrogram adds what the sound is made of—low rumble at the bottom, hiss and
+consonants at the top—so a drum hit and a spoken word, equally loud, look nothing
+alike. These methods draw sound so it can sit on the same page as the movement.
+
 Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio` (for audio-only files). All methods return an `MgFigure`.
 
 ## Available methods

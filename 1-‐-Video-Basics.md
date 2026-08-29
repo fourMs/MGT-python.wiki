@@ -2,6 +2,12 @@ Background concepts rather than API. For the classes and their methods see [Core
 
 ---
 
+A video is a stack of photographs shown quickly, usually 25 to 50 of them per second.
+That simple fact is what makes video analysable: if you can compare one photograph
+with the next, you can measure what changed, and what changed is movement. Everything
+this toolbox does starts from that comparison, so it is worth a few minutes on how the
+photographs are stored, counted and compressed.
+
 Before moving on to the specifics of the MG Toolbox, this page gives a quick introduction to video files and formats.
 
 For researchers interested in studying humans and human motion, a regular video recording is often the easiest, fastest, and cheapest " motion capture" solution. Nowadays, everyone can access reasonably high-quality video cameras, even on their mobile phones. The cost of professional-quality video cameras is also within reach for many researchers.

@@ -2,6 +2,12 @@ For complete documentation see [Installation](https://fourms.github.io/MGT-pytho
 
 ---
 
+What does installing the toolbox involve? Two things: Python, which runs the analysis,
+and FFmpeg, which reads and writes the video files. If you have never installed a
+Python package before, the short version is one line in a terminal, and everything on
+this page beyond that line is for when something on your machine differs from the
+common case.
+
 The MG Toolbox is being developed on the latest Linux, OSX, and Windows versions and should work well on all platforms.
 
 ## Installation

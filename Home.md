@@ -4,6 +4,11 @@ The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) 
 
 The toolbox targets music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
 
+The wiki reads in order: each chapter opens with the idea in plain words and then
+deepens, so a dance student and a signal-processing researcher can start at the same
+page and stop at different depths. Begin at [Installation](0-‐-Installation) and
+[Video Basics](1-‐-Video-Basics); the later chapters assume the earlier ones.
+
 ## Functionality
 
 The Musical Gestures Toolbox contains functions to analyse and visualise video, audio, and motion capture data. There are three categories of functions:
