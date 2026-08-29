@@ -72,12 +72,14 @@ from musicalgestures._zoomview import zoomable_page
 tier_map(h, duration_s, 'tiers.png')                    # where is anything to look at
 filmstrip('session.mp4', 7500, 8000, n=12, hierarchy=h, out='strip.png')
 concordance('session.mp4', laughs, 'laughs.png', n_cols=8)
-zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h)
+zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h,
+              audio='session.wav',                       # waveform + spectrogram band
+              video={'videogram': vg, 'motiongram': mg})  # switchable strips
 ```
 
 `concordance` is the one with no equivalent elsewhere in the toolbox: it puts every instance of a category side by side. Coding 183 of something one at a time, hours apart, is how a category drifts.
 
-`zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains.
+`zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock, and `video=` takes named (rows, time) arrays—a videogram and a motiongram, say—with a switch when there is more than one.
 
 ## 6. What in the recording is not the person you are studying
 
