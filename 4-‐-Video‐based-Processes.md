@@ -24,7 +24,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionvectors()`—codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
 - `motionvectordata()`—the same vectors as numbers, one row per frame
 - `motionvectoroverview()`—every motion-vector view on one sheet, from a single decode (returns `MgFigure`)
-- `motionscape()`—a Sapp-style scape: quantity of motion at every timescale (returns `MgFigure`)
+- `motionscape()`—quantity of motion at every timescale at once, as a triangle: short windows at the base, one whole-recording window at the apex, after Craig Sapp's keyscapes (returns `MgFigure`)
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionvectoroverview.png" width="560" alt="Motion-vector overview sheet of the bundled dancer example">
 
@@ -40,7 +40,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `sonomotiongram()`—sonification of the motiongram (returns `MgAudio`)
 - `pose_timeline()`—postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`); documented with renders on [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture)
 - `plate()`—the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
-- `multishot()`—chronophotography: many moments of the recording in one picture. Moments chosen for spatial separation on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture `stroboscope()` used to make (returns `MgImage`)
+- `multishot()`—chronophotography: many moments of the recording in one picture. Moments chosen for spatial separation on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture `stroboscope()` used to make; `animate=True` writes a looping GIF of the build-up, one body per frame in time order (returns `MgImage`)
 - `stroboscope()`—deprecated, delegates to `multishot()`, removed at 2.0
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_multishot.png" width="420" alt="Multishot chronophotograph of the bundled dancer example">
