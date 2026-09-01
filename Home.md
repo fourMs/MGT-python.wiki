@@ -26,34 +26,41 @@ The Musical Gestures Toolbox contains functions to analyse and visualise video, 
 
 What changed in each release is kept in one place, the [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md), rather than repeated here.
 
-## Wiki Navigation
+## The course, chapter by chapter
 
-This wiki provides detailed documentation for individual MGT functions:
+The chapters read in order: basics first, then looking, then measuring and
+segmenting, then annotating, and the special formats last. Later chapters assume the
+earlier ones. Concepts and quick reference live on the
+[documentation site](https://fourms.github.io/MGT-python/); this wiki is where the
+toolbox is taught.
+
+### Basics
 
 - [Installation](0-‐-Installation) - Setup instructions for all platforms
 - [Video Basics](1-‐-Video-Basics) - Understanding video processing concepts
 - [Loading Videos](2-‐-Loading-and-showing-videos) - How to load and display videos
 - [Preprocessing](3-‐-Preprocessing) - Video preprocessing techniques
+
+### Looking
+
 - [Video Analysis](4-‐-Video‐based-Processes) - Motion analysis and visualisation
-- [Audio Analysis](5-‐-Audio‐based-Processes) - Audio processing functions
+- [Filtering Effects](5-‐-The-Effects-of-Filtering) - Understanding filter parameters
 - [Output Management](6-‐-Figures,-Images,-Lists) - Working with results
-- [Filtering Effects](7-‐-The-Effects-of-Filtering) - Understanding filter parameters
-- [Function Chaining](8-‐-Chaining) - Combining multiple operations
-- [File Naming](9-‐-Output-File-Names) - Output file conventions
+- [Function Chaining](7-‐-Chaining) - Combining multiple operations
+- [File Naming](8-‐-Output-File-Names) - Output file conventions
 
-### Sound–Motion Analysis Toolkit
+### Measuring and segmenting
 
-Signal-level numpy/scipy functions (mostly not `MgVideo`/`MgAudio` methods) for the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius):
+- [Audio Analysis](9-‐-Audio‐based-Processes) - Audio processing functions
+- [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) - `MgVideo.pose()` skeleton rendering; landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
+- [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment) - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
+- [Segmentation and Annotation](12-‐-Segmentation-and-Annotation) - Turning a long recording into material a person can annotate
 
-- [Pulse, Cycles and Alignment](10-‐-Pulse,-Cycles-and-Alignment) - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
-- [Motion, Audio and Posturography Toolkit](11-‐-Motion,-Audio-and-Posturography-Toolkit) - Band-limited QoM cores for position/pose/accelerometer data; scipy-only audio RMS/flux onsets, T60 decay, attack spectral centroid; sway metrics, complexity/dynamics measures, respiration rate
-- [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture) - `MgVideo.pose()` skeleton rendering; MediaPipe landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
+### Specialist toolkits and formats
 
-### 360 Video and Joint Sessions
-
-- [Working with ambiscape](13-‐-Working-with-ambiscape) - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
-- [360 Video Anglegrams and AEM](14-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
-- [Segmentation and Annotation](15-‐-Segmentation-and-Annotation) - Turning a long recording into material a person can annotate
+- [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) - Band-limited QoM cores for position/pose/accelerometer data; scipy-only audio RMS/flux onsets, T60 decay, attack spectral centroid; sway metrics, complexity/dynamics measures, respiration rate — signal-level numpy/scipy functions from the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius)
+- [Working with ambiscape](14-‐-Working-with-ambiscape) - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
+- [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
 
 ## Backend
 
@@ -80,6 +87,6 @@ several implementations, so the same measure computed in two of them agrees.
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
 version: [10.5281/zenodo.21949007](https://doi.org/10.5281/zenodo.21949007).
 
-Where the exact behaviour matters, name the version you ran as well—version 1.11.1 is
-[10.5281/zenodo.21949008](https://doi.org/10.5281/zenodo.21949008). `CITATION.cff` in the
+Where the exact behaviour matters, name the version you ran as well; the
+version-specific DOIs are listed on the Zenodo record. `CITATION.cff` in the
 repository carries the same information in machine-readable form.

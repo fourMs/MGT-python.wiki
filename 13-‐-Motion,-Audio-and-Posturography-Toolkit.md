@@ -19,7 +19,7 @@ Reference documentation, including the band each function uses and what it retur
 - `band_limited_qom()`—band-limited QoM from a position trajectory: band-pass filter, then per-frame speed. Switches to a decimate-and-SOS regime for very low bands, such as 0.1–0.5 Hz postural sway, where a direct high-order band-pass is fragile. Returns `(speed, fs_out)`.
 - `accel_to_speed()`—integrated speed from a 3-axis accelerometer, the *stillstanding* study's "corpus method": high-pass, integrate, then high-pass again to kill drift.
 - `group_qom()`—mean band-limited QoM and mean speed envelope over a group of markers or landmarks, for example head, shoulders, arms. Returns `(qom, speed, fs_out)`.
-- `pose_qom()`—`group_qom()` tuned for 2-D MediaPipe pose landmarks in px/s, with a band that avoids landmark jitter. For extracting the landmarks themselves see [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture).
+- `pose_qom()`—`group_qom()` tuned for 2-D MediaPipe pose landmarks in px/s, with a band that avoids landmark jitter. For extracting the landmarks themselves see [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
 - `body_scale()`—median torso length, the shoulder-to-hip midpoint distance, as a body-size scale for framing-invariant comparisons.
 - `normalized_qom()`—pose QoM divided by `body_scale()`, in body-lengths per second, so it is invariant to camera framing and zoom.
 - `grid_qom()`—spatial-grid QoM from a stack of grayscale frames: thresholded inter-frame difference averaged per grid cell. Returns per-cell time series plus a mean-motion heatmap, for audience-region motion mapping.
@@ -64,7 +64,7 @@ env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 
 ## Audio feature extraction (`_audiofeatures`)
 
-Scipy-only audio feature extraction for sound–motion analysis, and the one toolkit on this page implemented in MGT itself. These are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](5-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](10-‐-Pulse,-Cycles-and-Alignment).
+Scipy-only audio feature extraction for sound–motion analysis, and the one toolkit on this page implemented in MGT itself. These are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](9-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment).
 
 ### Available functions
 

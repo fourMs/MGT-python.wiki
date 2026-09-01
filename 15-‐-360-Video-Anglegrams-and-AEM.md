@@ -1,4 +1,4 @@
-360 video wraps the whole scene around the camera, so *where* something moves becomes as interesting as *how much*. This page covers the directional analyses that `Mg360Video` adds on top of the flattening/stitching workflow (see [Working with ambiscape](13-‐-Working-with-ambiscape) for the camera-by-camera ingest table): the visual anglegram and the Audio Energy Map (AEM) overlay, both after Jinyue Guo's PhD work in the AMBIENT project (RITMO, University of Oslo) and his [ambiviz](https://github.com/fisheggg/ambiviz) toolbox.
+360 video wraps the whole scene around the camera, so *where* something moves becomes as interesting as *how much*. This page covers the directional analyses that `Mg360Video` adds on top of the flattening/stitching workflow (see [Working with ambiscape](14-‐-Working-with-ambiscape) for the camera-by-camera ingest table): the visual anglegram and the Audio Energy Map (AEM) overlay, both after Jinyue Guo's PhD work in the AMBIENT project (RITMO, University of Oslo) and his [ambiviz](https://github.com/fisheggg/ambiviz) toolbox.
 
 ## Loading 360 video
 
@@ -59,6 +59,6 @@ front.pose()
 
 ## See also
 
-- [Working with ambiscape](13-‐-Working-with-ambiscape)—shared clock, device sync, who ingests what
+- [Working with ambiscape](14-‐-Working-with-ambiscape)—shared clock, device sync, who ingests what
 - API reference: [_anglegram](https://fourms.github.io/MGT-python/musicalgestures/_anglegram/) and [_360video](https://fourms.github.io/MGT-python/musicalgestures/_360video/)
 - [Guo's ambiviz](https://github.com/fisheggg/ambiviz)—the audio-side AEM/anglegram origin

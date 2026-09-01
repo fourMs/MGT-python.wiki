@@ -123,6 +123,6 @@ The Belfort (Bruges) session, 2026-07-24—five devices, 36.5 minutes: iPhone vi
 - [ambiscape wiki: Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python)—the same integration from the audio side
 - [ambiscape wiki: Field Recording Protocol](https://github.com/fourMs/ambiscape/wiki/Field-Recording-Protocol)—how to record so alignment is trivial
 - [Video Analysis](4-‐-Video‐based-Processes)—what to run on the flattened 360 video
-- [360 Video Anglegrams and AEM](14-‐-360-Video-Anglegrams-and-AEM)—directional motion analysis and audio-energy overlays on the flattened video
+- [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM)—directional motion analysis and audio-energy overlays on the flattened video
 - The two lab papers behind the camera facts: Guo, Riaz & Jensenius (SMC 2024) on the video formats; Riaz, Guo & Jensenius on the spatial audio tracks
 - The papers' recordings are published as a dataset: [10.5281/zenodo.21611765](https://doi.org/10.5281/zenodo.21611765)—one original file per camera with measured cross-device timing; the corpus the flattening code was validated against

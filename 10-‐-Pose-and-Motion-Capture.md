@@ -64,7 +64,7 @@ The array-level counterpart to the rendering-oriented `MgVideo.pose()` pipeline 
 - `extract_pose_landmarks(filename, fps=None, width=None, model_complexity=1, world_landmarks=False, min_detection_confidence=0.5, min_tracking_confidence=0.5, max_frames=None, target_name=None, quiet=True, verbose=True)`—runs MediaPipe Pose over a whole video via an FFmpeg decode pipe and returns tidy per-landmark trajectories (33 MediaPipe landmarks). Needs the optional `mediapipe` dependency (`pip install musicalgestures[pose]`), imported lazily. Returns a dict with `time`, `landmarks` (F, 33, 3) = (x_px, y_px, visibility), optional `world`, `detected`, `detection_rate`, `fps`, `width`, `height`, `names`; pass `target_name` to also write a tidy CSV.
 - `midpoint(a, b)`—element-wise midpoint of two landmark trajectories, e.g. the shoulder midpoint as an upper-torso proxy point.
 
-For pose-derived quantity-of-motion metrics (`pose_qom()`, `body_scale()`, `normalized_qom()`), see the Quantity of motion section of the [Motion, Audio and Posturography Toolkit](11-‐-Motion,-Audio-and-Posturography-Toolkit) page.
+For pose-derived quantity-of-motion metrics (`pose_qom()`, `body_scale()`, `normalized_qom()`), see the Quantity of motion section of the [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) page.
 
 ## Pose-derived signals (limb speed, impacts)
 

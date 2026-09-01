@@ -47,4 +47,4 @@ dec  = mv.resample(skip=2)        # discard 2 frames for every one kept
 - `speed`—playback-speed factor (`>1` faster/shorter, `<1` slower/longer); retimes video + audio in sync
 - `skip`—integer frame decimation (also speeds up)
 
-When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`; `target_name` and `overwrite` work as they do everywhere else, described on [File Naming](9-‐-Output-File-Names).
+When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`; `target_name` and `overwrite` work as they do everywhere else, described on [File Naming](8-‐-Output-File-Names).

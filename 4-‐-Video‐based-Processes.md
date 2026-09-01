@@ -45,7 +45,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `motionvectorwaterfall()`—motion profiles cascading through time (returns `MgFigure`)
 - `eulerian()`—Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
 - `sonomotiongram()`—sonification of the motiongram (returns `MgAudio`)
-- `pose_timeline()`—postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`); documented with renders on [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture)
+- `pose_timeline()`—postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`); documented with renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
 - `plate()`—the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
 - `multishot()`—chronophotography: many moments of the recording in one picture. Moments chosen for spatial separation on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture `stroboscope()` used to make; `animate=True` writes a looping GIF of the build-up, one body per frame in time order (returns `MgImage`)
 - `stroboscope()`—deprecated, delegates to `multishot()`, removed at 2.0
@@ -56,7 +56,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `silhouette_waterfall()`—silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
 - `motionhistory()`—Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()`—3D (x, y, t) silhouette point cloud (returns `MgFigure`)
-- `pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, `pose_distance()`—skeleton estimation and the plots derived from it, documented with their options and renders on [Pose and Motion Capture](12-‐-Pose-and-Motion-Capture)
+- `pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, `pose_distance()`—skeleton estimation and the plots derived from it, documented with their options and renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
 - `flow.sparse()`—sparse optical flow (returns `MgVideo`)
 - `flow.dense()`—dense optical flow (returns `MgVideo`)
 - `blur_faces()`—face anonymisation (returns `MgVideo`)
