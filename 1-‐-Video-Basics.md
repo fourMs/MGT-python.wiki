@@ -4,7 +4,7 @@ Background concepts rather than API. For the classes and their methods see [Core
 
 A video is a stack of photographs shown quickly, usually 25 to 50 of them per second.
 That simple fact is what makes video analysable: if you can compare one photograph
-with the next, you can measure what changed, and what changed is movement. Everything
+with the next, you can measure what changed, and what changed is motion. Everything
 this toolbox does starts from that comparison, so it is worth a few minutes on how the
 photographs are stored, counted and compressed.
 
@@ -51,12 +51,12 @@ Each pixel is stored in a standard video file with a number between 0 and 255, w
 
 The properties above include a frame rate, and it is easy to read it as a measurement. It is not.
 It is a number the container declares, and everything MGT reports about *when* something happened
-is that number multiplied or divided by something: a time axis in seconds, a movement tempo in
+is that number multiplied or divided by something: a time axis in seconds, a motion tempo in
 beats per minute, a filter band in hertz, a speed in pixels per second. Get it wrong and nothing
 fails. The answer is rescaled by the ratio of the two rates and still looks like a measurement.
 
-The scale of it is worth seeing once. On a 29.97 frames-per-second clip whose movement has a true
-rhythm of 2.00 Hz, the rate taken from the file gives 2.00 Hz, 120 beats a minute. Told the clip
+The scale of it is worth seeing once. On a 29.97 frames-per-second clip whose motion has a true
+periodicity of 2.00 Hz, the rate taken from the file gives 2.00 Hz, 120 beats a minute. Told the clip
 is 25 frames a second, the same code returns 100 beats a minute; told 20, it returns 80; told 15,
 it returns 60. None of those is an error message and any of them could be a dancer's step rate.
 Two analysis scripts in one study did exactly this, holding the rate as a constant of 20 in one

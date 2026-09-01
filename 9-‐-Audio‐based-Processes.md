@@ -63,7 +63,7 @@ spectrogram = audio.spectrogram(raw=True)
 
 ## MFCC
 
-Mel-frequency cepstral coefficients compactly describe the spectral envelope (timbre) over time and are widely used as audio features.
+Mel-frequency cepstral coefficients compactly describe the spectral envelope (the measured counterpart of timbre) over time and are widely used as audio features.
 
 ```python
 mfcc = audio.mfcc()
@@ -74,7 +74,7 @@ coeffs = audio.mfcc(autoshow=False).data['mfcc']   # numpy array (n_mfcc, frames
 ```
 
 ![MFCC of dance audio](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/mfcc.png)
-*MFCC: mel-frequency cepstral coefficients describing the spectral envelope (timbre) over time.*
+*MFCC: mel-frequency cepstral coefficients describing the spectral envelope, the measured counterpart of timbre, over time.*
 
 ## Chromagram
 
@@ -175,17 +175,17 @@ stats.show()
 
 The polar plot shows the mean resultant vector length `R` (concentration of timing) and a Rayleigh-test p-value (`p` small = significantly consistent timing).
 
-On an `MgVideo`, `beat_statistics()` defaults to `source='motion'`: it runs the timing analysis on the movement rhythm by detecting onsets in the quantity of motion. This is the key difference from `video.audio.beat_statistics()`, which always analyses the audio track. Pass `source='audio'` to analyse the audio track from the video instead:
+On an `MgVideo`, `beat_statistics()` defaults to `source='motion'`: it runs the timing analysis on onsets detected in the quantity of motion. This is the key difference from `video.audio.beat_statistics()`, which always analyses the audio track. Pass `source='audio'` to analyse the audio track from the video instead:
 
 ```python
 mv = mg.MgVideo('dance.mp4')
-mv.beat_statistics()                   # default — rhythmic onsets of the movement
+mv.beat_statistics()                   # default — onsets in the quantity of motion
 mv.beat_statistics(source='motion')   # explicit; same as the default
 mv.beat_statistics(source='audio')    # the audio track instead
 mv.audio.beat_statistics()            # the audio track (always audio)
 ```
 
-`source='motion'` returns an `MgFigure` whose `.data` holds the movement tempo, beat times, regularity, and phase deviations, the same fields as the audio version.
+`source='motion'` returns an `MgFigure` whose `.data` holds the motion tempo, beat times, regularity, and phase deviations, the same fields as the audio version.
 
 ## Self-Similarity Matrix (SSM)
 
@@ -203,7 +203,7 @@ SSMs can also be computed on visual features from `MgVideo`; see [Video‐based 
 
 `descriptors()` plots five spectral features over time in a single figure:
 
-- RMS energy (perceived loudness)
+- RMS energy (the measured correlate of loudness)
 - Spectral flatness (noisiness vs. tonality)
 - Spectral centroid (brightness)
 - Spectral bandwidth (frequency spread)

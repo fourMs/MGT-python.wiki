@@ -68,7 +68,7 @@ import musicalgestures as mg
 
 # Lead/lag between an audio onset envelope and a motion envelope
 lag, r = mg.xcorr_lag(audio_envelope, motion_envelope, fs=100.0, max_lag=1.5)
-print(f"movement lags audio by {lag:.3f}s (r={r:.2f})")
+print(f"motion lags audio by {lag:.3f}s (r={r:.2f})")
 
 # Relative timing agreement between kinematic impacts and audio onsets
 offsets = mg.anchor_and_match(impact_times, audio_onset_times, window=0.15)
@@ -84,7 +84,7 @@ C, mean_r = mg.envelope_agreement([env_cam1, env_cam2, env_cam3, env_cam4, env_c
 
 `pick_peaks()` is the shared peak-picking convention of the cymbal-comparison, Westney-comparisons and *ro* studies (Jensenius). The rest of `_pulse`—stroke grouping, cycle tables, the accelerando fit and motion onsets—comes from the *ro* study's analysis of the accelerating ritual's drum-stroke cycles and their coupling to body motion.
 
-`_alignment` gathers the alignment methods of three studies (Jensenius): envelope lag and per-cycle motion-onset delta from the *ro* study (rowing-gesture onsets vs. drum cycles); anchor-and-match relative event alignment and offset statistics from the cymbal-comparison study (audio-onset vs. kinematic-impact timing agreement without a common clock); and cross-correlation sync, sliding-window coupling, and N-source envelope agreement from the Westney-comparisons study (cross-view motion-envelope agreement, local motion-loudness coupling).
+`_alignment` gathers the alignment methods of three studies (Jensenius): envelope lag and per-cycle motion-onset delta from the *ro* study (rowing-motion onsets vs. drum cycles); anchor-and-match relative event alignment and offset statistics from the cymbal-comparison study (audio-onset vs. kinematic-impact timing agreement without a common clock); and cross-correlation sync, sliding-window correlation, and N-source envelope agreement from the Westney-comparisons study (cross-view motion-envelope agreement, local motion-loudness correlation).
 
 ## API docs
 

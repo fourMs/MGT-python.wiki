@@ -43,7 +43,7 @@ mv.motionvideo(threshold=0.15)
 mv.show(key='motion')       # shows the newly rendered motion video
 ```
 
-Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys select by direction of movement: `'horizontal'` shows the horizontal-movement motiongram or videogram, and `'vertical'` the vertical one. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
+Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys select by direction of motion: `'horizontal'` shows the horizontal-motion motiongram or videogram, and `'vertical'` the vertical one. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
 
 ## Getting video metadata
 

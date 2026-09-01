@@ -5,7 +5,7 @@ For exact filter semantics and defaults see [`_filter`](https://fourms.github.io
 A camera never records a perfectly still image: sensor noise makes every pixel flicker
 a little, even of an empty room. A threshold is the rule that says "ignore changes
 smaller than this", so that the flicker does not count as dance. Set it too low and
-the noise pollutes every measurement; set it too high and quiet movement disappears
+the noise pollutes every measurement; set it too high and quiet motion disappears
 with it. This page shows, in pictures, what different settings keep and discard.
 
 When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](4-‐-Video‐based-Processes).
@@ -151,7 +151,7 @@ point. Comparing quantity of motion across sessions is therefore *easier* with o
 threshold and harder with a measured one. Both are kept for that reason:
 
 - comparing magnitudes across recordings → one fixed `threshold` everywhere
-- comparing pictures, maps, or where movement happened → a measured floor per recording
+- comparing pictures, maps, or where motion happened → a measured floor per recording
 
 One detail specific to motion vectors: H.264 codes to quarter-pel, so a gate at or below
 **0.25 px** removes nothing at all—0.25 is the smallest non-zero displacement the format

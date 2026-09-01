@@ -26,8 +26,8 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `history()`—overlaid past frames (returns `MgVideo`)
 - `average()` / `blend()`—average or composited image (returns `MgImage`)
 - `heatmap()`—where the video changes most (returns `MgImage`)
-- `motiontempo()`—dominant movement tempo in Hz/BPM (returns `MgFigure`)
-- `motiondescriptors()`—scalar movement descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC—spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
+- `motiontempo()`—dominant motion tempo in Hz/BPM (returns `MgFigure`)
+- `motiondescriptors()`—scalar motion descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC—spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
 - `motionvectors()`—codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
 - `motionvectordata()`—the same vectors as numbers, one row per frame
 - `motionvectoroverview()`—every motion-vector view on one sheet, from a single decode (returns `MgFigure`)
@@ -83,7 +83,7 @@ motiongrams.show(key='vertical')   # select a panel by orientation
 
 ## Motiongrams and videograms
 
-The motiongram collapses each motion frame onto one axis and stacks the result over time. The y-motiongram collapses every frame onto the y-axis and flows left to right, so vertical movement draws waves. The x-motiongram collapses onto the x-axis and stacks top to bottom, so horizontal travel draws a diagonal.
+The motiongram collapses each motion frame onto one axis and stacks the result over time. The y-motiongram collapses every frame onto the y-axis and flows left to right, so vertical motion draws waves. The x-motiongram collapses onto the x-axis and stacks top to bottom, so horizontal travel draws a diagonal.
 
 ![y-motiongram of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_h.png)
 
@@ -93,14 +93,14 @@ The motiongram collapses each motion frame onto one axis and stacks the result o
 
 *x-motiongram: horizontal motion collapsed onto the x-axis, stacked top to bottom over time.*
 
-Videograms apply the same collapsing to the source frames directly, without first computing frame differences. They show the full scene content over time rather than motion only, so a still body remains a steady band instead of disappearing. Use motiongrams to study movement, and videograms to study what the camera saw.
+Videograms apply the same collapsing to the source frames directly, without first computing frame differences. They show the full scene content over time rather than motion only, so a still body remains a steady band instead of disappearing. Use motiongrams to study motion, and videograms to study what the camera saw.
 
 ```python
 videograms = mv.videograms()    # returns MgList[MgImage, MgImage]
 videograms.show(key='horizontal')
 ```
 
-Two methods build on the motiongram. `sonomotiongram()` turns it back into sound: the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic movement appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
+Two methods build on the motiongram. `sonomotiongram()` turns it back into sound: the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic motion appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
 
 ## One image from a whole clip: density and recency
 
@@ -127,7 +127,7 @@ A concrete example makes the difference clear. A dancer crosses the frame from l
 
 `motionhistory()` decays old motion over a window so the image does not blow out: `decay` sets how long a mark persists as a fraction of the clip, `threshold` sets the motion sensitivity, and `blur` suppresses speckle. `normalize` defaults to `False` because the MHI is already built in the 0–1 range; when the final frames are static, normalising amplifies faint residual trails and over-brightens the image. Note that `motion()` applies your `threshold` and `filtertype` when defining motion, whereas `motionhistory()` uses its own internal frame-difference threshold, so what counts as motion can differ slightly between the two.
 
-Related but different: `history()` produces a video where each frame carries a trail of the last `history_length` frames, rather than a single whole-clip image. Applying it to a motion video—`mv.motionvideo().history()`—emphasises the movement traces.
+Related but different: `history()` produces a video where each frame carries a trail of the last `history_length` frames, rather than a single whole-clip image. Applying it to a motion video—`mv.motionvideo().history()`—emphasises the motion traces.
 
 ## Cleaner silhouettes
 
@@ -220,7 +220,7 @@ Three things to know before relying on it:
 - **It measures the encoder, not the scene.** On a region with no detail every candidate
   vector predicts equally well, so the encoder copies whatever its neighbours used. Expect
   the field to be inherited rather than observed wherever the picture is flat, and the
-  agreement with frame differencing to fall in windows with little movement (median r = 0.86
+  agreement with frame differencing to fall in windows with little motion (median r = 0.86
   where there is motion, 0.57 where there is not).
 
 Reading vectors as data needs PyAV—`pip install musicalgestures[motionvectors]`. Drawing
@@ -230,11 +230,11 @@ them with `motionvectors()` needs only FFmpeg.
 
 These `MgVideo` methods compare a single performer's sound with their movement (the video must have an audio track). Each returns an `MgFigure` with numeric results in `.data`; most also save a CSV.
 
-- `tempo_similarity()`—audio tempo vs. movement tempo: BPM, ratio + nearest harmonic, cross-correlation peak/lag, zero-lag correlation
-- `phase_synchrony(fmin=0.5, fmax=4.0)`—band-passes audio onset + movement QoM to the tempo band and compares instantaneous phases (Hilbert); reports the phase-locking value (PLV, 0–1) + a polar phase-difference histogram
-- `structure_comparison(n=200)`—audio self-similarity matrix (MFCC) vs. movement SSM (frame appearance) + absolute difference map; structural-agreement score
+- `tempo_similarity()`—audio tempo vs. motion tempo: BPM, ratio + nearest harmonic, cross-correlation peak/lag, zero-lag correlation
+- `phase_synchrony(fmin=0.5, fmax=4.0)`—band-passes the audio onset envelope + quantity of motion to the tempo band and compares instantaneous phases (Hilbert); reports the phase-locking value (PLV, 0–1) + a polar phase-difference histogram
+- `structure_comparison(n=200)`—audio self-similarity matrix (MFCC) vs. video SSM (frame appearance) + absolute difference map; structural-agreement score
 - `motion_audio_coupling()`—correlates each pose marker's speed with the audio onset envelope; body map + ranked bar chart + CSV
-- `dynamics_coupling(max_lag=2.0)`—audio loudness (RMS) vs. quantity of motion; zero-lag and best-lag correlation; overlay + scatter
+- `dynamics_coupling(max_lag=2.0)`—audio RMS level vs. quantity of motion; zero-lag and best-lag correlation; overlay + scatter
 
 ```python
 mv = mg.MgVideo('/path/to/video.avi')
@@ -249,8 +249,8 @@ mv.dynamics_coupling().show()
 
 ![Audio–motion phase synchrony](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/phase_synchrony.png)
 
-![Audio vs. movement structure comparison](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/structure_comparison.png)
+![Audio vs. video structure comparison](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/structure_comparison.png)
 
 ![Per-body-part motion–audio coupling](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/body_audio_coupling.png)
 
-![Audio loudness vs. movement quantity coupling](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dynamics_coupling.png)
+![Audio RMS level vs. quantity of motion](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dynamics_coupling.png)
