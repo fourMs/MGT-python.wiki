@@ -88,6 +88,16 @@ A more extreme value (for example 0.5) will remove quite a lot of the content, b
 
 As the above examples have shown, choosing the threshold value is important for the final output result. While it often works to use the default value (0.05), you may improve the result by testing different thresholds.
 
+## The `filtertype` options
+
+`threshold` decides how much change counts; `filtertype` decides what happens to the pixels afterwards.
+
+- `'Regular'` (default) zeroes every pixel below the threshold and then applies a median filter, which removes salt-and-pepper speckle while keeping the grey levels of what remains.
+- `'Binary'` turns every pixel that passes the threshold white and median-filters the result, so the picture answers "did anything move here" with yes or no.
+- `'Blob'` applies erosion instead, eating away small isolated specks so that only larger connected regions survive.
+
+The median and erosion kernels are set with `kernel_size`. See [`_filter`](https://fourms.github.io/MGT-python/musicalgestures/_filter/) for the exact semantics.
+
 ## What `threshold` actually gates
 
 `threshold` gates the frame difference: a pixel whose change since the previous frame is

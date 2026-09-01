@@ -4,7 +4,7 @@ columns of numbers over time. The functions here work directly on such numbers�
 much motion, what the audio features are, how a standing body sways—so the same
 analysis serves whatever measurement device produced the data.
 
-Plain numpy/scipy signal-level toolkits for sound–motion–body analysis. No `MgVideo`/`MgAudio` object is required, just numpy arrays: position, pose and accelerometer trajectories, waveforms, sway paths, physiological waveforms. This page covers three toolkits used across the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius): quantity of motion, audio features, and posturography with physiology.
+Plain numpy/scipy signal-level toolkits for sound–motion–body analysis. No `MgVideo`/`MgAudio` object is required, just numpy arrays: position, pose and accelerometer trajectories, waveforms, sway paths, physiological waveforms. This page covers three toolkits used across the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius): quantity of motion, audio features, and posturography with physiology, plus a numpy-level motiongram helper. The functions that read motion-capture files into such arrays, `read_qtm_tsv()` and `compare_modality_envelopes()`, are covered on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
 
 Two of the three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported by MGT. Where that is the case this page names the functions and says what they are for; the signatures, defaults and return values are documented once, in micromotion, so the two cannot drift apart.
 
@@ -26,9 +26,9 @@ Reference documentation, including the band each function uses and what it retur
 - `envelope()`—Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion and audio envelopes on a common scale.
 - `bin_series()`—mean of consecutive, non-overlapping bins, for example a per-second QoM envelope from a per-frame speed series.
 
-### The trap: averaging the raw acceleration magnitude
+![grid_qom on dancer.avi: per-cell quantity of motion on a 6×4 grid, overlaid on the video as a heatmap that follows the dancer's movement](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/grid_qom.gif)
 
-Recorded 2026-08-13, because it has been shipped as a result at least once.
+### The trap: averaging the raw acceleration magnitude
 
 The high-pass inside `accel_to_speed()` is not a refinement, and skipping it does not give a rougher answer. It gives a different quantity.
 
@@ -59,6 +59,14 @@ sway_speed, fs_out = mg.band_limited_qom(marker_xyz, fs=100.0, lo=0.1, hi=0.5)
 # Per-second envelope for cross-modality comparison
 env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 ```
+
+---
+
+## Motiongram data (`_motionanalysis`)
+
+`motiongram_data(frames, orientation='vertical', frame_diff=True, normalize=True)` computes a motiongram as a plain numpy array from a stack of grayscale frames, and is implemented in MGT itself. `orientation='vertical'` collapses each frame to its per-row mean, giving image row against time, which suits an up-and-down path such as a mallet's approach and rebound. `orientation='horizontal'` collapses each frame to its per-column mean instead, giving image column against time for side-to-side motion. It is the numpy-level counterpart of the rendered motiongrams on [Video-based Processes](4-‐-Video‐based-Processes). Use it when you want the motiongram as data rather than as an image, for example to feed `grid_qom()` or a peak-picker.
+
+![motiongram_data of dancer.avi building up over time, first with orientation='horizontal' (image column vs time), then the 'vertical' variant (image row vs time)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_orientation.gif)
 
 ---
 
@@ -98,9 +106,11 @@ Posturography (sway) and physiology signal features from the *still standing* st
 
 Three families of measures on a 2-D sway path, or a 1-D projection of one:
 
-- Sway amount and geometry—`cop_sway_metrics()` computes path length and rate, 95% confidence-ellipse area, ML/AP ranges and SDs, and mean sway frequency. `confidence_ellipse_area()` and `convex_hull_area()` give standalone area measures.
+- Sway amount and geometry—`cop_sway_metrics()` computes path length and rate, 95% confidence-ellipse area, ML/AP ranges, SDs and their ratios, and mean sway frequency per axis. `confidence_ellipse_area()` and `convex_hull_area()` give standalone area measures.
 - Control dynamics and complexity—`stabilogram_diffusion()` is the Collins-De Luca SDA, returning short- and long-term Hurst exponents plus a crossover time. `dfa()` is the detrended-fluctuation-analysis exponent, `sample_entropy()` measures regularity and predictability, `spectral_edges()` gives the median and 95% spectral-edge frequency, `sway_texture()` gives frozen fraction and burst rate, and `principal_axis_projection()` is the 1-D PCA reduction that feeds the rest.
 - Direction and extent—`sway_orientation()` gives the principal sway-axis angle and anisotropy, `axial_rayleigh()` is a Rayleigh test for a shared preferred sway axis across sessions, and `spatial_extent()` gives dispersion radius, confidence-ellipsoid volume and drift ratio.
+
+![cop_sway_metrics on a synthetic centre-of-pressure path: the sway trajectory draws itself, then the 95% confidence ellipse, principal sway axis and summary metrics appear](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/posturography.gif)
 
 ### Physiology (`micromotion.physio`)
 
@@ -114,6 +124,7 @@ import musicalgestures as mg
 
 # Centre-of-pressure sway metrics, xy shape (T, 2) = [ML, AP], 50 Hz
 metrics = mg.cop_sway_metrics(cop_xy, fs=50.0)
+print(metrics['path_len'], metrics['area95'], metrics['ap_ml_sd_ratio'])
 sda = mg.stabilogram_diffusion(cop_xy, fs=50.0)
 alpha = mg.dfa(mg.principal_axis_projection(cop_xy))
 
@@ -137,3 +148,8 @@ Posturography and physiology, from the *still standing* study (Jensenius): micro
 
 - [micromotion documentation](https://fourms.github.io/micromotion/) · [wiki](https://github.com/fourMs/micromotion/wiki)—the reference for the QoM, posturography and physiology functions
 - [`_audiofeatures` API reference](https://fourms.github.io/MGT-python/musicalgestures/_audiofeatures/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_audiofeatures.py)
+- [`_motionanalysis` API reference](https://fourms.github.io/MGT-python/musicalgestures/_motionanalysis/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_motionanalysis.py)
+
+## Reference
+
+For the task-reference summary of these functions see the [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the docs site.

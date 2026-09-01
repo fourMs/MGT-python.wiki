@@ -10,12 +10,14 @@ Plain numpy/scipy functions for pulse-level analysis of any 1-D signal or event-
 
 ## Peak picking and cycle analysis (`_peaks` / `_pulse`)
 
-`pick_peaks()` is the toolbox's one canonical peak-picker, shared by the pulse and audio-feature event detectors. `_pulse` builds on it to segment a stream of stroke onsets into rhythmic cycles and fit an accelerando model—developed for the *ro* ritual's accelerating double-drum-stroke pattern, but applicable to any cyclic, accelerating onset sequence.
+`pick_peaks()` is the toolbox's one canonical peak-picker, shared by the pulse and audio-feature event detectors. Suitable parameter values differ by signal type—hand-acceleration impacts, audio energy onsets and wrist-speed peaks each want their own threshold and interval—so tune to the signal at hand rather than relying on the defaults. The docstring records the provisional per-signal-type values used in the source studies.
+
+`_pulse` builds on `pick_peaks()` to segment a stream of stroke onsets into rhythmic cycles and fit an accelerando model. It was developed for the *ro* ritual's accelerating double-drum-stroke pattern, but applies to any cyclic, accelerating onset sequence.
 
 ### Available functions
 
 - `pick_peaks(x, fs=1.0, smooth=3, rel_threshold=0.5, min_interval=0.3, rel_prominence=0.2, threshold=None, prominence=None)`—adaptive peak-picker: optional moving-average smoothing, a relative/absolute amplitude threshold, a minimum inter-peak interval, and an optional prominence gate. Returns integer sample indices.
-- `group_strokes(onset_times, max_strokes=4, ...)`—segment stroke onsets into per-cycle stroke groups by dynamic-programming over candidate segmentations (size, within-gap, ordering and accelerando priors). Returns a list of onset-time groups.
+- `group_strokes(onset_times, max_strokes=4, ...)`—segment stroke onsets into per-cycle stroke groups by dynamic-programming over candidate segmentations, encoding structural priors for accelerating cyclic patterns (a group-size cost, within-group gap plausibility, ordering, and a non-increasing-gap accelerando prior). Returns a list of onset-time groups.
 - `segment_cycles(onset_times, event_times=None, kwargs)`—like `group_strokes()` but returns `Cycle` objects, each optionally carrying a secondary event (e.g. a shout) that falls inside the cycle.
 - `Cycle`—dataclass for one rhythmic cycle (`index`, `strokes`, `event`); properties `t_start`, `n_strokes`, `stroke_gap`.
 - `cycle_table(cycles, clip_id="", context="")`—tabulate per-cycle metrics (`t`, `ioi`, `n_strokes`, `stroke_gap`, `event`, `stroke_event_ioi`) into a `pandas.DataFrame`.
@@ -34,11 +36,14 @@ onset_times = np.array([0.0, 0.30, 2.0, 2.28, 3.7, 3.95, 5.0, 5.20])
 cycles = mg.segment_cycles(onset_times)
 table = mg.cycle_table(cycles, clip_id="take01", context="ro")
 ioi0, t_double, r2 = mg.fit_accelerando(table["t"].to_numpy(), table["ioi"].to_numpy())
+print(f"tempo doubles every {t_double:.1f}s (R²={r2:.2f})")
 
 # Peak-pick a quantity-of-motion curve
 idx = mg.pick_peaks(qom_curve, fs=30.0, rel_threshold=0.4, min_interval=0.2)
 onset_times_motion = mg.motion_onsets(qom_curve, fs=30.0)
 ```
+
+![Pulse segmentation: detected onsets are grouped into numbered stroke cycles, and fit_accelerando fits an exponential accelerando to the per-cycle IOIs](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pulse_segmentation.gif)
 
 ---
 
@@ -63,6 +68,7 @@ import musicalgestures as mg
 
 # Lead/lag between an audio onset envelope and a motion envelope
 lag, r = mg.xcorr_lag(audio_envelope, motion_envelope, fs=100.0, max_lag=1.5)
+print(f"movement lags audio by {lag:.3f}s (r={r:.2f})")
 
 # Relative timing agreement between kinematic impacts and audio onsets
 offsets = mg.anchor_and_match(impact_times, audio_onset_times, window=0.15)
@@ -72,9 +78,11 @@ stats = mg.offset_stats(offsets)
 C, mean_r = mg.envelope_agreement([env_cam1, env_cam2, env_cam3, env_cam4, env_cam5], fs=25.0)
 ```
 
+![xcorr_lag: the motion envelope slides against the audio envelope while the correlation-vs-lag curve fills in; the peak marks the lag that aligns the two](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/alignment_xcorr.gif)
+
 ## Provenance
 
-`pick_peaks()` is the shared peak-picking convention of the cymbal-comparison, Westney-comparisons and *ro* studies (Jensenius); its defaults are provisional, since suitable values vary by signal type—see the function docstring. The rest of `_pulse`—stroke grouping, cycle tables, the accelerando fit and motion onsets—comes from the *ro* study's analysis of the accelerating ritual's drum-stroke cycles and their coupling to body motion.
+`pick_peaks()` is the shared peak-picking convention of the cymbal-comparison, Westney-comparisons and *ro* studies (Jensenius). The rest of `_pulse`—stroke grouping, cycle tables, the accelerando fit and motion onsets—comes from the *ro* study's analysis of the accelerating ritual's drum-stroke cycles and their coupling to body motion.
 
 `_alignment` gathers the alignment methods of three studies (Jensenius): envelope lag and per-cycle motion-onset delta from the *ro* study (rowing-gesture onsets vs. drum cycles); anchor-and-match relative event alignment and offset statistics from the cymbal-comparison study (audio-onset vs. kinematic-impact timing agreement without a common clock); and cross-correlation sync, sliding-window coupling, and N-source envelope agreement from the Westney-comparisons study (cross-view motion-envelope agreement, local motion-loudness coupling).
 
@@ -83,3 +91,7 @@ C, mean_r = mg.envelope_agreement([env_cam1, env_cam2, env_cam3, env_cam4, env_c
 - [`_peaks` API reference](https://fourms.github.io/MGT-python/musicalgestures/_peaks/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_peaks.py)
 - [`_pulse` API reference](https://fourms.github.io/MGT-python/musicalgestures/_pulse/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_pulse.py)
 - [`_alignment` API reference](https://fourms.github.io/MGT-python/musicalgestures/_alignment/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_alignment.py)
+
+## Reference
+
+For the task-reference summary of these functions see the [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the docs site.

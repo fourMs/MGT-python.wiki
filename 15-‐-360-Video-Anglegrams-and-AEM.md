@@ -61,4 +61,5 @@ front.pose()
 
 - [Working with ambiscape](14-‐-Working-with-ambiscape)—shared clock, device sync, who ingests what
 - API reference: [_anglegram](https://fourms.github.io/MGT-python/musicalgestures/_anglegram/) and [_360video](https://fourms.github.io/MGT-python/musicalgestures/_360video/)
+- [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/) on the docs site—task snippets for the 360 methods alongside all other video analysis
 - [Guo's ambiviz](https://github.com/fisheggg/ambiviz)—the audio-side AEM/anglegram origin

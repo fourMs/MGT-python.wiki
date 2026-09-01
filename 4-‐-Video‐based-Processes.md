@@ -81,6 +81,87 @@ motiongrams[1].show()   # vertical
 motiongrams.show(key='vertical')   # select a panel by orientation
 ```
 
+## Motiongrams and videograms
+
+The motiongram collapses each motion frame onto one axis and stacks the result over time. The y-motiongram collapses every frame onto the y-axis and flows left to right, so vertical movement draws waves. The x-motiongram collapses onto the x-axis and stacks top to bottom, so horizontal travel draws a diagonal.
+
+![y-motiongram of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_h.png)
+
+*y-motiongram: vertical motion collapsed onto the y-axis, flowing left to right over time.*
+
+![x-motiongram of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_v.png)
+
+*x-motiongram: horizontal motion collapsed onto the x-axis, stacked top to bottom over time.*
+
+Videograms apply the same collapsing to the source frames directly, without first computing frame differences. They show the full scene content over time rather than motion only, so a still body remains a steady band instead of disappearing. Use motiongrams to study movement, and videograms to study what the camera saw.
+
+```python
+videograms = mv.videograms()    # returns MgList[MgImage, MgImage]
+videograms.show(key='horizontal')
+```
+
+Two methods build on the motiongram. `sonomotiongram()` turns it back into sound: the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic movement appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
+
+## One image from a whole clip: density and recency
+
+Three methods compress a whole recording into a single image, and they look similar until you ask whether time order matters.
+
+- `average()`—an alias for `blend(component_mode='average')`—is the pixel-wise mean of every frame, a long-exposure of the whole scene.
+- `heatmap()` accumulates the absolute frame-to-frame difference into a colour-mapped image, so hot regions mark where the most change happened. By default the heat is overlaid on a dimmed average frame for spatial context.
+- `motionhistory()` renders a Motion History Image (MHI), where brightness encodes when motion last happened: recent motion is bright and older motion fades.
+
+| Visualisation | Each pixel encodes | Time order |
+|---|---|---|
+| `heatmap()` and `motion().average()` | how much motion happened there (density) | order-independent; reversing the frames gives the same image |
+| `motionhistory()` | when motion last happened there (recency) | order-dependent; reversing the video inverts the image |
+
+A concrete example makes the difference clear. A dancer crosses the frame from left to right. `heatmap()` draws a uniformly bright band along the whole path, and you cannot tell which way they went. `motionhistory()` draws a gradient along the path, dark where they were early and bright where they were recently, so the direction of travel can be read from the still image.
+
+![Motion heatmap of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/heatmap.png)
+
+*Heatmap: accumulated frame-to-frame difference, overlaid on the dimmed average frame.*
+
+![Motion History Image of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motionhistory.png)
+
+*Motion History Image: brightness encodes how recently motion happened at each pixel.*
+
+`motionhistory()` decays old motion over a window so the image does not blow out: `decay` sets how long a mark persists as a fraction of the clip, `threshold` sets the motion sensitivity, and `blur` suppresses speckle. `normalize` defaults to `False` because the MHI is already built in the 0–1 range; when the final frames are static, normalising amplifies faint residual trails and over-brightens the image. Note that `motion()` applies your `threshold` and `filtertype` when defining motion, whereas `motionhistory()` uses its own internal frame-difference threshold, so what counts as motion can differ slightly between the two.
+
+Related but different: `history()` produces a video where each frame carries a trail of the last `history_length` frames, rather than a single whole-clip image. Applying it to a motion video—`mv.motionvideo().history()`—emphasises the movement traces.
+
+## Cleaner silhouettes
+
+`silhouette_waterfall()` and `spacetime_volume()` extract silhouettes with MediaPipe selfie segmentation when it is available, and otherwise by background subtraction against the average frame, which works best for static-camera recordings. Control the extraction with `method='auto'`, `'mediapipe'` or `'bgsub'`. The two methods share the cleanup knobs: raise `threshold` to reject background noise, tune the morphological `kernel_size`, and set `keep_largest=True` to keep only the person's blob. If a result looks washed out, these are the knobs to reach for.
+
+```python
+mv.silhouette_waterfall(n_samples=40, threshold=0.15, keep_largest=True).show()
+mv.silhouette_waterfall(axes=False).show()   # clean render, no axes or labels
+```
+
+![Silhouette waterfall of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/silhouette_waterfall.png)
+
+*Silhouette waterfall: the silhouette profile cascading along a time axis in 3D.*
+
+The space-time pictures complement each other: `spacetime_volume()` shows the body moving through space over time, the waterfall shows spatial occupancy flowing over time, and the MHI compresses the recency of motion into one frame. `multishot()` segments differently, with its own note on [The Effects of Filtering](5-‐-The-Effects-of-Filtering).
+
+## Amplifying the invisible
+
+`eulerian()` amplifies subtle changes that are normally invisible, after Wu and colleagues' Eulerian Video Magnification (SIGGRAPH 2012). `mode='color'` amplifies tiny colour changes such as pulse or breathing, using a Gaussian pyramid and an ideal FFT temporal band-pass. `mode='motion'` amplifies small movements, using a Laplacian pyramid and a streaming IIR band-pass. Both passes run in low memory. Set the temporal band in Hz with `freq_low` and `freq_high`, and the gain with `amplification`.
+
+```python
+evm = mv.eulerian(mode='color', freq_low=0.83, freq_high=1.0, amplification=50)
+evm = mv.eulerian(mode='motion', freq_low=0.4, freq_high=3.0, amplification=20)
+evm.show()
+```
+
+![Eulerian video magnification of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/eulerian.gif)
+
+*Eulerian video magnification: subtle changes amplified across the output video.*
+
+## MP4 input and AVI conversion
+
+Most analysis methods stream frames straight through FFmpeg and run on any container, MP4 included. A few methods that decode frame-by-frame with OpenCV first convert the input to an all-intra MJPEG `.avi`, cached once, for frame-accurate decoding: `flow.dense()`, `flow.sparse()`, `directograms()`, `impacts()` and `history_cv2()`. If your MP4 decodes reliably, pass `convert=False` to skip the conversion; it is faster and writes no extra file. `pose()` is different: its `convert` defaults to `None`, meaning auto. The MediaPipe backend reads the source file directly, while the OpenPose backends still convert. Outputs keep the source container, so an mp4 in gives an mp4 out.
+
 ## Long recordings
 
 `motion()` and its relatives are built for a clip and for someone looking at the result, and
@@ -133,8 +214,9 @@ Three things to know before relying on it:
   temporal distances. The functions here do this for you.
 - **Codec decides whether it works at all.** FFmpeg exports motion vectors for H.264 and
   MPEG-4 Part 2 and, in current builds, for nothing else: HEVC and VP9 decode perfectly and
-  return *zero* vectors. `motionvectordata()` warns rather than handing back zeros that read
-  as stillness.
+  return *zero* vectors. Intra-only formats, such as the MJPEG in many `.avi` files, carry
+  no vectors either; convert to an H.264 source first to see them. `motionvectordata()`
+  warns rather than handing back zeros that read as stillness.
 - **It measures the encoder, not the scene.** On a region with no detail every candidate
   vector predicts equally well, so the encoder copies whatever its neighbours used. Expect
   the field to be inherited rather than observed wherever the picture is flat, and the
