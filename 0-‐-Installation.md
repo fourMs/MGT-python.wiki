@@ -68,4 +68,4 @@ On OpenCV 4 the fallback still works: without MediaPipe, `pose()` uses the OpenP
 ## Optional extras
 
 - `pip install musicalgestures[pose]`—MediaPipe, for the default `pose()` backend and `extract_pose_landmarks()`
-- `pip install "musicalgestures[soundscape]"`—ambiscape, for the joint audio-visual workflow on [Working with ambiscape](14-‐-Working-with-ambiscape)
+- `pip install "musicalgestures[soundscape]"`—ambiscape, for the joint audio–video workflow on [Working with ambiscape](14-‐-Working-with-ambiscape)

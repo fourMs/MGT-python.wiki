@@ -226,7 +226,7 @@ Three things to know before relying on it:
 Reading vectors as data needs PyAV—`pip install musicalgestures[motionvectors]`. Drawing
 them with `motionvectors()` needs only FFmpeg.
 
-## Audio–movement analysis
+## Audio–motion analysis
 
 These `MgVideo` methods compare a single performer's sound with their movement (the video must have an audio track). Each returns an `MgFigure` with numeric results in `.data`; most also save a CSV.
 
@@ -245,9 +245,9 @@ mv.body_audio_coupling().show()
 mv.dynamics_coupling().show()
 ```
 
-![Audio–movement tempo similarity](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/tempo_similarity.png)
+![Audio–motion tempo similarity](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/tempo_similarity.png)
 
-![Audio–movement phase synchrony](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/phase_synchrony.png)
+![Audio–motion phase synchrony](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/phase_synchrony.png)
 
 ![Audio vs. movement structure comparison](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/structure_comparison.png)
 

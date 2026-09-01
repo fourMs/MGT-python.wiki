@@ -14,7 +14,7 @@ MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are sister toolb
 | Stitch/flatten 360 video (Insta360, GoPro MAX, Theta S, Garmin RAW) | MGT |
 | Ingest camera audio, pick the ambisonic track, spatial audio analysis | ambiscape |
 | Align recordings from different devices | MGT (`align_recordings`) measures; ambiscape (`calibration.json`) applies |
-| One combined summary of an audio-visual session | both, via namespaced keys in one `summary.json` |
+| One combined summary of an audio–video session | both, via namespaced keys in one `summary.json` |
 
 MGT never becomes a dependency of ambiscape (its core stays numpy/scipy/soundfile-light). The one crossing point lives in MGT:
 

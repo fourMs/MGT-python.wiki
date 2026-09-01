@@ -59,7 +59,7 @@ toolbox is taught.
 ### Specialist toolkits and formats
 
 - [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) - Band-limited QoM cores for position/pose/accelerometer data; scipy-only audio RMS/flux onsets, T60 decay, attack spectral centroid; sway metrics, complexity/dynamics measures, respiration rate — signal-level numpy/scipy functions from the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius)
-- [Working with ambiscape](14-‐-Working-with-ambiscape) - Joint audio-visual sessions: shared clock, device sync, 360-camera workflow
+- [Working with ambiscape](14-‐-Working-with-ambiscape) - Joint audio–video sessions: shared clock, device sync, 360-camera workflow
 - [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
 
 ## Backend
