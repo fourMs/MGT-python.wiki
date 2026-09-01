@@ -4,7 +4,7 @@ columns of numbers over time. The functions here work directly on such numbers�
 much motion, what the audio features are, how a standing body sways—so the same
 analysis serves whatever measurement device produced the data.
 
-Plain numpy/scipy signal-level toolkits for sound–motion–body analysis. No `MgVideo`/`MgAudio` object is required, just numpy arrays: position, pose and accelerometer trajectories, waveforms, sway paths, physiological waveforms. This page covers three toolkits used across the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius): quantity of motion, audio features, and posturography with physiology, plus a numpy-level motiongram helper. The functions that read motion-capture files into such arrays, `read_qtm_tsv()` and `compare_modality_envelopes()`, are covered on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
+Plain numpy/scipy signal-level toolkits for sound–movement–body analysis. No `MgVideo`/`MgAudio` object is required, just numpy arrays: position, pose and accelerometer trajectories, waveforms, sway paths, physiological waveforms. This page covers three toolkits used across the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius): quantity of motion, audio features, and posturography with physiology, plus a numpy-level motiongram helper. The functions that read motion-capture files into such arrays, `read_qtm_tsv()` and `compare_modality_envelopes()`, are covered on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
 
 Two of the three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported by MGT. Where that is the case this page names the functions and says what they are for; the signatures, defaults and return values are documented once, in micromotion, so the two cannot drift apart.
 
@@ -72,7 +72,7 @@ env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 
 ## Audio feature extraction (`_audiofeatures`)
 
-Scipy-only audio feature extraction for sound–motion analysis, and the one toolkit on this page implemented in MGT itself. These are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](9-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment).
+Scipy-only audio feature extraction for sound–movement analysis, and the one toolkit on this page implemented in MGT itself. These are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](9-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment).
 
 ### Available functions
 

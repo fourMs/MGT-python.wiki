@@ -5,7 +5,7 @@ capture measures the same thing with reflective markers and specialised cameras,
 more precisely. This page covers both: drawing skeletons and their trajectories, and
 reading the numbers behind them.
 
-Three sources of pose and motion-capture data feed the downstream signal analysis on the other Sound–Motion Analysis Toolkit pages: rendered skeleton video and plots via `MgVideo.pose()` and friends, markerless landmark trajectories via `_posetools`, and marker-based motion capture I/O via `_mocap`. The rendering methods return `MgVideo`, `MgFigure` or `MgImage` objects for visualisation. `_posetools` and `_mocap` hand back plain numpy trajectory arrays instead.
+Three sources of pose and motion-capture data feed the downstream signal analysis on the other Sound–Movement Analysis Toolkit pages: rendered skeleton video and plots via `MgVideo.pose()` and friends, markerless landmark trajectories via `_posetools`, and marker-based motion capture I/O via `_mocap`. The rendering methods return `MgVideo`, `MgFigure` or `MgImage` objects for visualisation. `_posetools` and `_mocap` hand back plain numpy trajectory arrays instead.
 
 One distinction runs through the whole chapter. What pose estimation returns is position: where each landmark sits in the image, frame by frame. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme; the [posture segmentation section](#segmenting-postures-_postures) below puts it to work.
 
