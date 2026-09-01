@@ -60,7 +60,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `flow.sparse()`—sparse optical flow (returns `MgVideo`)
 - `flow.dense()`—dense optical flow (returns `MgVideo`)
 - `blur_faces()`—face anonymisation (returns `MgVideo`)
-- `warp_audiovisual_beats()`—beat-aligned video (returns `MgVideo`)
+- `warp_audiomotion_beats()`—beat-aligned video (returns `MgVideo`)
 - `directograms()`—motion direction histogram (returns `MgFigure`)
 - `impacts()`—visual onset envelopes (returns `MgFigure`)
 
@@ -233,7 +233,7 @@ These `MgVideo` methods compare a single performer's sound with their movement (
 - `tempo_similarity()`—audio tempo vs. movement tempo: BPM, ratio + nearest harmonic, cross-correlation peak/lag, zero-lag correlation
 - `phase_synchrony(fmin=0.5, fmax=4.0)`—band-passes audio onset + movement QoM to the tempo band and compares instantaneous phases (Hilbert); reports the phase-locking value (PLV, 0–1) + a polar phase-difference histogram
 - `structure_comparison(n=200)`—audio self-similarity matrix (MFCC) vs. movement SSM (frame appearance) + absolute difference map; structural-agreement score
-- `body_audio_coupling()`—correlates each pose marker's speed with the audio onset envelope; body map + ranked bar chart + CSV
+- `motion_audio_coupling()`—correlates each pose marker's speed with the audio onset envelope; body map + ranked bar chart + CSV
 - `dynamics_coupling(max_lag=2.0)`—audio loudness (RMS) vs. quantity of motion; zero-lag and best-lag correlation; overlay + scatter
 
 ```python
@@ -241,7 +241,7 @@ mv = mg.MgVideo('/path/to/video.avi')
 mv.tempo_similarity().show()
 mv.phase_synchrony().show()
 mv.structure_comparison().show()
-mv.body_audio_coupling().show()
+mv.motion_audio_coupling().show()
 mv.dynamics_coupling().show()
 ```
 
@@ -251,6 +251,6 @@ mv.dynamics_coupling().show()
 
 ![Audio vs. movement structure comparison](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/structure_comparison.png)
 
-![Per-body-part audio coupling](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/body_audio_coupling.png)
+![Per-body-part motion–audio coupling](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/body_audio_coupling.png)
 
 ![Audio loudness vs. movement quantity coupling](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dynamics_coupling.png)

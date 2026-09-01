@@ -233,6 +233,6 @@ mv.motionplots(audio_descriptors=True)
 
 ## Sound together with movement
 
-When the audio and the movement come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare the sound with the motion directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `body_audio_coupling()`, and `dynamics_coupling()`. They live on `MgVideo` because they need both tracks, and they are covered with example figures in [Video‐based Processes](4-‐-Video‐based-Processes).
+When the audio and the movement come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare the sound with the motion directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They live on `MgVideo` because they need both tracks, and they are covered with example figures in [Video‐based Processes](4-‐-Video‐based-Processes).
 
 Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns an `MgAudio`).
