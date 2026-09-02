@@ -52,7 +52,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_multishot.png" width="420" alt="Multishot chronophotograph of the bundled dancer example">
 
-  *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor—a Marey-style chronophotograph of the arms. A subject who travels reads as separate figures across the room.*
+  *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor—a Marey-style chronophotograph of the arms. A dancer who travels reads as separate figures across the room.*
 - `silhouette_waterfall()`—silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
 - `motionhistory()`—Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()`—3D (x, y, t) silhouette point cloud (returns `MgFigure`)

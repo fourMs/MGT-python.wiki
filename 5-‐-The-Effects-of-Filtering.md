@@ -177,7 +177,7 @@ to remove. That is why the defaults are what they are. But even spacing answers 
 question, and it is the one the time tint belongs to: how a body looked at regular instants,
 the Muybridge reading, against where it went.
 
-Both assume a subject who moves through space. On a seated musician they return moving limbs
+Both assume a performer who moves through space. On a seated musician they return moving limbs
 stacked in one place, because a static torso becomes part of the background and separation
 has nothing to separate. That is the picture reflecting the recording rather than a fault.
 

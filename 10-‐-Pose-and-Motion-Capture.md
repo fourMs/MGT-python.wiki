@@ -216,7 +216,7 @@ pose pipeline behind one function.
   gives every landmark a fading history behind its own posture; `'spatial'` threads head,
   pelvis and feet through the postures instead.
 - **`view='room'`**—skeletons where they actually stood, with the route drawn over them.
-  Worth reaching for only when the subject travels; on a recording made on one spot the
+  Worth reaching for only when the dancer travels; on a recording made on one spot the
   skeletons pile up and `strip` is the view that reads.
 - **`view='bands'`**—one row per body region carrying its joint angles, so a held
   posture is a flat band—which `posegram` cannot show, since it carries landmark

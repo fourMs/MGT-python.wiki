@@ -106,7 +106,7 @@ no motion and plenty of occupancy.
 video call, a window, somebody sitting at a table. On one corpus that was 2.8 to 7.1 per
 cent of all measured motion. Median absolute deviation rather than range, because a screen
 changes in nearly every frame while a dancer occupies a pixel occasionally, and a range marks
-both alike—which would mask the subject along with the distraction.
+both alike—which would mask the dancer along with the distraction.
 
 ## 7. Bring somebody else's annotations in
 
