@@ -7,7 +7,10 @@ The toolbox targets music-related body motion (of musicians, dancers, and percei
 The wiki reads in order: each chapter opens with the idea in plain words and then
 deepens, so a dance student and a signal-processing researcher can start at the same
 page and stop at different depths. Begin at [Installation](0-‐-Installation) and
-[Video Basics](1-‐-Video-Basics); the later chapters assume the earlier ones.
+[Video Basics](1-‐-Video-Basics); the later chapters assume the earlier ones. The newest
+chapter, [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas),
+puts a wearer's eye tracker on the video's clock, tests events against events, and measures a
+painting as a time series.
 
 ## Functionality
 
