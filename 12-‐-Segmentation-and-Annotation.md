@@ -14,7 +14,7 @@ It exists because hours of video defeat the usual approach. You cannot scrub a t
 
 ## 1. Extract once, read many times
 
-`extract_tracks` walks the file once and writes quantity of motion and both videogram axes into preallocated memory-mapped files, plus a pyramid so any time range can be read at any width without touching the video again.
+`extract_tracks` walks the file once and writes quantity of motion and both videogram axes into preallocated memory-mapped files; `read_columns` builds the pyramid levels it needs on first use, so any time range can then be read at any width without touching the video again. The returned dict (and `tracks.json`) carries `analysis_dir`, the folder everything landed in.
 
 ```python
 from musicalgestures._tracks import extract_tracks, build_pyramid, check_tracks

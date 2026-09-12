@@ -8,7 +8,9 @@ The wiki reads in order: each chapter opens with the idea in plain words and the
 deepens, so a dance student and a signal-processing researcher can start at the same
 page and stop at different depths. Begin at [Installation](0-‐-Installation) and
 [Video Basics](1-‐-Video-Basics); the later chapters assume the earlier ones. The newest
-chapter, [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas),
+chapter, [People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion), counts
+who is performing from a concert video and separates camera pans, zooms and cuts from the
+performers' motion; before it, [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas)
 puts a wearer's eye tracker on the video's clock, tests events against events, and measures a
 painting as a time series.
 
