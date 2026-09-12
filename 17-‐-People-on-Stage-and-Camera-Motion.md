@@ -53,6 +53,19 @@ percentile had counted the audience in the band's wide shot as two more performe
 seventeen-voice choir came out as seven: singers occlude each other, and no rule about
 boxes fixes that. Say so when you report the number.
 
+## Lecture halls
+
+A lecture or a defence differs from a concert in two ways. There is no raised stage, so the
+audience filter has nothing to key on: pass `head_below=1.0, cut_head_below=1.0` to switch it
+off. And the widest framings show the hall and the projected slides, whose figures are not the
+speakers, so count the *typical* framing instead of the widest:
+`performer_count(det, a, b, camera=cam, stat="typical")` takes the median over framings. On a
+PhD defence this gave 1, 1, 2, 2 for the trial lecture, the introduction and the two opponent
+discussions, where the widest framing had counted the figures in the slides.
+
+A 36 GB 1080p50 recording decodes on the GPU when the ffmpeg input options are passed through:
+`detect_people(video, ffmpeg_input_args=["-hwaccel", "cuda"])`, and the same for `camera_motion`.
+
 ## What to distrust
 
 - The stage filter assumes a raised stage and a camera at or below head height in the
