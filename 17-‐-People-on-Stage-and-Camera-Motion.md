@@ -75,8 +75,7 @@ A 36 GB 1080p50 recording decodes on the GPU when the ffmpeg input options are p
   almost all the time, which is correct but leaves few framings to count in.
 - `extract_tracks` writes both kinds now: `motiongram_v.u1` (means of the motion frame) and
   `videogram_v.u1` (means of the picture); before the fix of #383 the motion means were stored under
-  the videogram name, and `read_columns` refuses the old name on such folders rather than serving
-  motion data as a videogram.
+  the videogram name, and `read_columns` warns when the old name is used on such a folder.
 
 Next: [Working with ambiscape](14-‐-Working-with-ambiscape) for what the audio side of the
 same recording gives, and `musiscape` for cutting a concert into pieces.
