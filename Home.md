@@ -22,6 +22,10 @@ The Musical Gestures Toolbox contains functions to analyse and visualise video, 
 - Visualisation (video playback, image display, plotting)
 - Processing (videograms, average images, motion images, etc.)
 
+## Related packages
+
+[ambiscape](https://github.com/fourMs/ambiscape) (soundscapes and sound-event tagging), [musiscape](https://github.com/fourMs/musiscape) (music collections and concert segmentation) and [avsegmenter](https://github.com/fourMs/avsegmenter) (whole concert and lecture recordings: segmentation, players, archival metadata) build on this toolbox.
+
 ## Getting Started Options
 
 1. [Quick Start Tutorial](https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md)

@@ -77,5 +77,9 @@ A 36 GB 1080p50 recording decodes on the GPU when the ffmpeg input options are p
   `videogram_v.u1` (means of the picture); before the fix of #383 the motion means were stored under
   the videogram name, and `read_columns` warns when the old name is used on such a folder.
 
+All of this is used together in [avsegmenter](https://github.com/fourMs/avsegmenter), which turns a
+concert or lecture recording into parts, pieces, speaker turns and a web player with an advanced
+research view, plus EBUCore / IIIF / PREMIS / METS metadata for deposit.
+
 Next: [Working with ambiscape](14-‐-Working-with-ambiscape) for what the audio side of the
 same recording gives, and `musiscape` for cutting a concert into pieces.
