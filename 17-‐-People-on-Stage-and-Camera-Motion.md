@@ -73,9 +73,10 @@ A 36 GB 1080p50 recording decodes on the GPU when the ffmpeg input options are p
   no longer separates them.
 - `camera_motion` was tuned on a tripod-mounted PTZ camera. A handheld camera is "moving"
   almost all the time, which is correct but leaves few framings to count in.
-- The videogram tracks written by `extract_tracks` are computed from the motion frame and
-  are motiongrams (see issue #383); for a real videogram of a long recording, take
-  `MgVideo(proxy).videograms()` on the proxy that `make_proxy` writes.
+- `extract_tracks` writes both kinds now: `motiongram_v.u1` (means of the motion frame) and
+  `videogram_v.u1` (means of the picture); before the fix of #383 the motion means were stored under
+  the videogram name, and `read_columns` refuses the old name on such folders rather than serving
+  motion data as a videogram.
 
 Next: [Working with ambiscape](14-‐-Working-with-ambiscape) for what the audio side of the
 same recording gives, and `musiscape` for cutting a concert into pieces.
