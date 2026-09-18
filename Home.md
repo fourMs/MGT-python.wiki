@@ -99,3 +99,7 @@ version: [10.5281/zenodo.21949007](https://doi.org/10.5281/zenodo.21949007).
 Where the exact behaviour matters, name the version you ran as well; the
 version-specific DOIs are listed on the Zenodo record. `CITATION.cff` in the
 repository carries the same information in machine-readable form.
+
+## Reuse and boundaries
+
+The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. When you combine it with a toolbox outside the fourMs family, convert at the boundary: a pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
