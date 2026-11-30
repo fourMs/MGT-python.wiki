@@ -27,6 +27,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `average()` / `blend()`—average or composited image (returns `MgImage`)
 - `heatmap()`—where the video changes most (returns `MgImage`)
 - `motiontempo()`—motion tempo in Hz/BPM, estimated in windows with the encoder's keyframe rhythm removed first, with its spread and its course over time; NaN when the motion has no tempo (returns `MgFigure`); see [The encoder's rhythm](#the-encoders-rhythm) below
+- `motion_levels()` and `motion_tempogram()`—every periodicity in the motion at once, from a repeated passage to the hands, with strength, steadiness and metrical family, and its picture over time beside the sound's; see [Several levels at once](#several-levels-at-once) below
 - `motiondescriptors()`—scalar motion descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC—spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
 - `motionvectors()`—codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
 - `motionvectordata()`—the same vectors as numbers, one row per frame
@@ -202,7 +203,7 @@ mv.slitscan(axis='x', position='motion')   # spatial-temporal: one pixel column 
 
 *`folded(period=21.3)` on the bundled `dancer.avi`, a recording with no tempo and one slow repetition: the same music comes three times, and each row is one time through. The bright bands in the second half of each row are where the three line up.*
 
-`search='slow'` looks for such a repetition, tens of seconds long, in the autocorrelation of the smoothed signal, and accepts it only when it is stronger than a signal of the same smoothness reaches by chance. Three cycles are little evidence: in the dancer the sound repeats plainly and the motion follows at the same period, weakly, so the period of the picture comes from the loudness of the sound. The pianist is the opposite case, a recording with a fluctuating tempo and no repetition, and `motiontempo()` is the picture for it. Both videos are described on the [examples page](https://fourms.github.io/MGT-python/examples/#the-two-example-videos).
+`search='slow'` looks for such a repetition, tens of seconds long, in the autocorrelation of the smoothed signal, and accepts it only when it is stronger than a signal of the same smoothness reaches by chance. Three cycles are little evidence: in the dancer the sound repeats plainly and the motion follows at the same period, weakly, so the period of the picture comes from the loudness of the sound. The pianist is the opposite case, a recording with several simultaneous levels and no repetition, and `motion_tempogram()` is the picture for it. Both videos are described on the [examples page](https://fourms.github.io/MGT-python/examples/#the-two-example-videos).
 
 **Spatial-temporal: `slitscan()`.** One pixel column (`axis='x'`) or row (`axis='y'`) of every frame is kept, in colour, and the lines are laid side by side, as in strip photography. A videogram averages across the frame, so everything leaves a blurred trace; the slit keeps one line sharp and shows only what crosses it. Put the line at a pixel, at the strongest motion (`position='motion'`), or on a tracked point with `follow=` (a `MaskTrack` or pose landmarks), so that it stays on the performer.
 
@@ -216,7 +217,7 @@ All four read the video in one pass with constant memory and sample a long recor
 
 Frame differences of a compressed video carry a rhythm that is not motion. An encoder places a keyframe at a fixed interval, often every 12 frames, and the frame difference jumps there; a frame-rate conversion repeats a frame at a fixed interval, and the difference to a repeated frame is nearly zero. Both are periodic and lie where human tempo is looked for. In the raw quantity of motion of the bundled `dancer.avi` the strongest component is at 125 per minute, which is its keyframe every 12 frames at 25 frames a second, and in that of `pianist.avi` it is at 300 per minute, a near-repeated frame every sixth.
 
-`motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates. It then estimates the tempo in windows of 12 s, because played and danced tempo moves by phrase and one spectrum over a whole recording smears a moving tempo, and it reports a tempo when two thirds of the windows agree with their median to within 8%:
+`motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates. It then estimates the tempo in windows of 12 s, because played and danced tempo moves by phrase and one spectrum over a whole recording smears a moving tempo, and it reports a tempo when half of the windows agree with their median to within 8%. Half, because a tempo that fluctuates with its phrases often has a third of its windows off the median, and a recording without a tempo stays below; for a recording of a minute or two, raise `min_share` when a false tempo costs more than a missed one:
 
 ```python
 mt = mv.motiontempo()
@@ -234,6 +235,28 @@ mv.motiontempo(clean=False)  # the frame differences as they are
 *`motiontempo()` on the bundled `pianist.avi`: the tempo holds near 110 per minute and moves a little with the phrases.*
 
 The pianist comes out at 109 per minute, beside 112 for its sound; the dancer, who moves fluently to sound without a pulse, comes out with no tempo, which is the right answer and not a failure. `tempo_similarity()` uses the same estimate, and `folded()`, `beat_statistics(source='motion')`, `phase_synchrony()` and `dynamics_coupling()` read the same cleaned signal. Cleaning is an analysis step: the quantity of motion that `motion()` writes to its data file is left as measured.
+
+## Several levels at once
+
+Music runs at several temporal levels at the same time, and that is a property of music, not a fault of the measurement. The hands subdivide the beat, beats group into bars and bars into phrases, and a passage may come round again after half a minute. `motiontempo()` reports one of these levels, the one strongest in most windows of the beat range. `motion_levels()` lists all of them, from tens of seconds down to eight per second, and promotes none to the tempo:
+
+```python
+levels = mv.motion_levels()          # compared with the recording's sound by default
+for level in levels['levels']:
+    print(level['rate'], level['period'], level['presence'], level['significant'],
+          level['frame_locked'], level['supported'], level['family'], level['ratio'])
+mv.motion_tempogram().show()         # the picture, with the sound's beneath
+```
+
+Each level has its rate (per minute) and period, its strength against a stated null, its presence (the share of windows in which it stands out), a flag when it falls on the encoder's frame lattice or one of its harmonics, and whether the recording's sound has it too. Levels at 3/2, 2, 3 and 4 times each other form one metrical family. From 20 per minute up the signal is read in the windows `motiontempo()` uses, and the null is signals with the same broad spectrum and random phases; below that, a level is a peak of the autocorrelation, as for `folded(search='slow')`.
+
+![Motion tempogram of the bundled pianist example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pianist_motion_tempogram.png)
+
+*`motion_tempogram()` on the bundled `pianist.avi`: the motion above, the sound beneath, time along and rate up on a logarithmic axis. The beat near 113 per minute (111 in the sound) and levels at twice and three times it, one family.*
+
+The pianist is a recording with several simultaneous levels, and that is what music is like: the beat, and the faster motion of the hands at twice and three times it. The faster levels are weaker in the motion than in the sound, present in 14% and 23% of the windows, and the sound has them above chance. The dancer has no level in the beat range and one slow level, the music's repetition at 21 s, which is plain in the sound and which the motion follows only weakly, below what its own smoothness reaches by chance.
+
+Two numbers elsewhere are not levels. `beat_statistics(source='motion')` reports the rate of its motion onsets, 191.5 per minute on the pianist: a count of the peaks its detector accepts, which signals with the same spectrum and no order exceed (211 to 234). `motiondescriptors()` reports the largest bin of the whole recording's spectrum, 21.0 per minute for the dancer and 13.5 for the pianist: motion has more power the slower it is, and signals with the same broad spectrum and no order put theirs below 30 per minute nearly every time.
 
 ## Amplifying the invisible
 
