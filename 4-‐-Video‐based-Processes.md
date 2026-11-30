@@ -26,7 +26,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `history()`—overlaid past frames (returns `MgVideo`)
 - `average()` / `blend()`—average or composited image (returns `MgImage`)
 - `heatmap()`—where the video changes most (returns `MgImage`)
-- `motiontempo()`—dominant motion tempo in Hz/BPM (returns `MgFigure`)
+- `motiontempo()`—dominant motion tempo in Hz/BPM, with the encoder's keyframe rhythm removed first; NaN when the motion has no clear tempo (returns `MgFigure`); see [The encoder's rhythm](#the-encoders-rhythm) below
 - `motiondescriptors()`—scalar motion descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC—spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
 - `motionvectors()`—codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
 - `motionvectordata()`—the same vectors as numbers, one row per frame
@@ -209,6 +209,23 @@ mv.slitscan(axis='x', position='motion')   # spatial-temporal: one pixel column 
 *`slitscan(axis='x', position='motion')` on the bundled `dancer.avi`: the frame's height against 63 seconds.*
 
 All four read the video in one pass with constant memory and sample a long recording, so they work from a few seconds to an hour.
+
+## The encoder's rhythm
+
+Frame differences of a compressed video carry a rhythm that is not motion. An encoder places a keyframe at a fixed interval, often every 12 frames, and the frame difference jumps there; a frame-rate conversion repeats a frame at a fixed interval, and the difference to a repeated frame is nearly zero. Both are periodic and lie where human tempo is looked for. In the raw quantity of motion of the bundled `dancer.avi` the strongest component is at 125 per minute, which is its keyframe every 12 frames at 25 frames a second, and in that of `pianist.avi` it is at 300 per minute, a near-repeated frame every sixth.
+
+`motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates, and it reports a tempo only when the dominant frequency is a clear peak:
+
+```python
+mt = mv.motiontempo()
+mt.data['tempo_bpm']       # NaN when the motion has no clear tempo
+mt.data['frame_locked']    # the lattice that was removed, for example a period of 12 frames
+mt.data['reason']          # why there is no tempo, or None
+mv.motiontempo(clean=False)            # the frame differences as they are
+mv.motiontempo(min_prominence=5)       # accept a weaker peak
+```
+
+Both bundled examples come out without a tempo at the default. The dancer has no component that stands out, and the pianist has one at 109 per minute, close to the 110 per minute of the audio, that falls just short of the default `min_prominence` of 6. `folded()`, `beat_statistics(source='motion')`, `tempo_similarity()`, `phase_synchrony()` and `dynamics_coupling()` read the same cleaned signal. The quantity of motion that `motion()` writes to its data file is not cleaned.
 
 ## Amplifying the invisible
 
