@@ -54,6 +54,10 @@ All video analysis methods are called on an `MgVideo` object and return a result
 
   *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor—a Marey-style chronophotograph of the arms. A dancer who travels reads as separate figures across the room.*
 - `silhouette_waterfall()`—silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
+- `time_composite()`—where motion was, coloured by when: one image with a colour bar for time (returns `MgFigure`)
+- `activity_raster()`—when each person or body region was active, one labelled row each (returns `MgFigure`)
+- `folded()`—the quantity of motion cut at a period and stacked, one period per row (returns `MgFigure`)
+- `slitscan()`—one pixel column or row of every frame, side by side over time (returns `MgFigure`); these four are described under [Where, when, or both](#where-when-or-both) below
 - `silhouette_panels()`—one person as a dark silhouette in a row of numbered, timed panels under one crop, with what the person holds (returns `MgImage`); see [Silhouette panels](#silhouette-panels) below
 - `motionhistory()`—Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()`—3D (x, y, t) silhouette point cloud (returns `MgFigure`)
@@ -168,6 +172,43 @@ What it assumes:
 - An empty room plate. A performer who stands on one spot for most of the recording is partly in the plate, the silhouette then takes in a rim along the body, and `held_axis` can return a line for a person who holds nothing (about 15% of frames on the bundled dancer). Check a few frames before trusting the lines.
 
 A panel in which no person is found stays empty and is counted: the returned image's `data` has `found` (one boolean per panel) and `n_empty`, and a warning states the number. When no panel holds a person, an error says so.
+
+## Where, when, or both
+
+A picture of motion answers one of three questions. Spatial: where in the frame was the motion? Temporal: when was there motion, and does it repeat? Spatial-temporal: where along one axis, at each moment? The heatmap and the motion history image are spatial, the motion plots are temporal, and motiongrams and videograms are spatial-temporal. Four more pictures fill in the three:
+
+```python
+mv.time_composite()                        # spatial: where, coloured by when
+mv.activity_raster()                       # temporal: body regions over time
+mv.folded(period=2.18)                     # temporal: one period per row
+mv.slitscan(axis='x', position='motion')   # spatial-temporal: one pixel column over time
+```
+
+**Spatial: `time_composite()`.** Each moment of the recording has a hue, early to late, and every pixel that moved is painted in the hue of the moment it moved, as bright as it moved strongly, over the dimmed average frame. Where a pixel moved more than once the strongest moment wins, so a performer who stays in one place does not end up painted in the colour of the last seconds; `combine='latest'` lets the last moment win, which suits somebody crossing the room once. `mask=` takes a `MaskTrack` or a silhouette function, so that only one person's motion is coloured.
+
+![Time-coloured composite of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_time_composite.png)
+
+*`time_composite()` on the bundled `dancer.avi`: the arm sweeps of the first 20 seconds in purple, those of the end in yellow.*
+
+**Temporal: `activity_raster()`.** One row per body region (head, torso, arms, hands, legs, from pose landmarks) or one row per person (pass a `MaskTrack` as `track`), time along the axis, colour for how much that row moved. Each row is scaled to its own range by default, since hands move faster than a torso and a near person fills more pixels than a far one; `scale='shared'` compares amounts. A missing measurement is drawn in grey and not as zero. `activity_raster(values, times, labels)` draws any `(frames, rows)` array.
+
+![Activity raster of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_activity_raster.png)
+
+*`activity_raster()` on the bundled `dancer.avi`.*
+
+**Temporal: `folded()`.** The quantity of motion is cut at a period and stacked with one period per row, so that what repeats lines up vertically: a steady pulse is a straight vertical band, and a tempo that drifts against the folding period is a slant. Give `period` in seconds, or leave it out and it is estimated from the dominant frequency of the signal. The estimate is accepted only when it is a clear peak. When it is not, an error says so and asks for a period; neither bundled example has a period in its quantity of motion.
+
+![Folded view of the bundled pianist example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pianist_folded.png)
+
+*`folded(period=2.18)` on the bundled `pianist.avi`, four beats of the audio per row. The horizontal bands are passages with more and less motion; no vertical band forms, so the motion does not repeat bar by bar.*
+
+**Spatial-temporal: `slitscan()`.** One pixel column (`axis='x'`) or row (`axis='y'`) of every frame is kept, in colour, and the lines are laid side by side, as in strip photography. A videogram averages across the frame, so everything leaves a blurred trace; the slit keeps one line sharp and shows only what crosses it. Put the line at a pixel, at the strongest motion (`position='motion'`), or on a tracked point with `follow=` (a `MaskTrack` or pose landmarks), so that it stays on the performer.
+
+![Slit-scan of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_slitscan.png)
+
+*`slitscan(axis='x', position='motion')` on the bundled `dancer.avi`: the frame's height against 63 seconds.*
+
+All four read the video in one pass with constant memory and sample a long recording, so they work from a few seconds to an hour.
 
 ## Amplifying the invisible
 
