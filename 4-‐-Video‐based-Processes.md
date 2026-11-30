@@ -26,7 +26,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 - `history()`—overlaid past frames (returns `MgVideo`)
 - `average()` / `blend()`—average or composited image (returns `MgImage`)
 - `heatmap()`—where the video changes most (returns `MgImage`)
-- `motiontempo()`—dominant motion tempo in Hz/BPM, with the encoder's keyframe rhythm removed first; NaN when the motion has no clear tempo (returns `MgFigure`); see [The encoder's rhythm](#the-encoders-rhythm) below
+- `motiontempo()`—motion tempo in Hz/BPM, estimated in windows with the encoder's keyframe rhythm removed first, with its spread and its course over time; NaN when the motion has no tempo (returns `MgFigure`); see [The encoder's rhythm](#the-encoders-rhythm) below
 - `motiondescriptors()`—scalar motion descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC—spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
 - `motionvectors()`—codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
 - `motionvectordata()`—the same vectors as numbers, one row per frame
@@ -180,7 +180,7 @@ A picture of motion answers one of three questions. Spatial: where in the frame 
 ```python
 mv.time_composite()                        # spatial: where, coloured by when
 mv.activity_raster()                       # temporal: body regions over time
-mv.folded(period=2.18)                     # temporal: one period per row
+mv.folded(period=21.3)                     # temporal: one period per row
 mv.slitscan(axis='x', position='motion')   # spatial-temporal: one pixel column over time
 ```
 
@@ -196,11 +196,13 @@ mv.slitscan(axis='x', position='motion')   # spatial-temporal: one pixel column 
 
 *`activity_raster()` on the bundled `dancer.avi`.*
 
-**Temporal: `folded()`.** The quantity of motion is cut at a period and stacked with one period per row, so that what repeats lines up vertically: a steady pulse is a straight vertical band, and a tempo that drifts against the folding period is a slant. Give `period` in seconds, or leave it out and it is estimated from the dominant frequency of the signal. The estimate is accepted only when it is a clear peak. When it is not, an error says so and asks for a period; neither bundled example has a period in its quantity of motion.
+**Temporal: `folded()`.** The quantity of motion is cut at a period and stacked with one period per row, so that what repeats lines up vertically: a steady pulse is a straight vertical band, and a period that differs from the folding period is a slant. Give `period` in seconds, or leave it out and it is estimated: `search='tempo'` (the default) looks for a steady pulse, `search='slow'` for a passage that comes round again. When there is no clear period, an error says so and asks for one.
 
-![Folded view of the bundled pianist example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pianist_folded.png)
+![Folded view of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_folded.png)
 
-*`folded(period=2.18)` on the bundled `pianist.avi`, four beats of the audio per row. The horizontal bands are passages with more and less motion; no vertical band forms, so the motion does not repeat bar by bar.*
+*`folded(period=21.3)` on the bundled `dancer.avi`, a recording with no tempo and one slow repetition: the same music comes three times, and each row is one time through. The bright bands in the second half of each row are where the three line up.*
+
+`search='slow'` looks for such a repetition, tens of seconds long, in the autocorrelation of the smoothed signal, and accepts it only when it is stronger than a signal of the same smoothness reaches by chance. Three cycles are little evidence: in the dancer the sound repeats plainly and the motion follows at the same period, weakly, so the period of the picture comes from the loudness of the sound. The pianist is the opposite case, a recording with a fluctuating tempo and no repetition, and `motiontempo()` is the picture for it. Both videos are described on the [examples page](https://fourms.github.io/MGT-python/examples/#the-two-example-videos).
 
 **Spatial-temporal: `slitscan()`.** One pixel column (`axis='x'`) or row (`axis='y'`) of every frame is kept, in colour, and the lines are laid side by side, as in strip photography. A videogram averages across the frame, so everything leaves a blurred trace; the slit keeps one line sharp and shows only what crosses it. Put the line at a pixel, at the strongest motion (`position='motion'`), or on a tracked point with `follow=` (a `MaskTrack` or pose landmarks), so that it stays on the performer.
 
@@ -214,18 +216,24 @@ All four read the video in one pass with constant memory and sample a long recor
 
 Frame differences of a compressed video carry a rhythm that is not motion. An encoder places a keyframe at a fixed interval, often every 12 frames, and the frame difference jumps there; a frame-rate conversion repeats a frame at a fixed interval, and the difference to a repeated frame is nearly zero. Both are periodic and lie where human tempo is looked for. In the raw quantity of motion of the bundled `dancer.avi` the strongest component is at 125 per minute, which is its keyframe every 12 frames at 25 frames a second, and in that of `pianist.avi` it is at 300 per minute, a near-repeated frame every sixth.
 
-`motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates, and it reports a tempo only when the dominant frequency is a clear peak:
+`motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates. It then estimates the tempo in windows of 12 s, because played and danced tempo moves by phrase and one spectrum over a whole recording smears a moving tempo, and it reports a tempo when two thirds of the windows agree with their median to within 8%:
 
 ```python
 mt = mv.motiontempo()
-mt.data['tempo_bpm']       # NaN when the motion has no clear tempo
-mt.data['frame_locked']    # the lattice that was removed, for example a period of 12 frames
-mt.data['reason']          # why there is no tempo, or None
-mv.motiontempo(clean=False)            # the frame differences as they are
-mv.motiontempo(min_prominence=5)       # accept a weaker peak
+mt.data['tempo_bpm']         # the median over the windows; NaN when there is no tempo
+mt.data['tempo_quartiles']   # its spread
+mt.data['tempo_curve']       # the tempo per window, at mt.data['tempo_times']
+mt.data['tempo_share']       # the share of windows that agree
+mt.data['frame_locked']      # the lattices that were removed
+mt.data['reason']            # why there is no tempo, or None
+mv.motiontempo(clean=False)  # the frame differences as they are
 ```
 
-Both bundled examples come out without a tempo at the default. The dancer has no component that stands out, and the pianist has one at 109 per minute, close to the 110 per minute of the audio, that falls just short of the default `min_prominence` of 6. `folded()`, `beat_statistics(source='motion')`, `tempo_similarity()`, `phase_synchrony()` and `dynamics_coupling()` read the same cleaned signal. The quantity of motion that `motion()` writes to its data file is not cleaned.
+![Motion tempo of the bundled pianist example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiontempo.png)
+
+*`motiontempo()` on the bundled `pianist.avi`: the tempo holds near 110 per minute and moves a little with the phrases.*
+
+The pianist comes out at 109 per minute, beside 112 for its sound; the dancer, who moves fluently to sound without a pulse, comes out with no tempo, which is the right answer and not a failure. `tempo_similarity()` uses the same estimate, and `folded()`, `beat_statistics(source='motion')`, `phase_synchrony()` and `dynamics_coupling()` read the same cleaned signal. Cleaning is an analysis step: the quantity of motion that `motion()` writes to its data file is left as measured.
 
 ## Amplifying the invisible
 
