@@ -54,6 +54,7 @@ All video analysis methods are called on an `MgVideo` object and return a result
 
   *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor—a Marey-style chronophotograph of the arms. A dancer who travels reads as separate figures across the room.*
 - `silhouette_waterfall()`—silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
+- `silhouette_panels()`—one person as a dark silhouette in a row of numbered, timed panels under one crop, with what the person holds (returns `MgImage`); see [Silhouette panels](#silhouette-panels) below
 - `motionhistory()`—Motion History Image, recency of motion (returns `MgImage`)
 - `spacetime_volume()`—3D (x, y, t) silhouette point cloud (returns `MgFigure`)
 - `pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, `pose_distance()`—skeleton estimation and the plots derived from it, documented with their options and renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
@@ -143,6 +144,30 @@ mv.silhouette_waterfall(axes=False).show()   # clean render, no axes or labels
 *Silhouette waterfall: the silhouette profile cascading along a time axis in 3D.*
 
 The space-time pictures complement each other: `spacetime_volume()` shows the body moving through space over time, the waterfall shows spatial occupancy flowing over time, and the MHI compresses the recency of motion into one frame. `multishot()` segments differently, with its own note on [The Effects of Filtering](5-‐-The-Effects-of-Filtering).
+
+## Silhouette panels
+
+`silhouette_panels()` shows one person at regular intervals as a row of panels, the layout of Eadweard Muybridge's plates of human and animal locomotion: each panel is one instant, numbered and timed, with the person as a dark silhouette on a paper-coloured ground. All panels share one crop, so a step to the side shows as a change of place.
+
+```python
+mv.silhouette_panels(n_panels=12).show()                         # evenly spread over the recording
+mv.silhouette_panels(start=65, step=0.5, n_panels=24, cols=12)   # two rows, half a second apart
+mv.silhouette_panels(times=[3.0, 7.5, 12.0], landmarks=True)     # chosen instants, with a stick figure
+```
+
+![Silhouette panels of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_silhouette_panels.png)
+
+*`silhouette_panels(n_panels=8)` on the bundled `dancer.avi`, with pose landmarks drawn on the silhouettes.*
+
+With `held=True`, which is the default here, the silhouette includes what the person holds. A person segmentation ends at the body, so the instrument is found another way: whatever differs from the empty room (`room_plate`) inside a box around the person, and touches the body or sits next to it, is added. `silhouette_waterfall()` and `spacetime_volume()` take the same option. The functions behind it take arrays and work with any segmenter: `held_silhouette(person, frame, plate)` returns the combined mask, `held_axis(person, frame, plate)` returns the object's long axis as `(x1, y1, x2, y2)` or `None`, and `held_axes(video)` gives that line for every frame.
+
+What it assumes:
+
+- A fixed camera and one person. Where several people are in shot, the largest is taken.
+- An object that differs from the room behind it.
+- An empty room plate. A performer who stands on one spot for most of the recording is partly in the plate, the silhouette then takes in a rim along the body, and `held_axis` can return a line for a person who holds nothing (about 15% of frames on the bundled dancer). Check a few frames before trusting the lines.
+
+A panel in which no person is found stays empty and is counted: the returned image's `data` has `found` (one boolean per panel) and `n_empty`, and a warning states the number. When no panel holds a person, an error says so.
 
 ## Amplifying the invisible
 

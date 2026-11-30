@@ -208,7 +208,7 @@ Each candidate point (e.g. the two wrist landmarks) is double-differentiated to 
 
 ## Pose timeline (`MgVideo.pose_timeline()`)
 
-Postures and trajectories over time, flat enough to read at a glance—three views of one
+Postures and trajectories over time, flat enough to read at a glance—four views of one
 pose pipeline behind one function.
 
 - **`view='strip'`**—postures at regular instants, each centred and scaled so two are
@@ -223,6 +223,12 @@ pose pipeline behind one function.
   *speed* and a held limb has none. Frames the detector missed stay white: gaps are shown,
   not interpolated.
 
+- **`view='marey'`**—every posture as thin light lines with dots at the joints on black,
+  at its true size and place, each moved `step` pixels to the right of the one before.
+  Postures overlap, time runs left to right, and the picture is brightest where the body
+  dwelt. It follows Étienne-Jules Marey's chronophotographs on a fixed plate, which show a
+  figure in a black suit with white stripes as a train of overlapping line figures.
+
 <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_pose_timeline_strip.png" alt="pose_timeline strip view of the bundled dancer example">
 
 *The bundled `dancer.avi` as a strip: twelve postures, one glance.*
@@ -232,6 +238,20 @@ pose pipeline behind one function.
 *The same recording as bands: the arm and hand rows carry the dance, the legs hold still,
 and the white columns are frames the detector missed.*
 
+<img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_pose_timeline_marey.png" alt="pose_timeline marey view of the bundled dancer example">
+
+*The first 20 seconds as a Marey strip: 500 postures at 3 pixels apart.*
+
+The `marey` view works for a few seconds and for a whole recording. `step` is the shift per
+posture in output pixels, and `every` draws every n-th frame: frame by frame for a short
+phrase, `every=15` for a quarter of an hour at 30 frames a second, which gives about 1,800
+postures and a strip 5,400 pixels wide. A strip wider than 32,000 pixels is refused. With
+`held=True` the axis of what the person holds, such as an instrument, is found in every drawn
+frame and drawn in a second colour; `segments` takes your own `(frames, 4)` array of lines
+instead. The view needs pixel landmarks from a fixed camera, and it leaves out a posture the
+detector missed while keeping its place in time. The assumptions behind `held` are listed
+under Silhouette panels on [Video-based Processes](4-‐-Video‐based-Processes).
+
 The `posegram` mentioned above is the timeline's complement: `MgVideo.posegram()` puts one landmark per row, ordered head to foot, coloured by that landmark's speed, so it answers what a motiongram answers for pixels—what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis instead, so it can be laid directly beside a motiongram. See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
 
 ### Quick example
@@ -240,6 +260,7 @@ The `posegram` mentioned above is the timeline's complement: `MgVideo.posegram()
 video = mg.MgVideo('session.mp4')
 video.pose_timeline(view='strip', trajectories='traces')   # -> MgFigure
 video.pose_timeline(view='bands')
+video.pose_timeline(view='marey', every=15, held=True)     # every posture, with the instrument
 video.posegram()                                           # landmark speed, head to foot
 ```
 
