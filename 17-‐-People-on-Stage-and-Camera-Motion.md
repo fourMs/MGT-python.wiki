@@ -1,7 +1,5 @@
-# People on Stage and Camera Motion
-
-A concert video answers two questions that no motion measure can: **how many people are
-performing**, and **is the picture moving because they move, or because the camera does**.
+A concert video answers two questions that no motion measure can: how many people are
+performing, and is the picture moving because they move, or because the camera does?
 Both are read from the video alone, and both are cheap once the recording has been
 walked through once.
 

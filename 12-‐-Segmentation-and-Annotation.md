@@ -43,7 +43,7 @@ Two cautions, both learned the hard way.
 
 **Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level; on one recording that cost twenty-eight times the detected speech.
 
-**`laughter_segments` returns proposals, not findings**, and its scores sit low—a threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
+`laughter_segments` returns proposals, not findings, and its scores sit low—a threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
 
 ## 3. Cut motion into spans, and build the levels
 

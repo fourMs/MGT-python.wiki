@@ -8,7 +8,7 @@ smaller than this", so that the flicker does not count as dance. Set it too low 
 the noise pollutes every measurement; set it too high and quiet motion disappears
 with it. This page shows, in pictures, what different settings keep and discard.
 
-When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](4-‐-Video‐based-Processes).
+When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#musicalgestures._filter.filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](4-‐-Video‐based-Processes).
 
 The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) "removes" pixels (i.e. turns them to black) if their luminosity is under a defined threshold. In MGT-python the `threshold` parameter works in a normalised space: 0 to 1 for 0% and 100% respectively, where 100% means white.
 
@@ -154,24 +154,24 @@ threshold and harder with a measured one. Both are kept for that reason:
 - comparing pictures, maps, or where motion happened → a measured floor per recording
 
 One detail specific to motion vectors: H.264 codes to quarter-pel, so a gate at or below
-**0.25 px** removes nothing at all—0.25 is the smallest non-zero displacement the format
+0.25 px removes nothing at all—0.25 is the smallest non-zero displacement the format
 can express.
 
 ---
 
 ## Chronophotography: one function, two readings
 
-`multishot()` puts many moments of a recording into one picture. It absorbed
-`stroboscope()`, which made the same picture a different way; that name still works and
-delegates, and goes at 2.0.
+`multishot()` puts many moments of a recording into one picture, chosen in one of two
+ways. The deprecated name `stroboscope()` gives the evenly sampled reading and is removed
+at 2.0.
 
-| | default | `stroboscope()`'s way |
+| | default | evenly sampled |
 |---|---|---|
 | frame choice | spatial separation | `select='even'` |
 | background | median `room_plate` | `background='average'` |
 | time cue | none | `colorize=True` |
 
-**Even sampling is what makes two bodies land in the same place**, and a mean average
+Even sampling is what makes two bodies land in the same place, and a mean average
 background keeps a faint ghost of everyone who crossed—which is what a median plate exists
 to remove. That is why the defaults are what they are. But even spacing answers a real
 question, and it is the one the time tint belongs to: how a body looked at regular instants,

@@ -16,7 +16,7 @@ One of the positive things about video analysis is that it opens a broad range o
 
 ## What is a video file?
 
-Let us start by understanding more about what a video file contains. Find a video file on your computer, for example, the file *dance.avi* from the MGT example folder. On most systems (Linux, Mac, Windows), you should see some basic information about the video content by selecting something like "properties" from the file inspector.
+Let us start by understanding more about what a video file contains. Find a video file on your computer, for example, the file *dancer.avi* in the toolbox's `examples` folder (its full path is in `mg.examples.dance`). On most systems (Linux, Mac, Windows), you should see some basic information about the video content by selecting something like "properties" from the file inspector.
 
 - What are the dimensions?
 - What is the framerate?

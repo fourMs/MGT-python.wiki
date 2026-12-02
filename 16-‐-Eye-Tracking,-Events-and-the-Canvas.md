@@ -1,4 +1,4 @@
-This chapter covers three things added in 1.31.0 and after, all from a study in which a painter
+This chapter covers three things, all from a study in which a painter
 painted live to music: an eye tracker on the video's clock, events of one stream tested against
 events of another, and the painting measured as a time series. Each is general; the painting is
 only the case it was built on.

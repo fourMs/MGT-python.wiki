@@ -2,17 +2,29 @@
 
 The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualisation techniques such as motion videos, motion history images, and motiongrams; techniques that, in different ways, allow for looking at video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
 
-The toolbox targets music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, and medicine.
+The toolbox targets music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, medicine and sport science.
+
+You use it by writing short Python commands, typically in a Jupyter notebook. No earlier
+programming experience is assumed in the first chapters.
+
+## Start here
+
+1. Try it in the browser, with nothing installed: the tutorial notebook
+   [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb).
+2. Install it on Windows, macOS or Linux: [Installation](0-‐-Installation).
+3. Spend five minutes with the two example videos that come with the toolbox, a dancer
+   and a pianist: the [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on
+   the docs site.
+4. Then read the course below in order, starting with [Video Basics](1-‐-Video-Basics).
+
+If a term is new (motiongram, videogram, quantity of motion, pose estimation),
+[Concepts](https://fourms.github.io/MGT-python/concepts/#words-you-will-meet) on the docs
+site explains it in a few lines, and the
+[Gallery](https://fourms.github.io/MGT-python/gallery/) shows a picture of each.
 
 The wiki reads in order: each chapter opens with the idea in plain words and then
 deepens, so a dance student and a signal-processing researcher can start at the same
-page and stop at different depths. Begin at [Installation](0-‐-Installation) and
-[Video Basics](1-‐-Video-Basics); the later chapters assume the earlier ones. The newest
-chapter, [People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion), counts
-who is performing from a concert video and separates camera pans, zooms and cuts from the
-performers' motion; before it, [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas)
-puts a wearer's eye tracker on the video's clock, tests events against events, and measures a
-painting as a time series.
+page and stop at different depths. The later chapters assume the earlier ones.
 
 ## Functionality
 
@@ -26,12 +38,12 @@ The Musical Gestures Toolbox contains functions to analyse and visualise video, 
 
 [ambiscape](https://github.com/fourMs/ambiscape) (soundscapes and sound-event tagging), [musiscape](https://github.com/fourMs/musiscape) (music collections and concert segmentation) and [avsegmenter](https://github.com/fourMs/avsegmenter) (whole concert and lecture recordings: segmentation, players, archival metadata) build on this toolbox.
 
-## Getting Started Options
+## Other ways in
 
-1. [Quick Start Tutorial](https://github.com/fourMs/MGT-python/blob/master/docs/quickstart.md)
-2. [Jupyter Notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)–can also be run [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
-3. [Examples Overview](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
-4. [Complete Documentation Site](https://fourms.github.io/MGT-python/)
+1. [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on the docs site
+2. [Tutorial notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb), which can also be run [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
+3. [Example scripts](https://github.com/fourMs/MGT-python/blob/master/examples/README.md) in the repository
+4. [Documentation site](https://fourms.github.io/MGT-python/), the reference
 
 What changed in each release is kept in one place, the [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md), rather than repeated here.
 
@@ -67,9 +79,11 @@ toolbox is taught.
 
 ### Specialist toolkits and formats
 
-- [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) - Band-limited QoM cores for position/pose/accelerometer data; scipy-only audio RMS/flux onsets, T60 decay, attack spectral centroid; sway metrics, complexity/dynamics measures, respiration rate — signal-level numpy/scipy functions from the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius)
+- [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) - Functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
 - [Working with ambiscape](14-‐-Working-with-ambiscape) - Joint audio–video sessions: shared clock, device sync, 360-camera workflow
 - [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
+- [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas) - A wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series
+- [People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion) - Counting who is performing in a concert video, and separating camera pans, zooms and cuts from the performers' motion
 
 ## Backend
 
@@ -94,7 +108,7 @@ several implementations, so the same measure computed in two of them agrees.
 ## Citing musicalgestures
 
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
-version: [10.5281/zenodo.21949007](https://doi.org/10.5281/zenodo.21949007).
+version: [10.5281/zenodo.21965729](https://doi.org/10.5281/zenodo.21965729).
 
 Where the exact behaviour matters, name the version you ran as well; the
 version-specific DOIs are listed on the Zenodo record. `CITATION.cff` in the
