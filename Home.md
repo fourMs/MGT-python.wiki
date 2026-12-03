@@ -26,14 +26,6 @@ The wiki reads in order: each chapter opens with the idea in plain words and the
 deepens, so a dance student and a signal-processing researcher can start at the same
 page and stop at different depths. The later chapters assume the earlier ones.
 
-## Functionality
-
-The Musical Gestures Toolbox contains functions to analyse and visualise video, audio, and motion capture data. There are three categories of functions:
-
-- Preprocessing (trimming, cropping, colour adjustments, etc.)
-- Visualisation (video playback, image display, plotting)
-- Processing (videograms, average images, motion images, etc.)
-
 ## Related packages
 
 [ambiscape](https://github.com/fourMs/ambiscape) (soundscapes and sound-event tagging), [musiscape](https://github.com/fourMs/musiscape) (music collections and concert segmentation) and [avsegmenter](https://github.com/fourMs/avsegmenter) (whole concert and lecture recordings: segmentation, players, archival metadata) build on this toolbox.
