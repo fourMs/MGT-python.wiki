@@ -82,9 +82,9 @@ slow = mv.resample(speed=0.5)     # 2× slower / longer
 dec  = mv.resample(skip=2)        # discard 2 frames for every one kept
 ```
 
-- `fps`—duration-preserving frame-rate change (FFmpeg `fps` filter), for example 30 → 25 fps
-- `speed`—playback-speed factor (`>1` faster/shorter, `<1` slower/longer); retimes video + audio in sync
-- `skip`—integer frame decimation (also speeds up), matching the loader's `skip` parameter
+- `fps`: duration-preserving frame-rate change (FFmpeg `fps` filter), for example 30 → 25 fps
+- `speed`: playback-speed factor (`>1` faster/shorter, `<1` slower/longer); retimes video + audio in sync
+- `skip`: integer frame decimation (also speeds up), matching the loader's `skip` parameter
 
 When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`; `target_name` and `overwrite` work as they do everywhere else, described on [File Naming](8-‐-Output-File-Names).
 

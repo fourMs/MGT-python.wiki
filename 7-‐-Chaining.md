@@ -4,7 +4,7 @@ For complete documentation see [Working with Results](https://fourms.github.io/M
 
 Analyses often come in sequences: trim the video, extract the motion, draw the
 motiongram. Because every method returns the object it produced, a sequence can be
-written as one line, each call feeding the next—like a sentence rather than a list of
+written as one line, each call feeding the next, like a sentence rather than a list of
 errands.
 
 Every analysis method returns its result object (`MgVideo`, `MgImage`, or `MgFigure`), so calls can be chained directly:

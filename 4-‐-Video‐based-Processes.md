@@ -5,7 +5,7 @@ For complete documentation see [Video Analysis](https://fourms.github.io/MGT-pyt
 How do you look at an hour of movement without watching an hour of video? By turning
 the video into pictures that summarise it. A motion video keeps only what changed
 between frames, so a still body disappears and a moving arm remains. A motiongram
-compresses the whole recording into one image where time runs along one axis—a dancer
+compresses the whole recording into one image where time runs along one axis: a dancer
 crossing the room draws a diagonal line, and a jump draws a spike. The methods on this
 page make those pictures, and each entry says what its picture can and cannot show.
 
@@ -13,62 +13,62 @@ All video analysis methods are called on an `MgVideo` object and return a result
 
 ## Available methods
 
-- `motion()`—motion video + motiongrams + motion data + motion plot (returns `MgVideo`)
-  - `motionvideo()`—motion video only
-  - `motiondata()`—CSV data only
-  - `motionplots()`—motion plot image only
-  - `motiongrams()`—motiongrams only (returns `MgList`)
-  - `motionscore()`—average VMAF motion score (returns `float`)
-- `videograms()`—pixel intensity over time (returns `MgList`)
-- `ssm()`—Self-Similarity Matrix on motiongrams (use `combine=True` for one H+V motion SSM), videograms, or audio features
-- `subtract()`—background subtraction (returns `MgVideo`)
-- `grid()`—frame strip preview image (returns `MgImage`)
-- `history()`—overlaid past frames (returns `MgVideo`)
-- `average()` / `blend()`—average or composited image (returns `MgImage`)
-- `heatmap()`—where the video changes most (returns `MgImage`)
-- `motiontempo()`—motion tempo in Hz/BPM, estimated in windows with the encoder's keyframe rhythm removed first, with its spread and its course over time; NaN when the motion has no tempo (returns `MgFigure`); see [The encoder's rhythm](#the-encoders-rhythm) below
-- `motion_levels()` and `motion_tempogram()`—every periodicity in the motion at once, from a repeated passage to the hands, with strength, steadiness and metrical family, and its picture over time beside the sound's; see [Several levels at once](#several-levels-at-once) below
-- `motiondescriptors()`—scalar motion descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC—spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
-- `motionvectors()`—codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
-- `motionvectordata()`—the same vectors as numbers, one row per frame
-- `motionvectoroverview()`—every motion-vector view on one sheet, from a single decode (returns `MgFigure`)
-- `motionscape()`—quantity of motion at every timescale at once, as a triangle: short windows at the base, one whole-recording window at the apex, after Craig Sapp's keyscapes (returns `MgFigure`)
+- `motion()`: motion video + motiongrams + motion data + motion plot (returns `MgVideo`)
+  - `motionvideo()`: motion video only
+  - `motiondata()`: CSV data only
+  - `motionplots()`: motion plot image only
+  - `motiongrams()`: motiongrams only (returns `MgList`)
+  - `motionscore()`: average VMAF motion score (returns `float`)
+- `videograms()`: pixel intensity over time (returns `MgList`)
+- `ssm()`: Self-Similarity Matrix on motiongrams (use `combine=True` for one H+V motion SSM), videograms, or audio features
+- `subtract()`: background subtraction (returns `MgVideo`)
+- `grid()`: frame strip preview image (returns `MgImage`)
+- `history()`: overlaid past frames (returns `MgVideo`)
+- `average()` / `blend()`: average or composited image (returns `MgImage`)
+- `heatmap()`: where the video changes most (returns `MgImage`)
+- `motiontempo()`: motion tempo in Hz/BPM, estimated in windows with the encoder's keyframe rhythm removed first, with its spread and its course over time; NaN when the motion has no tempo (returns `MgFigure`); see [The encoder's rhythm](#the-encoders-rhythm) below
+- `motion_levels()` and `motion_tempogram()`: every periodicity in the motion at once, from a repeated passage to the hands, with strength, steadiness and metrical family, and its picture over time beside the sound's; see [Several levels at once](#several-levels-at-once) below
+- `motiondescriptors()`: scalar motion descriptors from the quantity-of-motion signal: motion energy, smoothness (SPARC, spectral arc length), entropy, and spectral descriptors (dominant frequency + spectral centroid) (returns `MgFigure`)
+- `motionvectors()`: codec motion-vector visualisation, drawn as arrows (returns `MgVideo`)
+- `motionvectordata()`: the same vectors as numbers, one row per frame
+- `motionvectoroverview()`: every motion-vector view on one sheet, from a single decode (returns `MgFigure`)
+- `motionscape()`: quantity of motion at every timescale at once, as a triangle: short windows at the base, one whole-recording window at the apex, after Craig Sapp's keyscapes (returns `MgFigure`)
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionvectoroverview.png" width="560" alt="Motion-vector overview sheet of the bundled dancer example">
 
-  *`motionvectoroverview()` on the bundled `dancer.avi`: the amount map draws the arc the arms swept around a body that never moved its feet, and the motiongrams carry the same dance in the classic orientations—the y-motiongram holds the arm oscillations, since this dance is vertical movement, and the x-motiongram runs time downward.*
+  *`motionvectoroverview()` on the bundled `dancer.avi`: the amount map draws the arc the arms swept around a body that never moved its feet, and the motiongrams carry the same dance in the classic orientations: the y-motiongram holds the arm oscillations, since this dance is vertical movement, and the x-motiongram runs time downward.*
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motionscape.png" width="560" alt="Motionscape of the bundled dancer example">
 
   *`motionscape()` on the same recording: bright columns at the base are single bursts, the dark mass around 0.7–0.8 minutes is stillness long enough to survive widening windows, and the arches show where neighbouring episodes merge.*
-- `motionvectorhistory()`—where motion went, coloured by direction (returns `MgImage`)
-- `motionvectorgrams()`—motiongrams from the vectors (returns `MgList`)
-- `motionvectorwaterfall()`—motion profiles cascading through time (returns `MgFigure`)
-- `eulerian()`—Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
-- `sonomotiongram()`—sonification of the motiongram (returns `MgAudio`)
-- `pose_timeline()`—postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`); documented with renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
-- `plate()`—the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
-- `multishot()`—chronophotography: many moments of the recording in one picture. Moments chosen for spatial separation on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture; `animate=True` writes a looping GIF of the build-up, one body per frame in time order (returns `MgImage`)
-- `stroboscope()`—deprecated, delegates to `multishot()`, removed at 2.0
+- `motionvectorhistory()`: where motion went, coloured by direction (returns `MgImage`)
+- `motionvectorgrams()`: motiongrams from the vectors (returns `MgList`)
+- `motionvectorwaterfall()`: motion profiles cascading through time (returns `MgFigure`)
+- `eulerian()`: Eulerian Video Magnification, `mode='color'`/`'motion'` (returns `MgVideo`)
+- `sonomotiongram()`: sonification of the motiongram (returns `MgAudio`)
+- `pose_timeline()`: postures and trajectories over time: `view='strip'` for postures at regular instants with a fading history behind each (`trajectories='traces'`), `view='room'` for skeletons where they stood, `view='bands'` for joint angles per body region so a held posture reads as a flat band (returns `MgFigure`); documented with renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
+- `plate()`: the empty room, as a median over sampled frames spread across the recording (returns `MgImage`)
+- `multishot()`: chronophotography, many moments of the recording in one picture. Moments chosen for spatial separation on a median `room_plate` by default, so bodies do not land on top of each other; `select='even'`, `background='average'` and `colorize=True` give the evenly-sampled, time-tinted picture; `animate=True` writes a looping GIF of the build-up, one body per frame in time order (returns `MgImage`)
+- `stroboscope()`: deprecated, delegates to `multishot()`, removed at 2.0
 
   <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_multishot.png" width="420" alt="Multishot chronophotograph of the bundled dancer example">
 
-  *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor—a Marey-style chronophotograph of the arms. A dancer who travels reads as separate figures across the room.*
-- `silhouette_waterfall()`—silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
-- `time_composite()`—where motion was, coloured by when: one image with a colour bar for time (returns `MgFigure`)
-- `activity_raster()`—when each person or body region was active, one labelled row each (returns `MgFigure`)
-- `folded()`—the quantity of motion cut at a period and stacked, one period per row (returns `MgFigure`)
-- `slitscan()`—one pixel column or row of every frame, side by side over time (returns `MgFigure`); these four are described under [Where, when, or both](#where-when-or-both) below
-- `silhouette_panels()`—one person as a dark silhouette in a row of numbered, timed panels under one crop, with what the person holds (returns `MgImage`); see [Silhouette panels](#silhouette-panels) below
-- `motionhistory()`—Motion History Image, recency of motion (returns `MgImage`)
-- `spacetime_volume()`—3D (x, y, t) silhouette point cloud (returns `MgFigure`)
-- `pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, `pose_distance()`—skeleton estimation and the plots derived from it, documented with their options and renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
-- `flow.sparse()`—sparse optical flow (returns `MgVideo`)
-- `flow.dense()`—dense optical flow (returns `MgVideo`)
-- `blur_faces()`—face anonymisation (returns `MgVideo`)
-- `warp_audiomotion_beats()`—beat-aligned video (returns `MgVideo`)
-- `directograms()`—motion direction histogram (returns `MgFigure`)
-- `impacts()`—visual onset envelopes (returns `MgFigure`)
+  *`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor, a Marey-style chronophotograph of the arms. A dancer who travels reads as separate figures across the room.*
+- `silhouette_waterfall()`: silhouette projection stacked over time; `axes=False` for a clean render (returns `MgFigure`)
+- `time_composite()`: where motion was, coloured by when: one image with a colour bar for time (returns `MgFigure`)
+- `activity_raster()`: when each person or body region was active, one labelled row each (returns `MgFigure`)
+- `folded()`: the quantity of motion cut at a period and stacked, one period per row (returns `MgFigure`)
+- `slitscan()`: one pixel column or row of every frame, side by side over time (returns `MgFigure`); these four are described under [Where, when, or both](#where-when-or-both) below
+- `silhouette_panels()`: one person as a dark silhouette in a row of numbered, timed panels under one crop, with what the person holds (returns `MgImage`); see [Silhouette panels](#silhouette-panels) below
+- `motionhistory()`: Motion History Image, recency of motion (returns `MgImage`)
+- `spacetime_volume()`: 3D (x, y, t) silhouette point cloud (returns `MgFigure`)
+- `pose()`, `pose_waterfall()`, `pose_segments()`, `pose_center()`, `pose_distance()`: skeleton estimation and the plots derived from it, documented with their options and renders on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture)
+- `flow.sparse()`: sparse optical flow (returns `MgVideo`)
+- `flow.dense()`: dense optical flow (returns `MgVideo`)
+- `blur_faces()`: face anonymisation (returns `MgVideo`)
+- `warp_audiomotion_beats()`: beat-aligned video (returns `MgVideo`)
+- `directograms()`: motion direction histogram (returns `MgFigure`)
+- `impacts()`: visual onset envelopes (returns `MgFigure`)
 
 ## Quick example
 
@@ -314,7 +314,7 @@ mv.motionscape()            # the same motion at every timescale
 ```
 
 Measured on a 100-minute 1920x1080 recording: decoding takes 2.2 s per 6000 frames and
-decoding *with* the vectors 2.7 s, so a whole session is about five minutes—against
+decoding *with* the vectors 2.7 s, so a whole session is about five minutes, against
 roughly twenty-four for the same views computed one at a time, and far more for
 differencing the pixels. Resolution barely affects the agreement with frame differencing
 (r ≈ 0.73 at 320 wide, 0.82 at 1920), higher frame rates help, and heavier compression does
@@ -337,18 +337,18 @@ Three things to know before relying on it:
   agreement with frame differencing to fall in windows with little motion (median r = 0.86
   where there is motion, 0.57 where there is not).
 
-Reading vectors as data needs PyAV—`pip install musicalgestures[motionvectors]`. Drawing
+Reading vectors as data needs PyAV: `pip install musicalgestures[motionvectors]`. Drawing
 them with `motionvectors()` needs only FFmpeg.
 
 ## Audio–motion analysis
 
 These `MgVideo` methods compare a single performer's sound with their movement (the video must have an audio track). Each returns an `MgFigure` with numeric results in `.data`; most also save a CSV.
 
-- `tempo_similarity()`—audio tempo vs. motion tempo: BPM, ratio + nearest harmonic, cross-correlation peak/lag, zero-lag correlation
-- `phase_synchrony(fmin=0.5, fmax=4.0)`—band-passes the audio onset envelope + quantity of motion to the tempo band and compares instantaneous phases (Hilbert); reports the phase-locking value (PLV, 0–1) + a polar phase-difference histogram
-- `structure_comparison(n=200)`—audio self-similarity matrix (MFCC) vs. video SSM (frame appearance) + absolute difference map; structural-agreement score
-- `motion_audio_coupling()`—correlates each pose marker's speed with the audio onset envelope; body map + ranked bar chart + CSV
-- `dynamics_coupling(max_lag=2.0)`—audio RMS level vs. quantity of motion; zero-lag and best-lag correlation; overlay + scatter
+- `tempo_similarity()`: audio tempo vs. motion tempo: BPM, ratio + nearest harmonic, cross-correlation peak/lag, zero-lag correlation
+- `phase_synchrony(fmin=0.5, fmax=4.0)`: band-passes the audio onset envelope + quantity of motion to the tempo band and compares instantaneous phases (Hilbert); reports the phase-locking value (PLV, 0–1) + a polar phase-difference histogram
+- `structure_comparison(n=200)`: audio self-similarity matrix (MFCC) vs. video SSM (frame appearance) + absolute difference map; structural-agreement score
+- `motion_audio_coupling()`: correlates each pose marker's speed with the audio onset envelope; body map + ranked bar chart + CSV
+- `dynamics_coupling(max_lag=2.0)`: audio RMS level vs. quantity of motion; zero-lag and best-lag correlation; overlay + scatter
 
 ```python
 mv = mg.MgVideo('/path/to/video.avi')

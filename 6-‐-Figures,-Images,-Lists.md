@@ -8,9 +8,9 @@ naming rule that lets you find a result again later on the object you made it fr
 
 Analysis methods return one of three result types:
 
-- `MgFigure`—wraps a Matplotlib figure with its raw data (`figure`, `figure_type`, `data`, `image`, `layers`)
-- `MgImage`—wraps a saved image file (`filename`, `of`, `fex`)
-- `MgList`—ordered collection; supports indexing, `len()`, `show()`, `+=`, `+`, and `as_figure()`
+- `MgFigure`: wraps a Matplotlib figure with its raw data (`figure`, `figure_type`, `data`, `image`, `layers`)
+- `MgImage`: wraps a saved image file (`filename`, `of`, `fex`)
+- `MgList`: ordered collection; supports indexing, `len()`, `show()`, `+=`, `+`, and `as_figure()`
 
 ## Showing a result
 

@@ -27,7 +27,7 @@ Finding the right threshold value is crucial for accurate motion extraction. A f
 > material. Use `threshold=0.0` when you want the untouched signal.
 >
 > At `threshold=0.2` the direction stops being significant (187 of 345,
-> p = 0.13), so heavier filtering is not reliably worse either—it simply
+> p = 0.13), so heavier filtering is not reliably worse either. It simply
 > stops doing anything consistent.
 >
 > One limit, and one warning about samples. It scores a single criterion, and a
@@ -37,7 +37,7 @@ Finding the right threshold value is crucial for accurate motion extraction. A f
 > the small samples were confidently wrong.
 >
 > **The trap worth knowing.** A threshold also moves any landmark computed from
-> the same series—an onset, for instance. Scored at each threshold's own
+> the same series, an onset for instance. Scored at each threshold's own
 > onset the loss above reads as 23 %; with the boundary held still it is 9 %.
 > The difference is the onset shifting under the threshold and dragging frames
 > across the very boundary the statistic is measured against. That is not
@@ -116,7 +116,7 @@ the two in one analysis.
 Everything above picks a threshold and applies it everywhere. That works while the material
 is uniform, and stops working the moment two recordings have different noise. On a corpus of
 six dance recordings the same `threshold=0.05` lit 0.52 times the area the dancers
-covered in one and 1.90 times it in another—simultaneously too tight and too loose,
+covered in one and 1.90 times it in another: simultaneously too tight and too loose,
 at one number.
 
 [`noise_floor`](https://fourms.github.io/MGT-python/musicalgestures/_noisefloor/) measures
@@ -132,14 +132,14 @@ floor = mg.frame_difference_floor("session.mp4")     # grey levels, 0-255
 floor = mg.motion_vector_floor("session.mp4")        # pixels of displacement
 ```
 
-Both return a dict: `threshold`, `refused`, `reason`, `foreground_kept`—the last being
+Both return a dict: `threshold`, `refused`, `reason`, `foreground_kept`, the last being
 how much of the moving part the gate would leave standing, which is the cost of accepting it.
 
 ### It is allowed to say no
 
 A detector with no way to decline will invent an answer. Otsu will split pure noise and
 report a threshold looking exactly like a real one. So this refuses when there are too few
-samples, and when the gate would keep almost none of the moving part—a camera move, a
+samples, and when the gate would keep almost none of the moving part: a camera move, a
 light change, a recording with nothing in it. A refusal carries `threshold: None`, so there
 is nothing to use by mistake.
 
@@ -154,7 +154,7 @@ threshold and harder with a measured one. Both are kept for that reason:
 - comparing pictures, maps, or where motion happened → a measured floor per recording
 
 One detail specific to motion vectors: H.264 codes to quarter-pel, so a gate at or below
-0.25 px removes nothing at all—0.25 is the smallest non-zero displacement the format
+0.25 px removes nothing at all: 0.25 is the smallest non-zero displacement the format
 can express.
 
 ---
@@ -172,7 +172,7 @@ at 2.0.
 | time cue | none | `colorize=True` |
 
 Even sampling is what makes two bodies land in the same place, and a mean average
-background keeps a faint ghost of everyone who crossed—which is what a median plate exists
+background keeps a faint ghost of everyone who crossed, which is what a median plate exists
 to remove. That is why the defaults are what they are. But even spacing answers a real
 question, and it is the one the time tint belongs to: how a body looked at regular instants,
 the Muybridge reading, against where it went.
@@ -183,5 +183,5 @@ has nothing to separate. That is the picture reflecting the recording rather tha
 
 **A note on segmentation.** `segmenter='auto'` uses MediaPipe when it is installed, which is
 the better mask where figure and ground are close in brightness. It masks only what the pose
-detector finds, though—a small dark figure against a dark background is often not detected
+detector finds, though: a small dark figure against a dark background is often not detected
 at all, and then it falls back to the plate and says so.

@@ -49,33 +49,33 @@ toolbox is taught.
 
 ### Basics
 
-- [Installation](0-‐-Installation) - Setup instructions for all platforms
-- [Video Basics](1-‐-Video-Basics) - Understanding video processing concepts
-- [Loading Videos](2-‐-Loading-and-showing-videos) - How to load and display videos
-- [Preprocessing](3-‐-Preprocessing) - Video preprocessing techniques
+- [Installation](0-‐-Installation): Setup instructions for all platforms
+- [Video Basics](1-‐-Video-Basics): Understanding video processing concepts
+- [Loading Videos](2-‐-Loading-and-showing-videos): How to load and display videos
+- [Preprocessing](3-‐-Preprocessing): Video preprocessing techniques
 
 ### Looking
 
-- [Video Analysis](4-‐-Video‐based-Processes) - Motion analysis and visualisation
-- [Filtering Effects](5-‐-The-Effects-of-Filtering) - Understanding filter parameters
-- [Output Management](6-‐-Figures,-Images,-Lists) - Working with results
-- [Function Chaining](7-‐-Chaining) - Combining multiple operations
-- [File Naming](8-‐-Output-File-Names) - Output file conventions
+- [Video Analysis](4-‐-Video‐based-Processes): Motion analysis and visualisation
+- [Filtering Effects](5-‐-The-Effects-of-Filtering): Understanding filter parameters
+- [Output Management](6-‐-Figures,-Images,-Lists): Working with results
+- [Function Chaining](7-‐-Chaining): Combining multiple operations
+- [File Naming](8-‐-Output-File-Names): Output file conventions
 
 ### Measuring and segmenting
 
-- [Audio Analysis](9-‐-Audio‐based-Processes) - Audio processing functions
-- [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) - `MgVideo.pose()` skeleton rendering; landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
-- [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment) - Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
-- [Segmentation and Annotation](12-‐-Segmentation-and-Annotation) - Turning a long recording into material a person can annotate
+- [Audio Analysis](9-‐-Audio‐based-Processes): Audio processing functions
+- [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture): `MgVideo.pose()` skeleton rendering; landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
+- [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment): Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
+- [Segmentation and Annotation](12-‐-Segmentation-and-Annotation): Turning a long recording into material a person can annotate
 
 ### Specialist toolkits and formats
 
-- [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) - Functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
-- [Working with ambiscape](14-‐-Working-with-ambiscape) - Joint audio–video sessions: shared clock, device sync, 360-camera workflow
-- [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM) - Directional motion analysis of 360 video, audio-energy overlays, per-direction views
-- [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas) - A wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series
-- [People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion) - Counting who is performing in a concert video, and separating camera pans, zooms and cuts from the performers' motion
+- [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit): Functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
+- [Working with ambiscape](14-‐-Working-with-ambiscape): Joint audio–video sessions: shared clock, device sync, 360-camera workflow
+- [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): Directional motion analysis of 360 video, audio-energy overlays, per-direction views
+- [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas): A wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series
+- [People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion): Counting who is performing in a concert video, and separating camera pans, zooms and cuts from the performers' motion
 
 ## Backend
 

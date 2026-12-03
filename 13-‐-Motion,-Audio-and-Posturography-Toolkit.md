@@ -16,15 +16,15 @@ Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerome
 
 Reference documentation, including the band each function uses and what it returns: <https://fourms.github.io/micromotion/>. The default band is `micromotion.BAND` (0.2–5 Hz).
 
-- `band_limited_qom()`—band-limited QoM from a position trajectory: band-pass filter, then per-frame speed. Switches to a decimate-and-SOS regime for very low bands, such as 0.1–0.5 Hz postural sway, where a direct high-order band-pass is fragile. Returns `(speed, fs_out)`.
-- `accel_to_speed()`—integrated speed from a 3-axis accelerometer, the *stillstanding* study's "corpus method": high-pass, integrate, then high-pass again to kill drift.
-- `group_qom()`—mean band-limited QoM and mean speed envelope over a group of markers or landmarks, for example head, shoulders, arms. Returns `(qom, speed, fs_out)`.
-- `pose_qom()`—`group_qom()` tuned for 2-D MediaPipe pose landmarks in px/s, with a band that avoids landmark jitter. For extracting the landmarks themselves see [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
-- `body_scale()`—median torso length, the shoulder-to-hip midpoint distance, as a body-size scale for framing-invariant comparisons.
-- `normalized_qom()`—pose QoM divided by `body_scale()`, in body-lengths per second, so it is invariant to camera framing and zoom.
-- `grid_qom()`—spatial-grid QoM from a stack of grayscale frames: thresholded inter-frame difference averaged per grid cell. Returns per-cell time series plus a mean-motion heatmap, for audience-region motion mapping.
-- `envelope()`—Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion and audio envelopes on a common scale.
-- `bin_series()`—mean of consecutive, non-overlapping bins, for example a per-second QoM envelope from a per-frame speed series.
+- `band_limited_qom()`: band-limited QoM from a position trajectory: band-pass filter, then per-frame speed. Switches to a decimate-and-SOS regime for very low bands, such as 0.1–0.5 Hz postural sway, where a direct high-order band-pass is fragile. Returns `(speed, fs_out)`.
+- `accel_to_speed()`: integrated speed from a 3-axis accelerometer, the *stillstanding* study's "corpus method": high-pass, integrate, then high-pass again to kill drift.
+- `group_qom()`: mean band-limited QoM and mean speed envelope over a group of markers or landmarks, for example head, shoulders, arms. Returns `(qom, speed, fs_out)`.
+- `pose_qom()`: `group_qom()` tuned for 2-D MediaPipe pose landmarks in px/s, with a band that avoids landmark jitter. For extracting the landmarks themselves see [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
+- `body_scale()`: median torso length, the shoulder-to-hip midpoint distance, as a body-size scale for framing-invariant comparisons.
+- `normalized_qom()`: pose QoM divided by `body_scale()`, in body-lengths per second, so it is invariant to camera framing and zoom.
+- `grid_qom()`: spatial-grid QoM from a stack of grayscale frames: thresholded inter-frame difference averaged per grid cell. Returns per-cell time series plus a mean-motion heatmap, for audience-region motion mapping.
+- `envelope()`: Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion and audio envelopes on a common scale.
+- `bin_series()`: mean of consecutive, non-overlapping bins, for example a per-second QoM envelope from a per-frame speed series.
 
 ![grid_qom on dancer.avi: per-cell quantity of motion on a 6×4 grid, overlaid on the video as a heatmap that follows the dancer's movement](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/grid_qom.gif)
 
@@ -76,12 +76,12 @@ Scipy-only audio feature extraction for sound–movement analysis, and the one t
 
 ### Available functions
 
-- `rms_envelope(y, sr, window=0.02)`—RMS energy envelope over consecutive, non-overlapping windows. Returns `(env, rate)`.
-- `spectral_flux(y, sr, nperseg=2048, noverlap=1536)`—spectral-flux onset-detection function: positive first difference of STFT magnitude, summed over frequency. Returns `(flux, times)`.
-- `spectral_flux_onsets(y, sr, nperseg=2048, noverlap=1536, threshold=None, min_interval=0.05)`—onset times from `spectral_flux()`, peak-picked; threshold defaults to mean + 1 SD of the flux.
-- `energy_onsets(y, sr, window=0.02, rel_threshold=0.15, min_interval=0.06)`—onset times from the RMS envelope's half-wave-rectified first difference. Reliable for discrete strokes; over-fragments sustained rolls and tremolo.
-- `t60_backward_decay(y, sr, window=0.02, spans=((-5, -35), (-5, -25)), rerise_db=6.0)`—T60-style reverberation time by an ISO-3382-inspired level-span regression on the RMS envelope, with no Schroeder backward integration. Returns `(t60, span)`.
-- `attack_spectral_centroid(y, sr, attack=0.12, nperseg=2048, hop=512, window=0.02)`—energy-weighted mean spectral centroid over the first `attack` seconds after the RMS-envelope peak, which discriminates strike placement and damping.
+- `rms_envelope(y, sr, window=0.02)`: RMS energy envelope over consecutive, non-overlapping windows. Returns `(env, rate)`.
+- `spectral_flux(y, sr, nperseg=2048, noverlap=1536)`: spectral-flux onset-detection function: positive first difference of STFT magnitude, summed over frequency. Returns `(flux, times)`.
+- `spectral_flux_onsets(y, sr, nperseg=2048, noverlap=1536, threshold=None, min_interval=0.05)`: onset times from `spectral_flux()`, peak-picked; threshold defaults to mean + 1 SD of the flux.
+- `energy_onsets(y, sr, window=0.02, rel_threshold=0.15, min_interval=0.06)`: onset times from the RMS envelope's half-wave-rectified first difference. Reliable for discrete strokes; over-fragments sustained rolls and tremolo.
+- `t60_backward_decay(y, sr, window=0.02, spans=((-5, -35), (-5, -25)), rerise_db=6.0)`: T60-style reverberation time by an ISO-3382-inspired level-span regression on the RMS envelope, with no Schroeder backward integration. Returns `(t60, span)`.
+- `attack_spectral_centroid(y, sr, attack=0.12, nperseg=2048, hop=512, window=0.02)`: energy-weighted mean spectral centroid over the first `attack` seconds after the RMS-envelope peak, which discriminates strike placement and damping.
 
 ### Quick example
 
@@ -106,16 +106,16 @@ Posturography (sway) and physiology signal features from the *still standing* st
 
 Three families of measures on a 2-D sway path, or a 1-D projection of one:
 
-- Sway amount and geometry—`cop_sway_metrics()` computes path length and rate, 95% confidence-ellipse area, ML/AP ranges, SDs and their ratios, and mean sway frequency per axis. `confidence_ellipse_area()` and `convex_hull_area()` give standalone area measures.
-- Control dynamics and complexity—`stabilogram_diffusion()` is the Collins-De Luca SDA, returning short- and long-term Hurst exponents plus a crossover time. `dfa()` is the detrended-fluctuation-analysis exponent, `sample_entropy()` measures regularity and predictability, `spectral_edges()` gives the median and 95% spectral-edge frequency, `sway_texture()` gives frozen fraction and burst rate, and `principal_axis_projection()` is the 1-D PCA reduction that feeds the rest.
-- Direction and extent—`sway_orientation()` gives the principal sway-axis angle and anisotropy, `axial_rayleigh()` is a Rayleigh test for a shared preferred sway axis across sessions, and `spatial_extent()` gives dispersion radius, confidence-ellipsoid volume and drift ratio.
+- Sway amount and geometry: `cop_sway_metrics()` computes path length and rate, 95% confidence-ellipse area, ML/AP ranges, SDs and their ratios, and mean sway frequency per axis. `confidence_ellipse_area()` and `convex_hull_area()` give standalone area measures.
+- Control dynamics and complexity: `stabilogram_diffusion()` is the Collins-De Luca SDA, returning short- and long-term Hurst exponents plus a crossover time. `dfa()` is the detrended-fluctuation-analysis exponent, `sample_entropy()` measures regularity and predictability, `spectral_edges()` gives the median and 95% spectral-edge frequency, `sway_texture()` gives frozen fraction and burst rate, and `principal_axis_projection()` is the 1-D PCA reduction that feeds the rest.
+- Direction and extent: `sway_orientation()` gives the principal sway-axis angle and anisotropy, `axial_rayleigh()` is a Rayleigh test for a shared preferred sway axis across sessions, and `spatial_extent()` gives dispersion radius, confidence-ellipsoid volume and drift ratio.
 
 ![cop_sway_metrics on a synthetic centre-of-pressure path: the sway trajectory draws itself, then the 95% confidence ellipse, principal sway axis and summary metrics appear](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/posturography.gif)
 
 ### Physiology (`micromotion.physio`)
 
-- `respiration_rate()`—windowed breathing rate in breaths per minute, via band-pass plus a per-window Welch spectral peak. Returns `{"rate_bpm", "times_s", "median_bpm"}`.
-- `spectral_band_fractions()`—fraction of a signal's Welch power in each caller-supplied named band, relative to a total band. This is the generic cardiorespiratory QoM-artifact diagnostic, with no built-in dependence on a particular sensor.
+- `respiration_rate()`: windowed breathing rate in breaths per minute, via band-pass plus a per-window Welch spectral peak. Returns `{"rate_bpm", "times_s", "median_bpm"}`.
+- `spectral_band_fractions()`: fraction of a signal's Welch power in each caller-supplied named band, relative to a total band. This is the generic cardiorespiratory QoM-artifact diagnostic, with no built-in dependence on a particular sensor.
 
 ### Quick example
 
@@ -146,7 +146,7 @@ Posturography and physiology, from the *still standing* study (Jensenius): micro
 
 ## API docs
 
-- [micromotion documentation](https://fourms.github.io/micromotion/) · [wiki](https://github.com/fourMs/micromotion/wiki)—the reference for the QoM, posturography and physiology functions
+- [micromotion documentation](https://fourms.github.io/micromotion/) · [wiki](https://github.com/fourMs/micromotion/wiki): the reference for the QoM, posturography and physiology functions
 - [`_audiofeatures` API reference](https://fourms.github.io/MGT-python/musicalgestures/_audiofeatures/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_audiofeatures.py)
 - [`_motionanalysis` API reference](https://fourms.github.io/MGT-python/musicalgestures/_motionanalysis/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_motionanalysis.py)
 

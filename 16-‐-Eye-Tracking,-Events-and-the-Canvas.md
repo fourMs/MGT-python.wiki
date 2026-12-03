@@ -18,8 +18,8 @@ v.gazegrams()             # where she looked per second, laid out like the motio
 v.eyetracking_timeline()  # gaze velocity, fixation/blink rates, pupil, head rotation
 ```
 
-The frame table has one row per frame --- gaze position and angular velocity, event flags with
-the export's ids, pupil size masked around blinks, head rotation and orientation --- and sits
+The frame table has one row per frame—gaze position and angular velocity, event flags with
+the export's ids, pupil size masked around blinks, head rotation and orientation—and sits
 beside `motion()`'s table without further work. A *gazegram* is a histogram of gaze position per
 second drawn with time across: the gaze counterpart of a motiongram, and read against one it shows
 looking and moving on the same width. `head_turns()` gives the spans where the head is turned away
@@ -33,8 +33,8 @@ for they fired on the abstract painting more often than on people.
 
 Envelopes correlate; events *coincide* or *avoid*. `event_alignment(events, reference, duration)`
 measures how far each event of one stream falls from the nearest event of another and compares it
-with references placed at random over the recording, returning a verdict --- attract, avoid or
-chance --- and the signed lag of the nearest reference, which says who came first.
+with references placed at random over the recording, returning a verdict—attract, avoid or
+chance—and the signed lag of the nearest reference, which says who came first.
 
 ```python
 from musicalgestures import event_alignment
