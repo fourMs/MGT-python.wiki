@@ -94,8 +94,9 @@ wants to look at their own recording: it plays the video with a cursor over a sp
 curves such as pitch, and a lane of annotations, and lists the annotations beside the
 video as sentences. Every strip, curve and note can be clicked to go there, sections (the
 pieces of a programme) are buttons, and keypoint tracks are drawn over the video as short
-trails. Two takes can be played side by side, and pairs of matching times keep them at the
-same place in the music when you click or press play.
+trails. Two takes can be played side by side (with more takes, two pickers choose the pair),
+and pairs of matching times keep them at the same place in the music when you click or press
+play.
 
 ```python
 from musicalgestures import player_page, player_proxy
