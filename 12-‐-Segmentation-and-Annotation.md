@@ -106,7 +106,8 @@ player_page('page/index.html', [dict(label='Take 1', video='take1.mp4', duration
 ```
 
 For a page meant for a student, the overlay can start off (`trails=False`), the explanation can
-fold away under a title (`description_label=`) so the video is visible on opening, and a research
+fold away under a title (`description_label=`) so the video is visible on opening (any description
+or take summary longer than `fold_over`, 200 characters by default, is folded closed anyway), and a research
 view can sit behind its own button (a strip with `toggle=`). A motiongram strip with the
 positions of tracked points drawn on it (`overlays`) reads well for a musician: in a side view of
 a trombone the slide end goes down and up as the slide goes out and in.
