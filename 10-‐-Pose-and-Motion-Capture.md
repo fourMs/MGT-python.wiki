@@ -252,6 +252,12 @@ instead. The view needs pixel landmarks from a fixed camera, and it leaves out a
 detector missed while keeping its place in time. The assumptions behind `held` are listed
 under Silhouette panels on [Video-based Processes](4-‐-Video‐based-Processes).
 
+With `audio=True` the video's own sound is drawn under the strip, mirrored like a waveform
+and on the strip's clock, so a phrase's notes and rests line up with the postures above them.
+`peak_envelope()` gives the level it draws (the largest sample in short windows, so attacks
+survive); pass your own `(times, levels)` to `pose_timeline` to draw another recording, such as
+an external microphone, in the same lane.
+
 The `posegram` mentioned above is the timeline's complement: `MgVideo.posegram()` puts one landmark per row, ordered head to foot, coloured by that landmark's speed, so it answers what a motiongram answers for pixels: what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis instead, so it can be laid directly beside a motiongram. See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
 
 ### Quick example
