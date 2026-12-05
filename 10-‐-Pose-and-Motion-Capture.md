@@ -328,7 +328,9 @@ How high does a player hold the hands, and how fast does the slide hand move? `m
 gives each chosen part's height above the hips in torso lengths, with up as up, and
 `marker_velocity()` its speed and left-right velocity in torso lengths per second, band-limited
 0.2 to 5 Hz through micromotion. Parts that are often hidden (the far knee, feet below the
-frame) get their own visibility gate; a hidden stretch stays a gap.
+frame) get their own visibility gate; a hidden stretch stays a gap. Pass `frame=(width, height)` as
+well: a pose model places points it cannot see, such as feet below the frame, with a fair
+confidence, and those points are then gaps rather than motion.
 
 ## Sway modes (`pose_modes()`)
 
