@@ -87,6 +87,33 @@ zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h,
 
 `zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock; `video=` takes named (rows, time) arrays—a videogram and a motiongram, say—with a switch when there is more than one; and `player=` puts the recording itself above the strips, referenced by relative name so the page still needs no server: click the timeline to seek, and a playhead crosses every band. For any single video, `MgVideo.zoompage()` builds the whole page in one call, extraction and all.
 
+### A player page for the person in the recording
+
+The zoomable page is for an analyst. `player_page()` is for the musician or dancer who
+wants to look at their own recording: it plays the video with a cursor over a spectrogram,
+curves such as pitch, and a lane of annotations, and lists the annotations beside the
+video as sentences. Every strip, curve and note can be clicked to go there, sections (the
+pieces of a programme) are buttons, and keypoint tracks are drawn over the video as short
+trails. Two takes can be played side by side, and pairs of matching times keep them at the
+same place in the music when you click or press play.
+
+```python
+from musicalgestures import player_page, player_proxy
+player_proxy('take1.mov', 'page/take1.mp4')     # a copy every browser plays
+player_page('page/index.html', [dict(label='Take 1', video='take1.mp4', duration=600,
+            annotations=[dict(start=42, end=43, kind='listen', text='Listen here.')])])
+```
+
+The page is one HTML file with everything embedded except the video, which it names by a
+relative path; send the folder, not the page.
+
+### Trimming to the performance
+
+`trim_to_performance()` cuts a recording at the start and the end only, from a lead
+before the first played note to a tail after the last, never inside speech, on a keyframe
+(stream copy) or exactly (`precise=True`). It is what an audition that asks for one
+unedited take allows.
+
 ## 6. What in the recording is not the person you are studying
 
 ```python

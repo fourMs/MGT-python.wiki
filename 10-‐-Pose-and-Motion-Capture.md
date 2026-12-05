@@ -264,6 +264,82 @@ video.pose_timeline(view='marey', every=15, held=True)     # every posture, with
 video.posegram()                                           # landmark speed, head to foot
 ```
 
+## Keypoint trajectories (`keypoint_trajectories()`)
+
+Where did the hands go during a phrase, and in which order? The trajectory render of
+`pose()` draws every marker over the whole video in one colour per marker, so a hand that
+goes out and comes back reads as one line. `keypoint_trajectories()` is for a few chosen
+points: each path is drawn over a still of the scene and coloured by time on one shared
+scale, and beside it each point's horizontal and vertical position over time, relative to
+its median.
+
+```python
+mv = mg.MgVideo('pianist.avi')
+mv.pose()                                   # once; the keypoints are cached
+mv.keypoint_trajectories(markers=['nose', {'hands': ['left_wrist', 'right_wrist']}])
+```
+
+A marker is a keypoint name, an index, the mean of a group of keypoints, or an extra
+track on the same frames, such as the tip of an instrument from `track_rod_tip()`. A name
+that does not exist is an error rather than a missing line.
+
+## The tip of an instrument (`track_rod_tip()`)
+
+A pose model finds the hand that holds a bow, a stick or a trombone slide, not the thing
+itself, and the hand keypoint jitters. On a trombone recording the jitter within one held
+note was about the distance between two slide positions. `track_rod_tip()` finds the far
+end of a thin rigid part in the pixels instead, in three steps:
+
+1. a rolling median of frames sampled around each frame removes the static scene (a
+   player who keeps moving disappears from it, and so does what they hold);
+2. the foreground is thresholded and its broad parts (the body, a page turned on a stand)
+   are removed, so a line a few pixels wide remains;
+3. rays are cast from an anchor keypoint (the mouth for a trombone, the hand for a bow)
+   around a hint direction (the hand), and the longest thin stretch that starts near the
+   anchor ends at the tip.
+
+```python
+from musicalgestures import track_rod_tip
+res = track_rod_tip('take.mp4', anchor=mouth_xy, times=pose_t, anchor_size=(1280, 720),
+                    hint=hand_xy, windows=[(60, 90)], hwaccel='cuda')
+```
+
+It runs at the video's own frame rate (a slide moves between positions in about a tenth
+of a second), and returns the tip and the anchor-to-tip length in pixels per frame. What a
+length means is the caller's calibration: for a trombone, the lengths of notes whose pitch
+fixes the slide position. Two limits: a tip hidden behind something in front of the rod is
+reported where the visible rod ends, which is too short, and the anchor's jitter enters
+the length, so smooth a pose anchor first.
+
+## Sway modes (`pose_modes()`)
+
+How does a player sway, and does it follow the music? A principal component analysis of
+head, shoulders, hips and a still reference (knees or ankles) separates the shared ways
+the body moves into modes. Each mode has loadings (how much each point moves in it), a
+time series and a dominant period. Two descriptors help to name a mode:
+`horizontal_share` (in a side view, horizontal is forward and back) and `translation`
+(near 1 when all points move the same way, a lean or a step; near 0 when they move against
+each other, a rotation). Two controls keep camera shake from being read as sway: the still
+reference's share of each mode, and the same analysis on a stretch where nobody plays.
+
+## Action functions (`function_spans()`)
+
+The taxonomy of music-related body motion (Jensenius, Wanderley, Godøy and Leman 2010)
+has four functions, from the closest to the loosest link to the sound:
+
+- sound-producing: excitation (striking, bowing, blowing) and modification (fingering, a
+  trombone slide);
+- sound-facilitating: support, phrasing and entrainment (a pianist's arm, breathing, a
+  foot keeping time);
+- sound-accompanying: following or tracing the sound (a hand rising with the pitch, air
+  guitar, dancing);
+- communicative: meaning or instructions for others (a cue, a nod, a bow).
+
+The categories overlap, and a function is an interpretation. The toolbox turns per-frame
+labels into spans and shares (`function_spans`, `function_summary`); the rules that decide
+the labels from the sound and the motion depend on the instrument and are written, with
+their limits, by the analysis that uses them. `takecompare` has rules for the trombone.
+
 ## Segmenting postures (`_postures`)
 
 A dancer who walks across the stage in a held T-shape is holding one posture the whole way: position changes, configuration does not. The `_postures` module cuts landmark trajectories into such held configurations, and it keeps segmentation apart from recognition. A posture is a span where the body's configuration holds still; a pose, a posture that means something, is only ever proposed as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) carries the full position/posture/pose scheme.
