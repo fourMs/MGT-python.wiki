@@ -311,6 +311,17 @@ fixes the slide position. Two limits: a tip hidden behind something in front of 
 reported where the visible rod ends, which is too short, and the anchor's jitter enters
 the length, so smooth a pose anchor first.
 
+## Mocapgrams from pose (`pose_mocapgram()`)
+
+A mocapgram is to motion capture what a motiongram is to video: one row per marker, time along,
+and the marker's place as colour. `pose_mocapgram()` makes one from pose keypoints, through
+micromotion's `mocapgram`: x, y and z as red, green and blue about each keypoint's own centre,
+so grey is a point at rest and a colour is a direction. A second variant suits a single camera,
+which sees the image plane better than depth: depth becomes brightness, and the direction of the
+point from the body's centre in the image becomes its hue (`hue_key()` draws the key).
+MediaPipe's world landmarks are centred on the hips, so the hips stay grey in both, and their
+depth is an estimate from one camera, not a measurement.
+
 ## Sway modes (`pose_modes()`)
 
 How does a player sway, and does it follow the music? A principal component analysis of
