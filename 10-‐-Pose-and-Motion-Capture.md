@@ -322,6 +322,14 @@ point from the body's centre in the image becomes its hue (`hue_key()` draws the
 MediaPipe's world landmarks are centred on the hips, so the hips stay grey in both, and their
 depth is an estimate from one camera, not a measurement.
 
+## Height and speed of body parts (`marker_heights()`, `marker_velocity()`)
+
+How high does a player hold the hands, and how fast does the slide hand move? `marker_heights()`
+gives each chosen part's height above the hips in torso lengths, with up as up, and
+`marker_velocity()` its speed and left-right velocity in torso lengths per second, band-limited
+0.2 to 5 Hz through micromotion. Parts that are often hidden (the far knee, feet below the
+frame) get their own visibility gate; a hidden stretch stays a gap.
+
 ## Sway modes (`pose_modes()`)
 
 How does a player sway, and does it follow the music? A principal component analysis of
