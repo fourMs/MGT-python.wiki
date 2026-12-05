@@ -108,6 +108,16 @@ player_page('page/index.html', [dict(label='Take 1', video='take1.mp4', duration
 The page is one HTML file with everything embedded except the video, which it names by a
 relative path; send the folder, not the page.
 
+### A coherent display
+
+`coherent_figure()` stacks the views a musician wants to read together on one time axis: a
+constant-Q pitch view over the instrument's range with the pitch line and the written notes as
+boxes (a slip is a line outside its box), intonation per note with the ±20 cent band, tempo
+relative to another recording from their alignment (`relative_tempo()`, which returns nothing
+for two recordings that are not the same music), loudness relative to the recording's own
+median (a phone's automatic gain makes absolute levels meaningless), a motion band and a small
+tone row. The player page can draw the same pitch line and boxes on its pitch strip.
+
 ### Trimming to the performance
 
 `trim_to_performance()` cuts a recording at the start and the end only, from a lead
