@@ -105,6 +105,12 @@ player_page('page/index.html', [dict(label='Take 1', video='take1.mp4', duration
             annotations=[dict(start=42, end=43, kind='listen', text='Listen here.')])])
 ```
 
+For a page meant for a student, the overlay can start off (`trails=False`), the explanation can
+fold away under a title (`description_label=`) so the video is visible on opening, and a research
+view can sit behind its own button (a strip with `toggle=`). A motiongram strip with the
+positions of tracked points drawn on it (`overlays`) reads well for a musician: in a side view of
+a trombone the slide end goes down and up as the slide goes out and in.
+
 The page is one HTML file with everything embedded except the video, which it names by a
 relative path; send the folder, not the page.
 
