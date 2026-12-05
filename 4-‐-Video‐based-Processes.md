@@ -377,3 +377,27 @@ moments of a performer, each masked and tinted by time, at low opacity over the 
 posture and the angle of an instrument across a whole recording become a fan of silhouettes.
 `contact_sheet()` with a list of times and `columns=4` shows the same moments plainly. When the
 frame cuts the performer (feet below it), `allow_edge=True` keeps them.
+
+## The typical frame and the use of space
+
+`typical_frame(video, start, end)` samples 200 frames evenly over a stretch and returns the
+medoid: the real frame closest to the per-pixel median of the samples, so the usual posture,
+sharp, where `average_image()` gives a blur. It also returns two occupancy maps. `occupancy`
+is the share of samples in which the body covers each pixel (MediaPipe person segmentation;
+with `segmenter="plate"` only what moves is found, since a performer who stays put is in the
+median). `motion_occupancy` is the share of samples in which a pixel outside the body changes
+over `motion_step` seconds, with a threshold relative to each pair's noise so that slow changes
+of daylight do not count: for a trombonist this is the slide's reach, which the body mask leaves
+out, and it also catches anything else that moves.
+
+`draw_typical(result)` draws the body as yellow contours (5%, 25% and 50% of the time), the
+motion layer as cyan contours (5% and 20%), a white outline of everything reached and a small
+key; `style="heat"` lays the maps over the frame as colour instead, which tints the person and
+reads less clearly. The core is the person, the halo their reach.
+
+```python
+import musicalgestures as mg
+r = mg.typical_frame("performance.mp4", 60, 900, width=640, n_frames=200, hwaccel="cuda")
+img = mg.draw_typical(r)            # RGB
+```
+
