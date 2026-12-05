@@ -368,3 +368,12 @@ mv.dynamics_coupling().show()
 ![Per-body-part motion–audio coupling](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/body_audio_coupling.png)
 
 ![Audio RMS level vs. quantity of motion](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dynamics_coupling.png)
+
+
+## A fan of moments through a recording
+
+`multishot()` with `select="even"`, `colorize=True` and `opacity=0.3` lays twenty evenly spaced
+moments of a performer, each masked and tinted by time, at low opacity over the average image:
+posture and the angle of an instrument across a whole recording become a fan of silhouettes.
+`contact_sheet()` with a list of times and `columns=4` shows the same moments plainly. When the
+frame cuts the performer (feet below it), `allow_edge=True` keeps them.
