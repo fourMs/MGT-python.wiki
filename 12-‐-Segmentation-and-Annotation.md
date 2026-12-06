@@ -1,16 +1,11 @@
-For complete documentation see the [API reference](https://fourms.github.io/MGT-python/MODULES/) for `_tracks`, `_voice`, `_laughter`, `_actions`, `_hierarchy`, `_annotate`, `_views` and `_zoomview`.
-
----
-
 Annotating a recording means writing down what happens and when: this phrase starts
 here, this laugh belongs to that exchange. The tools on this page prepare that work
 —cutting hours into candidate pieces, proposing where speech and laughter are—and
 then read the finished annotations back in, so a person's judgements and the measured
 signals can be analysed together.
 
-Most of this toolbox turns a video into a picture. This page is about the other thing: turning a long recording into material a person can annotate, and then looking at what they annotated.
-
-It exists because hours of video defeat the usual approach. You cannot scrub a two-and-a-half-hour session looking for the interesting parts, and a motiongram of one is a thin smear.
+Hours of video defeat the usual approach: you cannot scrub a two-and-a-half-hour session
+looking for the interesting parts, and a motiongram of one is a thin smear.
 
 ## 1. Extract once, read many times
 
@@ -39,7 +34,7 @@ speech = speech_segments(y, sr=sr)            # where somebody is speaking
 laughs = laughter_segments(y, sr=32000)       # where laughter probably is
 ```
 
-Two cautions, both learned the hard way.
+Two cautions.
 
 **Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level; on one recording that cost twenty-eight times the detected speech.
 
@@ -113,7 +108,17 @@ positions of tracked points drawn on it (`overlays`) reads well for a musician: 
 a trombone the slide end goes down and up as the slide goes out and in.
 
 The page is one HTML file with everything embedded except the video, which it names by a
-relative path; send the folder, not the page.
+relative path (an absolute path is refused); send the folder, not the page. The full example
+below has a section, a spectrogram strip and a pitch curve:
+
+```python
+player_page('page/index.html', [dict(
+    label='Take 1', video='take1.mp4', duration=600.0,
+    sections=[dict(name='Piece 1', start=10, end=200)],
+    strips=[dict(name='spectrogram', image=spec, start=0, end=600)],
+    curves=[dict(name='pitch', t=t, y=midi, ticks=[[48, 'C3'], [60, 'C4']])],
+    annotations=[dict(start=42.0, end=43.0, kind='listen', text='Listen to this note.')])])
+```
 
 ### A coherent display
 
@@ -125,12 +130,30 @@ for two recordings that are not the same music), loudness relative to the record
 median (a phone's automatic gain makes absolute levels meaningless), a motion band and a small
 tone row. The player page can draw the same pitch line and boxes on its pitch strip.
 
+```python
+from musicalgestures import cqt_rows, relative_tempo, relative_loudness, coherent_figure
+c = cqt_rows(y, sr, midi_lo=38, midi_hi=79)
+rows = [dict(kind='cqt', label='pitch', height=2, **c, pitch=(t, midi), boxes=score_boxes),
+        dict(kind='points', label='cents', t=onsets, y=cents, band=(-20, 20), colour_by_sign=True),
+        dict(kind='line', label='tempo (%)', t=rt['t'], y=100 * (rt['ratio'] - 1), ref=0)]
+coherent_figure(rows, 60, 120, target_name='piece.png')
+```
+
+The row kinds and their keys are listed on [`_coherent`](https://fourms.github.io/MGT-python/musicalgestures/_coherent/).
+
 ### Trimming to the performance
 
-`trim_to_performance()` cuts a recording at the start and the end only, from a lead
-before the first played note to a tail after the last, never inside speech, on a keyframe
-(stream copy) or exactly (`precise=True`). It is what an audition that asks for one
-unedited take allows.
+`trim_to_performance()` cuts a recording at the start and the end only, which is what a
+request for one unedited take allows: from a lead before the first active span (a played
+note) to a tail after the last, never inside speech at either end. A stream copy keeps the
+original quality and starts on the last keyframe before the lead; `precise=True` re-encodes
+for an exact start. The cut points are written beside the output as JSON.
+
+```python
+from musicalgestures import trim_to_performance
+trim_to_performance('take.mp4', 'take_trimmed.mp4', active=note_spans, avoid=speech_spans,
+                    lead=2.0, tail=3.0)
+```
 
 ## 6. What in the recording is not the person you are studying
 
@@ -183,3 +206,7 @@ normalisation recovers.
 - **A threshold that looks reasonable.** Take it from the distribution and say what you took.
 - **A self-similarity matrix you have not tested.** `structure_map` always produces a plausible picture; check it against something you already know before believing it. Its docstring carries the numbers from when it did not work.
 - **An offset between two rooms that hear each other.** That is a clock offset *plus* a network latency, and the two separate: the correlation has two peaks, whose midpoint is the offset and whose separation is the round trip.
+
+## Reference
+
+The functions of this chapter are in the [API reference](https://fourms.github.io/MGT-python/MODULES/) under `_tracks`, `_voice`, `_laughter`, `_actions`, `_hierarchy`, `_annotate`, `_views`, `_zoomview`, `_playerpage`, `_coherent` and `_trim`.
