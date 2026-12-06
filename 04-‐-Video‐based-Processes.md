@@ -5,6 +5,8 @@ compresses the whole recording into one image where time runs along one axis. A 
 crossing the room draws a diagonal line, and a jump draws a spike. The sections below
 describe what each picture can and cannot show.
 
+Prerequisites: [02 Loading and showing videos](02-‐-Loading-and-showing-videos) and [03 Preprocessing](03-‐-Preprocessing). The terms (motion video, motiongram, videogram, quantity of motion) are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms), and the result objects the methods return (`MgImage`, `MgList`, `MgFigure`) are explained in [06 Figures, Images, Lists](06-‐-Figures,-Images,-Lists).
+
 The methods are called on an `MgVideo` object and return a result that can be displayed or
 chained into further methods. All methods, with what they return, are listed on [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/#choosing-a-method)
 on the documentation site. Skeletons and pose plots are in [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture),
@@ -26,6 +28,8 @@ motiongrams[0].show()   # x-motiongram
 motiongrams[1].show()   # y-motiongram
 motiongrams.show(key='vertical')   # select a panel by orientation
 ```
+
+`motion()` renders the motion video and, on the way, the two motiongrams, a motion plot and per-frame data such as the quantity of motion (QoM), one number per frame saying how much changed. All three terms are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms).
 
 ## Motiongrams and videograms
 
@@ -135,7 +139,7 @@ Each moment of the recording has a hue, from early to late. A pixel that moved i
 
 ### Temporal: `activity_raster()`
 
-The raster has one row per body region (head, torso, arms, hands, legs, from pose landmarks) or one row per person (pass a `MaskTrack` as `track`). Time runs along the horizontal axis, and colour shows how much that row moved. Rows are scaled to their own range by default, since hands move faster than a torso and a near person fills more pixels than a far one. `scale='shared'` compares amounts. A missing measurement is drawn in grey and not as zero. `activity_raster(values, times, labels)` draws any `(frames, rows)` array.
+The raster has one row per body region (head, torso, arms, hands, legs, from pose landmarks, the body points found by [pose estimation](10-‐-Pose-and-Motion-Capture)) or one row per person (pass a `MaskTrack` as `track`). Time runs along the horizontal axis, and colour shows how much that row moved. Rows are scaled to their own range by default, since hands move faster than a torso and a near person fills more pixels than a far one. `scale='shared'` compares amounts. A missing measurement is drawn in grey and not as zero. `activity_raster(values, times, labels)` draws any `(frames, rows)` array.
 
 ![Activity raster of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_activity_raster.png)
 

@@ -3,6 +3,8 @@ here, this laugh belongs to that exchange. The segmentation tools prepare that w
 and proposing where speech and laughter are. They then read the finished annotations back
 in, so that a person's judgements and the measured signals can be analysed together.
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) for quantity of motion, motiongrams and videograms, and [09 Audio-based Processes](09-‐-Audio‐based-Processes).
+
 Hours of video defeat the usual approach. Scrubbing through a two-and-a-half-hour session
 to find the interesting parts is impractical, and a motiongram of such a session is a thin smear.
 

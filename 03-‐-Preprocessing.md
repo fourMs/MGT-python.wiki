@@ -3,6 +3,8 @@ talk after it, a camera slightly tilted, a room around the body. Preprocessing i
 the cropping and trimming of a photograph before framing it. It is applied once when the
 video is loaded, so that every analysis afterwards sees only the material that matters.
 
+Prerequisites: [02 Loading and showing videos](02-‐-Loading-and-showing-videos).
+
 All preprocessing is applied at load time via `MgVideo` constructor arguments. Steps execute in this order: trim → skip → fix → rotate → contrast/brightness → crop → greyscale.
 
 ```python

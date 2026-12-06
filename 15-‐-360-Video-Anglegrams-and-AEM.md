@@ -1,5 +1,7 @@
 360 video wraps the whole scene around the camera, so *where* something moves becomes as interesting as *how much*. `Mg360Video` adds two directional analyses to the flattening and stitching workflow, the visual anglegram and the Audio Energy Map (AEM) overlay. Both follow Jinyue Guo's PhD work in the AMBIENT project (RITMO, University of Oslo) and his [ambiviz](https://github.com/fisheggg/ambiviz) toolbox. The camera-by-camera ingest table is in [Working with ambiscape](14-‐-Working-with-ambiscape).
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) for the motiongram and [09 Audio-based Processes](09-‐-Audio‐based-Processes) for the spectrogram.
+
 ## Loading 360 video
 
 `Mg360Video` detects the projection when none is named. Spherical metadata (GoPro MAX exports, Insta360 Studio, Garmin, RICOH app), the `.360` extension, or a 2:1 frame all resolve automatically. How the cameras' video formats differ is measured in Guo et al. (2024).

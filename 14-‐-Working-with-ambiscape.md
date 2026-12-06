@@ -3,6 +3,8 @@ tools. MGT-python and [ambiscape](https://github.com/fourMs/ambiscape) are siste
 from the fourMs lab. MGT handles the pixels, and ambiscape handles the samples and audio in
 space. Both can run on the same recording session and put their results on one clock. The ambiscape-side version is [Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python) in the ambiscape wiki.
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) and [09 Audio-based Processes](09-‐-Audio‐based-Processes), and an installed [ambiscape](https://github.com/fourMs/ambiscape).
+
 ## The division of labour
 
 | Question | Toolbox |

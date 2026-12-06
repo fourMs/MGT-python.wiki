@@ -5,12 +5,14 @@ capture measures the same thing with reflective markers and specialised cameras,
 more precisely. The toolbox draws skeletons and their trajectories from both, and
 returns the numbers behind them.
 
+Prerequisites: [02 Loading and showing videos](02-‐-Loading-and-showing-videos) and [04 Video-based Processes](04-‐-Video‐based-Processes). Position, posture and pose are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#two-rows-three-levels).
+
 Skeleton video and plots come from `MgVideo.pose()` and its relatives, plain numpy
 trajectories from `extract_pose_landmarks()`, and marker-based recordings from the mocap
 readers. The trajectories feed the measures in
 [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit).
 
-Pose estimation returns position, which is where each landmark sits in the image, frame by frame. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme, and the [posture segmentation section](#segmenting-postures-_postures) puts it to work.
+Pose estimation returns position, which is where each landmark sits in the image, frame by frame. A landmark is one tracked point on the body, such as a wrist or a knee. Function and parameter names also call these points keypoints (`keypoint_trajectories()`) and markers (`marker_history`), after the reflective markers of motion capture. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme, and the [posture segmentation section](#segmenting-postures-_postures) puts it to work.
 
 ## Installing a pose backend
 

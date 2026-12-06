@@ -3,6 +3,8 @@ tracker on the video's clock, test the events of one stream against those of ano
 the painting as a time series. All three are general, and the painting is the case they were
 built on.
 
+Prerequisites: [02 Loading and showing videos](02-‐-Loading-and-showing-videos), [04 Video-based Processes](04-‐-Video‐based-Processes) and [11 Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment) for events and onsets.
+
 ## The eye tracker on the video's clock
 
 Pupil Labs Neon glasses give a scene video, gaze at 200 Hz, pupil size, blinks, fixations,

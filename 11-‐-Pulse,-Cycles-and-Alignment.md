@@ -3,6 +3,8 @@ lies in the intervals between them. MGT finds the pulse in a video's motion, gro
 strokes into cycles, and measures whether one stream leads or lags another, motion against
 sound or one performer against the other.
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) for quantity of motion, [09 Audio-based Processes](09-‐-Audio‐based-Processes) for onsets and tempo, and NumPy arrays ([NumPy for absolute beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)).
+
 Motion tempo and levels work on an `MgVideo`. The peak, cycle and alignment functions are numpy/scipy functions for any
 1-D signal or list of event times (onset-detection functions, quantity-of-motion curves,
 accelerometer speed, audio envelopes), with no `MgVideo` or `MgAudio` object required.

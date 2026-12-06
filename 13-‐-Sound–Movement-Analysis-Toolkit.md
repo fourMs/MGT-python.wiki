@@ -4,6 +4,8 @@ numbers over time. The functions here work directly on such numbers. They comput
 quantity of motion, audio features and the sway of a standing body, so the same
 analysis serves whatever measurement device produced the data.
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) for quantity of motion, [10 Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) for landmark trajectories, and NumPy arrays ([NumPy for absolute beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)).
+
 No `MgVideo` or `MgAudio` object is required, only numpy arrays: position, pose and
 accelerometer trajectories, waveforms, sway paths, physiological waveforms. Reading motion-capture files into such arrays is covered on
 [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture#mocap-io-micromotionmocap-re-exported-as-musicalgestures_mocap).

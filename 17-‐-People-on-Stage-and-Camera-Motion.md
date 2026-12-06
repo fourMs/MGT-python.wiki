@@ -3,6 +3,8 @@ performing? And is the picture moving because the performers move, or because th
 does? Both answers come from the video alone, and both are cheap to compute once the
 recording has been processed.
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) for quantity of motion and motiongrams, and [10 Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) for pose.
+
 ## Who is on stage
 
 ```python

@@ -13,6 +13,8 @@ mv = mg.MgVideo('/path/to/video.avi')
 mv.history(target_name='/output/my_history.avi', overwrite=False)   # keep every run
 ```
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes).
+
 ## Reference
 
 - [Output file names and overwriting](https://fourms.github.io/MGT-python/user-guide/preprocessing/#output-file-names-and-overwriting) on the documentation site

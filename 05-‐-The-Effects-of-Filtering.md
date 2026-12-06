@@ -4,6 +4,8 @@ smaller than this", so that the flicker does not count as dance. A threshold set
 the noise into the measurements. A threshold set too high removes quiet motion along with the
 noise.
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes), in particular the motion video and the motiongram.
+
 When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#musicalgestures._filter.filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](04-‐-Video‐based-Processes).
 
 The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) "removes" pixels (i.e. turns them to black) if their luminosity is under a defined threshold. In MGT-python the `threshold` parameter works in a normalised space: 0 to 1 for 0% and 100% respectively, where 100% means white.
@@ -30,7 +32,7 @@ The threshold value decides how much motion is extracted. How the threshold and 
 > size: 6 clips showed no effect, 23 gave 1.2%, 83 gave 0.4% and 345 gave 0.2%.
 > The corpus is heavy-tailed, and the small samples were confidently wrong.
 >
-> **A threshold also moves landmarks.** Any landmark computed from the same series,
+> **A threshold also moves time markers.** Any time marker computed from the same series,
 > such as an onset, shifts with the threshold. Scored at each threshold's own onset,
 > the loss above reads as 23%. With the boundary held still it is 9%. The difference
 > comes from the onset shifting under the threshold and dragging frames across the

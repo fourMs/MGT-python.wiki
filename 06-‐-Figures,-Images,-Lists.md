@@ -2,6 +2,8 @@ Every analysis hands something back: a picture, a video, or a plot. The returned
 can be shown, saved and combined, and each is also stored under a fixed name on the object
 it was made from.
 
+Prerequisites: [02 Loading and showing videos](02-‐-Loading-and-showing-videos) and [04 Video-based Processes](04-‐-Video‐based-Processes). The spectrogram and tempogram in the examples are explained in [09 Audio-based Processes](09-‐-Audio‐based-Processes).
+
 Analysis methods return one of three result types:
 
 - `MgFigure`: wraps a Matplotlib figure with its raw data (`figure`, `figure_type`, `data`, `image`, `layers`)

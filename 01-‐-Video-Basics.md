@@ -3,6 +3,8 @@ This is what makes video analysable. Comparing one photograph with the next show
 changed, and what changed is motion. Everything the toolbox does starts from that
 comparison, so it matters how the photographs are stored, counted and compressed.
 
+Prerequisites: none.
+
 For researchers studying humans and human motion, a regular video recording is often the easiest, fastest, and cheapest "motion capture" solution. Most people have reasonably high-quality video cameras on their mobile phones, and professional-quality video cameras are within reach for many researchers.
 
 Video opens a broad range of analysis techniques, from purely qualitative to purely quantitative methods. A recording that can be played back many times and at various speeds is useful for visual inspection. Even a regular video recording can be used to extract quantitative motion data, as the later chapters show. Video recordings are also commonly used as a reference with sensor-based motion-tracking technologies, where the video helps interpret the numerical results qualitatively.

@@ -3,6 +3,8 @@ the toolbox, the opened recording is an `MgVideo` object. It is made from a file
 every analysis afterwards is a method on it, much as a document is opened once and then
 searched, scrolled and printed from the same window.
 
+Prerequisites: [00 Installation](00-‐-Installation) and [01 Video Basics](01-‐-Video-Basics).
+
 ## Loading
 
 ```python
@@ -11,7 +13,7 @@ import musicalgestures as mg
 mv = mg.MgVideo('/path/to/video.mp4')
 ```
 
-`MgVideo` accepts most common video formats, including MP4, AVI, MOV and MKV. The constructor also takes preprocessing arguments—trimming, cropping, rotation and more—which are the subject of the next chapter, [Preprocessing](03-‐-Preprocessing).
+`MgVideo` accepts most common video formats, including MP4, AVI, MOV and MKV. The constructor also takes preprocessing arguments—trimming, cropping, rotation and more—which are the topic of the next chapter, [Preprocessing](03-‐-Preprocessing).
 
 ## Showing
 
@@ -37,7 +39,7 @@ mv.motionvideo(threshold=0.15)
 mv.show(key='motion')       # shows the newly rendered motion video
 ```
 
-Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys select by direction of motion: `'horizontal'` shows the horizontal-motion motiongram or videogram, and `'vertical'` the vertical one. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
+The results themselves (motion video, motiongram, videogram, optical flow) are made by the methods of [04 Video-based Processes](04-‐-Video‐based-Processes), and the terms are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms). Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys select by direction of motion: `'horizontal'` shows the horizontal-motion motiongram or videogram, and `'vertical'` the vertical one. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
 
 ## Getting video metadata
 

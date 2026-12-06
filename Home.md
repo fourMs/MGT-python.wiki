@@ -17,7 +17,7 @@ chapters assume no earlier programming experience.
    the docs site.
 4. Read the course chapters in order, starting with [Video Basics](01-‐-Video-Basics).
 
-If a term is new (motiongram, videogram, quantity of motion, pose estimation),
+If a term is new (motiongram, videogram, quantity of motion, landmark, `MgFigure`),
 [Concepts](https://fourms.github.io/MGT-python/concepts/#terms) on the docs
 site explains it in a few lines, and the
 [Gallery](https://fourms.github.io/MGT-python/gallery/) shows a picture of each.
@@ -31,39 +31,40 @@ The [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releas
 ## The course
 
 The chapters go from the basics to looking, then to measuring and segmenting, and end with the
-specialist formats. Later chapters assume the earlier ones. The
+specialist formats. Later chapters assume the earlier ones, and each chapter names its
+prerequisites. The
 [documentation site](https://fourms.github.io/MGT-python/) holds the concepts and a quick
 reference, and the wiki is the course.
 
 ### Basics
 
-- [Installation](00-‐-Installation): Setup instructions for all platforms
-- [Video Basics](01-‐-Video-Basics): Understanding video processing concepts
-- [Loading Videos](02-‐-Loading-and-showing-videos): How to load and display videos
-- [Preprocessing](03-‐-Preprocessing): Video preprocessing techniques
+- [00 Installation](00-‐-Installation): installing the toolbox and FFmpeg on Windows, macOS and Linux
+- [01 Video Basics](01-‐-Video-Basics): what a video file holds (frames, frame rate, compression) and how to record video for analysis
+- [02 Loading and showing videos](02-‐-Loading-and-showing-videos): opening a file as an `MgVideo`, playing it and reading its metadata
+- [03 Preprocessing](03-‐-Preprocessing): trimming, cropping, rotating and resampling before analysis
 
 ### Looking
 
-- [Video Analysis](04-‐-Video‐based-Processes): Pictures of motion: motiongrams, density and recency, silhouettes, chronophotography
-- [Filtering Effects](05-‐-The-Effects-of-Filtering): Understanding filter parameters
-- [Output Management](06-‐-Figures,-Images,-Lists): Working with results
-- [Function Chaining](07-‐-Chaining): Combining multiple operations
-- [File Naming](08-‐-Output-File-Names): Output file conventions
+- [04 Video-based Processes](04-‐-Video‐based-Processes): pictures of motion: motion videos, motiongrams, videograms, density and recency, silhouettes, chronophotography
+- [05 The Effects of Filtering](05-‐-The-Effects-of-Filtering): what the motion threshold keeps and removes
+- [06 Figures, Images, Lists](06-‐-Figures,-Images,-Lists): the result objects `MgFigure`, `MgImage` and `MgList`, and how to show, save and stack them
+- [07 Chaining](07-‐-Chaining): writing several analysis steps as one line
+- [08 Output File Names](08-‐-Output-File-Names): where results are written and what they are called
 
 ### Measuring and segmenting
 
-- [Audio Analysis](09-‐-Audio‐based-Processes): Audio processing functions
-- [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture): Skeletons from video, landmark trajectories, postures and body parts over time, motion-capture files
-- [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment): Motion tempo and its levels in a video; peak-picking; stroke and cycle segmentation; lead and lag between two streams
-- [Segmentation and Annotation](12-‐-Segmentation-and-Annotation): Turning a long recording into material a person can annotate
+- [09 Audio-based Processes](09-‐-Audio‐based-Processes): pictures and measures of the sound: waveform, spectrogram, tempo, beats, descriptors
+- [10 Pose and Motion Capture](10-‐-Pose-and-Motion-Capture): skeletons from video, landmark trajectories, postures and body parts over time, motion-capture files
+- [11 Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment): motion tempo and its levels in a video; peak-picking; stroke and cycle segmentation; lead and lag between two streams
+- [12 Segmentation and Annotation](12-‐-Segmentation-and-Annotation): turning a long recording into material a person can annotate
 
 ### Specialist toolkits and formats
 
-- [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit): Functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
-- [Working with ambiscape](14-‐-Working-with-ambiscape): Joint audio–video sessions: shared clock, device sync, 360-camera workflow
-- [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): Directional motion analysis of 360 video, audio-energy overlays, per-direction views
-- [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas): A wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series
-- [People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion): Counting who is performing in a concert video, and separating camera pans, zooms and cuts from the performers' motion
+- [13 Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit): functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
+- [14 Working with ambiscape](14-‐-Working-with-ambiscape): joint audio–video sessions: shared clock, device sync, 360-camera workflow
+- [15 360 Video: Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): directional motion analysis of 360 video, audio-energy overlays, per-direction views
+- [16 Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas): a wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series
+- [17 People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion): counting who is performing in a concert video, and separating camera pans, zooms and cuts from the performers' motion
 
 ## Backend
 

@@ -24,6 +24,8 @@ mv.show(key='motion')
 mv.show(key='history')
 ```
 
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) and [06 Figures, Images, Lists](06-‐-Figures,-Images,-Lists).
+
 ## Reference
 
 - [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/#method-chaining) on the documentation site

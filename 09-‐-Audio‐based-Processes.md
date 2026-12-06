@@ -4,6 +4,8 @@ spectrogram adds what the sound is made of—low rumble at the bottom, hiss and
 consonants at the top—so a drum hit and a spoken word, equally loud, look nothing
 alike. These methods draw sound so that it can be shown next to the motion.
 
+Prerequisites: [02 Loading and showing videos](02-‐-Loading-and-showing-videos) and [06 Figures, Images, Lists](06-‐-Figures,-Images,-Lists).
+
 Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio` (for audio-only files), and compute their features with librosa (McFee et al., 2015). All methods return an `MgFigure`, save a PNG alongside the source file, and accept a `title` argument for the figure heading.
 
 ```python
