@@ -9,6 +9,9 @@ accelerometer speed, audio envelopes), with no `MgVideo` or `MgAudio` object req
 
 ## Pulse in a video: motion tempo and levels
 
+`motiontempo()` gives one tempo for the motion in a video, and `motion_levels()` every
+periodicity in it. Both first remove a rhythm that the video file itself adds.
+
 ### The encoder's rhythm
 
 Frame differences of a compressed video carry a rhythm that is not motion. An encoder places a keyframe at a fixed interval, often every 12 frames, and the frame difference jumps there; a frame-rate conversion repeats a frame at a fixed interval, and the difference to a repeated frame is nearly zero. Both are periodic and lie where human tempo is looked for. In the raw quantity of motion of the bundled `dancer.avi` the strongest component is at 125 per minute, which is its keyframe every 12 frames at 25 frames a second, and in that of `pianist.avi` it is at 300 per minute, a near-repeated frame every sixth.
@@ -16,6 +19,8 @@ Frame differences of a compressed video carry a rhythm that is not motion. An en
 `motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates. It then estimates the tempo in windows of 12 s, because played and danced tempo moves by phrase and one spectrum over a whole recording smears a moving tempo, and it reports a tempo when half of the windows agree with their median to within 8%. Half, because a tempo that fluctuates with its phrases often has a third of its windows off the median, and a recording without a tempo stays below; for a recording of a minute or two, raise `min_share` when a false tempo costs more than a missed one:
 
 ```python
+import musicalgestures as mg
+mv = mg.MgVideo(mg.examples.pianist)
 mt = mv.motiontempo()
 mt.data['tempo_bpm']         # the median over the windows; NaN when there is no tempo
 mt.data['tempo_quartiles']   # its spread
