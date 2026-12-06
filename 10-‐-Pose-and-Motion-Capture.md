@@ -26,7 +26,7 @@ needs MediaPipe. `MgVideo.pose()` without MediaPipe falls back to the OpenPose `
 backend, which needs OpenCV 4; [Pose estimation](https://fourms.github.io/MGT-python/installation/#pose-estimation) on the documentation site says which
 backends run on which OpenCV.
 
-Which backend to choose is usually simple. MediaPipe is fast on plain CPU, tracks one person, and returns 33 landmarks with depth and visibility estimates. The OpenPose variants are slower but handle multiple people in frame.
+Which backend to choose is usually simple. MediaPipe (Lugaresi et al., 2019) is fast on plain CPU, tracks one person, and returns the 33 landmarks of BlazePose (Bazarevsky et al., 2020) with depth and visibility estimates. The OpenPose variants (Cao et al., 2021) are slower but handle multiple people in frame.
 
 ## Pose rendering (`MgVideo.pose()`)
 
@@ -135,7 +135,7 @@ For pose-derived quantity-of-motion metrics (`pose_qom()`, `body_scale()`, `norm
 
 ## Pose-derived signals (limb speed, impacts)
 
-Once you have landmark trajectories—from `extract_pose_landmarks()`, `MgVideo.pose()`'s saved CSV, or any other source such as OpenPose, YOLO-pose or motion capture—two numpy-only functions turn them into motion signals and events.
+Once you have landmark trajectories—from `extract_pose_landmarks()`, `MgVideo.pose()`'s saved CSV, or any other source such as OpenPose, YOLO-pose (Maji et al., 2022) or motion capture—two numpy-only functions turn them into motion signals and events.
 
 ### Limb speed
 
@@ -462,7 +462,11 @@ provisional values for 120 Hz hand data; tune them per dataset.
 
 ## References
 
+- Bazarevsky, V., Grishchenko, I., Raveendran, K., Zhu, T., Zhang, F., & Grundmann, M. (2020). BlazePose: On-device Real-time Body Pose tracking. *arXiv*. https://doi.org/10.48550/arXiv.2006.10204
 - Burger, B., & Toiviainen, P. (2013). MoCap Toolbox - A Matlab toolbox for computational analysis of movement data. *Proceedings of the Sound and Music Computing Conference*, 172–178. https://jyx.jyu.fi/dspace/handle/123456789/42837
-- Jensenius, A. R., Skogstad, S., Nymoen, K., Torresen, J., & Høvin, M. E. (2009). Reduced displays of multidimensional motion capture data sets of musical performance. *Proceedings of the Conference of the European Society for the Cognitive Sciences of Music*.
+- Cao, Z., Hidalgo, G., Simon, T., Wei, S.-E., & Sheikh, Y. (2021). OpenPose: Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 43(1), 172–186. https://doi.org/10.1109/TPAMI.2019.2929257
+- Jensenius, A. R., Skogstad, S., Nymoen, K., Godøy, R. I., Torresen, J., & Høvin, M. E. (2009). Reduced displays of multidimensional motion capture data sets of musical performance. *Proceedings of the Conference of the European Society for the Cognitive Sciences of Music*.
 - Jensenius, A. R., Wanderley, M. M., Godøy, R. I., & Leman, M. (2010). Musical gestures: Concepts and methods in research. In R. I. Godøy & M. Leman (Eds.), *Musical gestures: Sound, movement, and meaning* (pp. 12–35). Routledge. http://urn.nb.no/URN:NBN:no-62321
+- Lugaresi, C., Tang, J., Nash, H., McClanahan, C., Uboweja, E., Hays, M., Zhang, F., Chang, C.-L., Yong, M. G., Lee, J., Chang, W.-T., Hua, W., Georg, M., & Grundmann, M. (2019). MediaPipe: A Framework for Building Perception Pipelines. *arXiv*. https://doi.org/10.48550/arXiv.1906.08172
+- Maji, D., Nagori, S., Mathew, M., & Poddar, D. (2022). YOLO-Pose: Enhancing YOLO for Multi Person Pose Estimation Using Object Keypoint Similarity Loss. *arXiv*. https://doi.org/10.48550/arXiv.2204.06806
 - Wade, L., Needham, L., McGuigan, P., & Bilzon, J. (2022). Applications and limitations of current markerless motion capture methods for clinical gait biomechanics. *PeerJ*, 10, e12995. https://doi.org/10.7717/peerj.12995
