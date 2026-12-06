@@ -80,13 +80,13 @@ is a cut, and everything else is still. Two things follow:
    summarising quantity of motion, a motiongram or an envelope. Otherwise a pan can become
    the biggest "gesture" in a piece.
 2. **Counting per framing.** `performer_count(det, a, b, camera=cam)` changes the unit to a
-   *framing*, a still run of at least ten seconds. Each framing gets the 75th percentile of
+   *framing*, a still run of at least 10 s. Each framing gets the 75th percentile of
    its counts. The widest framing gives the estimate and the tightest gives the `low` value.
 
 On an IMV concert with a moving camera (14% of the time moving, 25 cuts) the framing rule
 was exact for a solo pianist, a guitar-and-bass duo and a five-piece band, where the plain
 percentile had counted the audience in the band's wide shot as two more performers. A
-seventeen-voice choir came out as seven, since singers occlude each other and no rule about
+17-voice choir came out as 7, since singers occlude each other and no rule about
 boxes fixes that. Report this limitation together with the number.
 
 ## Lecture halls

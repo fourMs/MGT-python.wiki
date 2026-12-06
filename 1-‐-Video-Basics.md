@@ -58,7 +58,7 @@ pose extractor returns, not a number typed into the script. Where a rate has to 
 down—in a filename, a notebook, a methods section—note where it came from too.
 
 A second problem is quieter. A file's header describes the file but does not guarantee the
-contents. A clip encoded at 25 frames a second from a source that only changed five times a second
+contents. A clip encoded at 25 frames a second from a source that only changed 5 times a second
 declares 25, contains the right number of frames for 25, and lasts exactly as long as 25 implies.
 Four fifths of its frames are repeats of the one before. Every check based on the header agrees
 with itself. Only decoding the frames and comparing them reveals the repeats, and that is cheap

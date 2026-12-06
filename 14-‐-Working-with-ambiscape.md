@@ -41,7 +41,7 @@ Times are naive local time on both sides, which is consistent as long as all dev
 
 ## Device synchronisation
 
-Device clocks are always slightly wrong (a real five-device session showed offsets of −5 s, +2 s, and 0 s). Measure the offset between two recordings of the same scene by envelope cross-correlation:
+Device clocks are always slightly wrong (a real session with 5 devices showed offsets of −5 s, +2 s, and 0 s). Measure the offset between two recordings of the same scene by envelope cross-correlation:
 
 ```python
 from musicalgestures._sync import align_recordings

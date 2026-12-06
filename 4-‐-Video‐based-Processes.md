@@ -301,8 +301,8 @@ wide as the number of places a window of that length can sit, so the narrowing o
 carries information and is not a frame.
 
 On a 100-minute 1920x1080 recording, decoding takes 2.2 s per 6000 frames and
-decoding *with* the vectors 2.7 s. A whole session thus takes about five minutes, against
-roughly twenty-four for the same views computed one at a time, and far more for
+decoding *with* the vectors 2.7 s. A whole session thus takes about 5 minutes, against
+roughly 24 for the same views computed one at a time, and far more for
 differencing the pixels. Resolution barely affects the agreement with frame differencing
 (r ≈ 0.73 at 320 wide, 0.81 at 1920). Higher frame rates help, and heavier compression does
 not hurt.

@@ -35,7 +35,7 @@ laughs = laughter_segments(y, sr=32000)       # where laughter probably is
 
 Two cautions.
 
-**Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level. On one recording that cost twenty-eight times the detected speech.
+**Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level. On one recording, speech detection found 28 times less speech in the averaged file than in the room channel.
 
 `laughter_segments` returns proposals, not findings, and its scores sit low. A threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
 
