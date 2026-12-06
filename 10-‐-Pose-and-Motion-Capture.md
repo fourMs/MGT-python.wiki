@@ -42,7 +42,7 @@ on the documentation site lists their parameters.
 - `pose()`: the skeleton video, from MediaPipe (one person, 33 landmarks) or OpenPose (several people), with optional motion trails (`marker_history`).
 - `pose_waterfall()`: the markers in `(x, time, y)` space, as continuous paths (`style='trajectories'`) or sampled skeletons, the pose counterpart to `silhouette_waterfall()`.
 - `pose_segments()`: a polar rose and circular statistics (mean angle, resultant length, range of motion) for each body segment, the bone between two joints.
-- `pose_center()` and `pose_distance()`: the pose centred on its global centroid, and each marker's cumulative distance, 2D ports of the MoCap Toolbox's `mccenter` and `mccumdist`.
+- `pose_center()` and `pose_distance()`: the pose centred on its global centroid, and each marker's cumulative distance, 2D ports of the MoCap Toolbox's `mccenter` and `mccumdist` (Burger & Toiviainen, 2013).
 
 ![Pose waterfall (trajectories)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_waterfall_trajectories.png)
 
@@ -336,7 +336,7 @@ the length, so smooth a pose anchor first.
 
 ## Mocapgrams from pose (`pose_mocapgram()`)
 
-A mocapgram is to motion capture what a motiongram is to video: one row per marker, time along,
+A mocapgram (Jensenius et al., 2009) is to motion capture what a motiongram is to video: one row per marker, time along,
 and the marker's place as colour. `pose_mocapgram()` makes one from pose keypoints, through
 micromotion's `mocapgram`: x, y and z as red, green and blue about each keypoint's own centre,
 so grey is a point at rest and a colour is a direction. A second variant suits a single camera,
@@ -368,7 +368,7 @@ reference's share of each mode, and the same analysis on a stretch where nobody 
 
 ## Action functions (`function_spans()`)
 
-The taxonomy of music-related body motion (Jensenius, Wanderley, Godøy and Leman 2010)
+The taxonomy of music-related body motion (Jensenius et al., 2010)
 has four functions, from the closest to the loosest link to the sound:
 
 - sound-producing: excitation (striking, bowing, blowing) and modification (fingering, a
@@ -422,7 +422,7 @@ These three live in [micromotion](https://github.com/fourMs/micromotion) and are
 
 ### Worked example: validating video pose against mocap
 
-When both a video and a synchronised motion-capture recording exist, the two can check each other. Extract a pose envelope from the video, compute the same envelope from the mocap markers, and correlate:
+When both a video and a synchronised motion-capture recording exist, the two can check each other. The applications and limits of markerless capture measured against marker-based systems are reviewed in Wade et al. (2022). Extract a pose envelope from the video, compute the same envelope from the mocap markers, and correlate:
 
 ```python
 from musicalgestures import (
@@ -453,9 +453,16 @@ print(f"video vs. mocap agreement: r={result['r']:.2f} over {result['n']} s")
 `mccumdist`. The numeric defaults of `limb_speed_from_landmarks()` and `impact_events()` are
 provisional values for 120 Hz hand data; tune them per dataset.
 
-## Reference
+## See also
 
 - [Pose Tracking](https://fourms.github.io/MGT-python/user-guide/pose-tracking/) on the documentation site: parameters and returns for everything in this chapter
 - [`_posetools` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posetools/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_posetools.py)
 - [`_postures` API reference](https://fourms.github.io/MGT-python/musicalgestures/_postures/): posture segmentation, key postures, template matching
 - [micromotion documentation](https://fourms.github.io/micromotion/): the reference for the mocap I/O functions
+
+## References
+
+- Burger, B., & Toiviainen, P. (2013). MoCap Toolbox - A Matlab toolbox for computational analysis of movement data. *Proceedings of the Sound and Music Computing Conference*, 172–178. https://jyx.jyu.fi/dspace/handle/123456789/42837
+- Jensenius, A. R., Skogstad, S., Nymoen, K., Torresen, J., & Høvin, M. E. (2009). Reduced displays of multidimensional motion capture data sets of musical performance. *Proceedings of the Conference of the European Society for the Cognitive Sciences of Music*.
+- Jensenius, A. R., Wanderley, M. M., Godøy, R. I., & Leman, M. (2010). Musical gestures: Concepts and methods in research. In R. I. Godøy & M. Leman (Eds.), *Musical gestures: Sound, movement, and meaning* (pp. 12–35). Routledge. http://urn.nb.no/URN:NBN:no-62321
+- Wade, L., Needham, L., McGuigan, P., & Bilzon, J. (2022). Applications and limitations of current markerless motion capture methods for clinical gait biomechanics. *PeerJ*, 10, e12995. https://doi.org/10.7717/peerj.12995
