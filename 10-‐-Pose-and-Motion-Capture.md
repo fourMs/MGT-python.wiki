@@ -185,16 +185,20 @@ Postures and trajectories over time, flat enough to read at a glance: four views
 pose pipeline behind one function.
 
 - **`view='strip'`**: postures at regular instants, each centred and scaled so two are
-  comparable even when the dancer stood at different distances. `trajectories='traces'`
+  comparable even when the dancer stood at different distances. `trajectories='temporal'`
   gives every landmark a fading history behind its own posture; `'spatial'` threads head,
-  pelvis and feet through the postures instead.
-- **`view='room'`**: skeletons where they actually stood, with the route drawn over them.
-  Worth reaching for only when the dancer travels; on a recording made on one spot the
-  skeletons pile up and `strip` is the view that reads.
+  pelvis and feet through the postures, and the two are often asked for together.
+- **`view='room'`**: skeletons where they actually stood, with the route drawn over them and
+  a dot where each drawn posture stands. The moments are chosen for spatial separation, as in
+  `multishot`, since evenly spaced ones land on top of each other. Worth reaching for only
+  when the dancer travels; on a recording made on one spot the skeletons pile up and `strip`
+  is the view that reads.
 - **`view='bands'`**: one row per body region carrying its joint angles, so a held
   posture is a flat band, which `posegram` cannot show, since it carries landmark
-  *speed* and a held limb has none. Frames the detector missed stay white: gaps are shown,
-  not interpolated.
+  *speed* and a held limb has none. Dark is folded and bright extended, and the rows read
+  down the body, head, torso, arms, hands, legs, in the order `posegram` uses, so the two can
+  be read row for row. Frames the detector missed stay white: gaps are shown, not
+  interpolated.
 
 - **`view='marey'`**: every posture as thin light lines with dots at the joints on black,
   at its true size and place, each moved `step` pixels to the right of the one before.
@@ -231,13 +235,53 @@ and on the strip's clock, so a phrase's notes and rests line up with the posture
 survive); pass your own `(times, levels)` to `pose_timeline` to draw another recording, such as
 an external microphone, in the same lane.
 
+Where `strip` picks a dozen postures and normalises each, `marey` draws them all and
+normalises none, so it shows the motion between the moments and keeps a step to the side as
+a step to the side.
+
+### Reading the trajectories on the strip
+
+The temporal traces are usually the ones you want. The fade is the information: a history
+at constant opacity says a limb was in several places without saying which it reached last.
+The traces also keep density local to each figure, so a busy passage reads as a busy figure
+rather than as a scribble across the whole strip, which is what a single line through a fast
+section becomes.
+
+The spatial lines follow averaged groups in room space. Head, pelvis and feet together carry
+what a body does vertically, and an average of several landmarks is steadier than any one. In
+the strip's body space the pelvis is the origin by construction, since the postures are
+centred on it, so following it there would draw a straight line whatever the dancer did.
+
+The spatial lines are smoothed harder than the traces, 45 frames against 9, because they
+carry carriage rather than gesture. That works where the body has a stable carriage:
+standing, walking, slow phrases. In floor work the head and pelvis swing through large arcs
+many times, and a filter wide enough to calm the lines there removes the arcs everywhere. Use
+the temporal traces for fast passages.
+
+The room route, `'path'`, is a schematic and is drawn as one: normalising the postures is
+what removed their translation, so the route cannot be to scale in that space.
+
+The skeletons are black rather than coloured by time, since a ramp across the strip repeats
+what the left-to-right order already says and costs contrast at the pale end. The only text
+is the time axis and its unit, `time (s)` with a time base and `time (frames)` without,
+because 175 is a different claim in each. Everything else belongs in the caption of whatever
+the figure goes into.
+
+### Limits of the timeline
+
+The timeline is downstream of the pose detector, which on a dance corpus finds a body in 99
+to 100% of frames, including a dark costume against a black curtain. What it loses is
+individual landmarks, the wrists most often, and a row that needs one is a gap wherever it is
+missing. It assumes a performer who moves: on a seated musician the postures are nearly
+identical, and the strip says little that a single frame would not.
+
 The `posegram` mentioned above is the timeline's complement: `MgVideo.posegram()` puts one landmark per row, ordered head to foot, coloured by that landmark's speed, so it answers what a motiongram answers for pixels: what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis instead, so it can be laid directly beside a motiongram. See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
 
 ### Quick example
 
 ```python
 video = mg.MgVideo('session.mp4')
-video.pose_timeline(view='strip', trajectories='traces')   # -> MgFigure
+video.pose_timeline(view='strip', trajectories='temporal') # -> MgFigure
 video.pose_timeline(view='bands')
 video.pose_timeline(view='marey', every=15, held=True)     # every posture, with the instrument
 video.posegram()                                           # landmark speed, head to foot
