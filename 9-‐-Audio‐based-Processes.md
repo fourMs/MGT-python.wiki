@@ -227,9 +227,9 @@ Descriptors can be overlaid on motion plots by passing `audio_descriptors=True` 
 mv.motionplots(audio_descriptors=True)
 ```
 
-## Sound together with movement
+## Sound and motion together
 
-When the audio and the movement come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare the sound with the motion directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They live on `MgVideo` because they need both tracks, and they are covered with example figures in [Video‐based Processes](4-‐-Video‐based-Processes).
+When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They live on `MgVideo` because they need both tracks; [Video-based Processes](4-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
 
 Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns an `MgAudio`).
 

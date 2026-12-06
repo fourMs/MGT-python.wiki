@@ -3,8 +3,6 @@ this toolbox the opened recording is an `MgVideo` object: you make it from a fil
 every analysis afterwards is a method on it, the way you would open a document once and
 then search, scroll and print from the same window.
 
-To work with video files in `musicalgestures`, use the `MgVideo` class. All the more advanced processing functions are methods of `MgVideo`.
-
 ## Loading
 
 ```python

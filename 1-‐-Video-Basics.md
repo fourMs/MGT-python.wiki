@@ -40,7 +40,7 @@ As this figure illustrates, a video file is just a series of matrices with numbe
 
 ![A video file is just a collection of numbers](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/digital-video.png)
 
-Each pixel is stored in a standard video file with a number between 0 and 255, where 0 means black and 255 means white. Color files have four planes, while greyscale images only need one plane.
+Each pixel is stored in a standard video file with a number between 0 and 255, where 0 means black and 255 means white. Colour files have four planes, while greyscale images only need one plane.
 
 
 ## The frame rate is a number in the file, not a fact about time
@@ -55,9 +55,6 @@ The scale of it is worth seeing once. On a 29.97 frames-per-second clip whose mo
 periodicity of 2.00 Hz, the rate taken from the file gives 2.00 Hz, 120 beats a minute. Told the clip
 is 25 frames a second, the same code returns 100 beats a minute; told 20, it returns 80; told 15,
 it returns 60. None of those is an error message and any of them could be a dancer's step rate.
-Two analysis scripts in one study did exactly this, holding the rate as a constant of 20 in one
-and 15 in the other against footage that was 25 throughout, and the mistake was invisible from the
-output because it was consistent.
 
 So when a function asks for a frame rate, hand it the file's: `mv.fps`, or the `fps` field the
 pose extractor returns, rather than a number typed into the script. Where a rate has to be written
@@ -72,8 +69,7 @@ cheap enough to be worth doing when a recording chain is unfamiliar. It matters 
 that measures change between frames, which is most of what this toolbox does: repeated frames read
 as stillness that was never there.
 
-MGT's own handling of the rate, including which functions accept one and a defect in six of them
-on non-integer rates, is set out under
+MGT's own handling of the rate, including which functions accept one, is set out under
 [the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it)
 in the documentation.
 
@@ -87,7 +83,7 @@ Even though a controlled environment may be the best choice from a purely scient
 
 -   Lighting: Avoid changing lights, as they will influence the final video. It may be worth recording with an infrared camera in dark locations or if the lights change rapidly (such as in a disco or club concert). Some consumer cameras have a "night mode" that serves the same purpose. Even though such recordings' visual results may be unsatisfactory, they can still work well for computer-based motion analysis.
 
--   Camera placement: Place the camera on a tripod, and avoid moving the camera while recording. Panning and zooming make it more challenging to analyze the content of the recordings later. If both overview images and close-ups are needed, using two (or more) cameras to capture different parts of the scene in question is better.
+-   Camera placement: Place the camera on a tripod, and avoid moving the camera while recording. Panning and zooming make it more challenging to analyse the content of the recordings later. If both overview images and close-ups are needed, using two (or more) cameras to capture different parts of the scene in question is better.
 
 -   Image quality: It is always best to record at the highest possible spatial (number of pixels), temporal (frames per second), and compression (format and ratio) settings the camera allows for. However, the most important thing is to find a balance between image quality, file size, and processing time.
 
