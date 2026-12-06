@@ -16,7 +16,7 @@ way to see what the toolbox does before installing it on your own computer.
 
 ## Installation
 
-1. Python: the toolbox needs Python 3.10 or newer. If you do not know where to start, install [Anaconda](https://www.anaconda.com/download), which gives you Python, Jupyter and many other useful libraries, or the installer from [python.org](https://www.python.org/downloads/).
+1. Python: the toolbox needs Python 3.10 or newer and is tested on 3.10 to 3.14. If you do not know where to start, install [Anaconda](https://www.anaconda.com/download), which gives you Python, Jupyter and many other useful libraries, or the installer from [python.org](https://www.python.org/downloads/).
 2. FFmpeg: the toolbox uses many functions from the multimedia library [FFmpeg](https://ffmpeg.org/download.html). See below for OS-specific install advice.
 3. The toolbox: open a terminal (Terminal on macOS, the Anaconda Prompt or PowerShell on Windows) and type `pip install musicalgestures`. This also pulls in the other Python libraries it needs (e.g. pandas, numpy, librosa).
 4. Check: start Python or IPython and type `import musicalgestures as mg`. If no error appears, the toolbox is installed.
