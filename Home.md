@@ -11,11 +11,11 @@ chapters assume no earlier programming experience.
 
 1. Try it in the browser, with nothing installed: the tutorial notebook
    [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb).
-2. Install it on Windows, macOS or Linux: [Installation](0-‐-Installation).
+2. Install it on Windows, macOS or Linux: [Installation](00-‐-Installation).
 3. Spend five minutes with the two example videos that come with the toolbox, a dancer
    and a pianist: the [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on
    the docs site.
-4. Read the course chapters in order, starting with [Video Basics](1-‐-Video-Basics).
+4. Read the course chapters in order, starting with [Video Basics](01-‐-Video-Basics).
 
 If a term is new (motiongram, videogram, quantity of motion, pose estimation),
 [Concepts](https://fourms.github.io/MGT-python/concepts/#terms) on the docs
@@ -37,22 +37,22 @@ reference, and the wiki is the course.
 
 ### Basics
 
-- [Installation](0-‐-Installation): Setup instructions for all platforms
-- [Video Basics](1-‐-Video-Basics): Understanding video processing concepts
-- [Loading Videos](2-‐-Loading-and-showing-videos): How to load and display videos
-- [Preprocessing](3-‐-Preprocessing): Video preprocessing techniques
+- [Installation](00-‐-Installation): Setup instructions for all platforms
+- [Video Basics](01-‐-Video-Basics): Understanding video processing concepts
+- [Loading Videos](02-‐-Loading-and-showing-videos): How to load and display videos
+- [Preprocessing](03-‐-Preprocessing): Video preprocessing techniques
 
 ### Looking
 
-- [Video Analysis](4-‐-Video‐based-Processes): Pictures of motion: motiongrams, density and recency, silhouettes, chronophotography
-- [Filtering Effects](5-‐-The-Effects-of-Filtering): Understanding filter parameters
-- [Output Management](6-‐-Figures,-Images,-Lists): Working with results
-- [Function Chaining](7-‐-Chaining): Combining multiple operations
-- [File Naming](8-‐-Output-File-Names): Output file conventions
+- [Video Analysis](04-‐-Video‐based-Processes): Pictures of motion: motiongrams, density and recency, silhouettes, chronophotography
+- [Filtering Effects](05-‐-The-Effects-of-Filtering): Understanding filter parameters
+- [Output Management](06-‐-Figures,-Images,-Lists): Working with results
+- [Function Chaining](07-‐-Chaining): Combining multiple operations
+- [File Naming](08-‐-Output-File-Names): Output file conventions
 
 ### Measuring and segmenting
 
-- [Audio Analysis](9-‐-Audio‐based-Processes): Audio processing functions
+- [Audio Analysis](09-‐-Audio‐based-Processes): Audio processing functions
 - [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture): Skeletons from video, landmark trajectories, postures and body parts over time, motion-capture files
 - [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment): Motion tempo and its levels in a video; peak-picking; stroke and cycle segmentation; lead and lag between two streams
 - [Segmentation and Annotation](12-‐-Segmentation-and-Annotation): Turning a long recording into material a person can annotate

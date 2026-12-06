@@ -225,7 +225,7 @@ postures and a strip 5,400 pixels wide. A strip wider than 32,000 pixels is refu
 `held=True` the axis of what the person holds, such as an instrument, is found in the drawn
 frames and drawn in a second colour. `segments` takes a ready-made `(frames, 4)` array of lines. The view needs pixel landmarks from a fixed camera, and it leaves out a posture the
 detector missed while keeping its place in time. The assumptions behind `held` are listed
-under Silhouette panels on [Video-based Processes](4-‐-Video‐based-Processes).
+under Silhouette panels on [Video-based Processes](04-‐-Video‐based-Processes).
 
 With `audio=True` the video's own sound is drawn under the strip, mirrored like a waveform
 and on the strip's clock, so a phrase's notes and rests line up with the postures above them.

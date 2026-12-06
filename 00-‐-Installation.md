@@ -10,4 +10,4 @@ The tutorial notebook also runs in the browser with nothing installed:
 [open it in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb).
 
 Check the installation by starting Python and typing `import musicalgestures as mg`; no error
-means the toolbox is installed. The course continues with [Video Basics](1-‐-Video-Basics).
+means the toolbox is installed. The course continues with [Video Basics](01-‐-Video-Basics).

@@ -193,7 +193,7 @@ chromassm  = audio.ssm(features='chromagram', cmap='magma', norm=2)
 spectrossm.show()
 ```
 
-SSMs can also be computed on visual features from `MgVideo`; see [Video‐based Processes](4-‐-Video‐based-Processes).
+SSMs can also be computed on visual features from `MgVideo`; see [Video‐based Processes](04-‐-Video‐based-Processes).
 
 ## Audio descriptors
 
@@ -229,7 +229,7 @@ mv.motionplots(audio_descriptors=True)
 
 ## Sound and motion together
 
-When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They are methods of `MgVideo` because they need both tracks. [Video-based Processes](4-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
+When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They are methods of `MgVideo` because they need both tracks. [Video-based Processes](04-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
 
 `MgVideo.sonomotiongram()` turns a motiongram back into sound and returns an `MgAudio`.
 

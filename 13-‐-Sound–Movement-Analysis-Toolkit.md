@@ -62,13 +62,13 @@ env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 
 ## Motiongram data (`_motionanalysis`)
 
-`motiongram_data(frames, orientation='vertical', frame_diff=True, normalize=True)` computes a motiongram as a plain numpy array from a stack of greyscale frames, and is implemented in MGT itself. `orientation='vertical'` collapses each frame to its per-row mean, giving image row against time, which suits an up-and-down path such as a mallet's approach and rebound. `orientation='horizontal'` collapses each frame to its per-column mean, giving image column against time for side-to-side motion. It is the numpy-level counterpart of the rendered motiongrams on [Video-based Processes](4-‐-Video‐based-Processes). Use it to get the motiongram as an array for further analysis, for example to feed `grid_qom()` or a peak-picker.
+`motiongram_data(frames, orientation='vertical', frame_diff=True, normalize=True)` computes a motiongram as a plain numpy array from a stack of greyscale frames, and is implemented in MGT itself. `orientation='vertical'` collapses each frame to its per-row mean, giving image row against time, which suits an up-and-down path such as a mallet's approach and rebound. `orientation='horizontal'` collapses each frame to its per-column mean, giving image column against time for side-to-side motion. It is the numpy-level counterpart of the rendered motiongrams on [Video-based Processes](04-‐-Video‐based-Processes). Use it to get the motiongram as an array for further analysis, for example to feed `grid_qom()` or a peak-picker.
 
 ![motiongram_data of dancer.avi building up over time, first with orientation='horizontal' (image column vs time), then the 'vertical' variant (image row vs time)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_orientation.gif)
 
 ## Audio feature extraction (`_audiofeatures`)
 
-The audio features for sound–movement analysis use only SciPy and are implemented in MGT itself. They are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](9-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment).
+The audio features for sound–movement analysis use only SciPy and are implemented in MGT itself. They are plain functions on a mono waveform (`y`, `sr`) with no dependency on librosa. They complement the librosa-based, figure-producing `MgAudio` methods on the [Audio Analysis](09-‐-Audio‐based-Processes) page with lightweight numeric outputs. All onset detectors use the canonical peak-picker `pick_peaks()`, described on [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment).
 
 ### Available functions
 

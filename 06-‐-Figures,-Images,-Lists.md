@@ -134,7 +134,7 @@ mv.audio.spectrogram(title='My Video - Spectrogram')
 
 Since every method returns its result object, calls such as
 `mv.motionvideo().history().show()` can be strung together into one line,
-described on [Chaining](7-‐-Chaining).
+described on [Chaining](07-‐-Chaining).
 
 ## Reference
 

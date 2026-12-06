@@ -88,7 +88,7 @@ mv.silhouette_waterfall(axes=False).show()   # clean render, no axes or labels
 
 *Silhouette waterfall: the silhouette profile cascading along a time axis in 3D.*
 
-The space-time pictures complement each other. `spacetime_volume()` shows the body moving through space over time, the waterfall shows spatial occupancy flowing over time, and the MHI compresses the recency of motion into one frame. `multishot()` segments differently, with its own note on [The Effects of Filtering](5-‐-The-Effects-of-Filtering).
+The space-time pictures complement each other. `spacetime_volume()` shows the body moving through space over time, the waterfall shows spatial occupancy flowing over time, and the MHI compresses the recency of motion into one frame. `multishot()` segments differently, with its own note on [The Effects of Filtering](05-‐-The-Effects-of-Filtering).
 
 ## Silhouette panels
 
@@ -367,7 +367,7 @@ them with `motionvectors()` needs only FFmpeg.
 ## See also
 
 - [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/) on the documentation site: every method with a snippet and what it returns
-- [The Effects of Filtering](5-‐-The-Effects-of-Filtering): what `threshold` and `filtertype` keep and discard
+- [The Effects of Filtering](05-‐-The-Effects-of-Filtering): what `threshold` and `filtertype` keep and discard
 
 ## References
 

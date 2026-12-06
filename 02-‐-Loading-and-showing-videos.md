@@ -11,7 +11,7 @@ import musicalgestures as mg
 mv = mg.MgVideo('/path/to/video.mp4')
 ```
 
-`MgVideo` accepts most common video formats, including MP4, AVI, MOV and MKV. The constructor also takes preprocessing arguments—trimming, cropping, rotation and more—which are the subject of the next chapter, [Preprocessing](3-‐-Preprocessing).
+`MgVideo` accepts most common video formats, including MP4, AVI, MOV and MKV. The constructor also takes preprocessing arguments—trimming, cropping, rotation and more—which are the subject of the next chapter, [Preprocessing](03-‐-Preprocessing).
 
 ## Showing
 
@@ -85,7 +85,7 @@ mv.color        # True for colour, False for grayscale
 
 `mv.length` is the frame count, not the duration in seconds. The summary's `duration` field is derived from `mv.length`. For time, read `mv.duration`.
 
-When an analysis asks for a frame rate, pass `mv.fps`, not a number typed into the script. [Video Basics](1-‐-Video-Basics) shows why a typed rate is dangerous. Which functions take a rate, and how to check a file's declared rate against its own contents, is set out under [the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it) on the docs site.
+When an analysis asks for a frame rate, pass `mv.fps`, not a number typed into the script. [Video Basics](01-‐-Video-Basics) shows why a typed rate is dangerous. Which functions take a rate, and how to check a file's declared rate against its own contents, is set out under [the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it) on the docs site.
 
 ## Reference
 

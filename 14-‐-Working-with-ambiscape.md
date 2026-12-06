@@ -120,7 +120,7 @@ The Belfort (Bruges) session of 2026-07-24 used five devices over 36.5 minutes: 
 
 - [ambiscape wiki: Working with MGT-python](https://github.com/fourMs/ambiscape/wiki/Working-with-MGT-python): the same integration from the audio side
 - [ambiscape wiki: Field Recording Protocol](https://github.com/fourMs/ambiscape/wiki/Field-Recording-Protocol): how to record so that the files can be aligned
-- [Video Analysis](4-‐-Video‐based-Processes): what to run on the flattened 360 video
+- [Video Analysis](04-‐-Video‐based-Processes): what to run on the flattened 360 video
 - [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): directional motion analysis and audio-energy overlays on the flattened video
 - The two lab papers behind the camera facts: Guo et al. (2024) on the video formats and Riaz et al. (2025) on the spatial audio tracks
 - The papers' recordings are published as a dataset, [10.5281/zenodo.21611765](https://doi.org/10.5281/zenodo.21611765), with one original file per camera and measured cross-device timing. The flattening code was validated against this corpus.
