@@ -39,7 +39,7 @@ The pianist comes out at 109 per minute with quartiles 105 to 112 (68% of its 22
 
 ### Several levels at once
 
-Music runs at several temporal levels at the same time, and that is a property of music, not a fault of the measurement. The hands subdivide the beat, beats group into bars and bars into phrases, and a passage may come round again after half a minute. `motiontempo()` reports one of these levels, the one strongest in most windows of the beat range. `motion_levels()` lists all of them, from tens of seconds down to eight per second, and promotes none to the tempo:
+Music runs at several temporal levels at the same time, and that is a property of music, not a fault of the measurement. Body motion to music can lock to more than one of them (Burger et al., 2018). The hands subdivide the beat, beats group into bars and bars into phrases, and a passage may come round again after half a minute. `motiontempo()` reports one of these levels, the one strongest in most windows of the beat range. `motion_levels()` lists all of them, from tens of seconds down to eight per second, and promotes none to the tempo:
 
 ```python
 levels = mv.motion_levels()          # compared with the recording's sound by default
@@ -63,7 +63,7 @@ A sharp burst of motion once per beat has components at two and three times the 
 
 #### How the levels are found
 
-From 20 per minute up (a period of 3 s or shorter) the signal is read in windows of 12 s, 4 s apart, as `motiontempo()` reads it. Each window's spectrum is taken relative to its own median within an octave to each side, its prominence, and a level is a peak of the prominence averaged over the windows. The null is a set of signals whose power spectrum is the signal's own, averaged over 24% to each side, with random amplitudes and phases: they keep the slope of the motion's spectrum and its broad bumps and lose its lines. A level's strength is its mean prominence over theirs at the same rate, and chance is the strength that 95% of them stay below at their strongest rate anywhere in the range, so that looking at every rate at once does not by itself produce levels. Presence is the share of windows in which the level stands above what 95% of null windows reach: near 1 for a steady level, near 0.05 for one that is not there. A level must beat chance and be present in at least 10% of the windows.
+From 20 per minute up (a period of 3 s or shorter) the signal is read in windows of 12 s, 4 s apart, as `motiontempo()` reads it, a Fourier tempogram (Müller, 2015). Each window's spectrum is taken relative to its own median within an octave to each side, its prominence, and a level is a peak of the prominence averaged over the windows. The null is a set of signals whose power spectrum is the signal's own, averaged over 24% to each side, with random amplitudes and phases: they keep the slope of the motion's spectrum and its broad bumps and lose its lines. A level's strength is its mean prominence over theirs at the same rate, and chance is the strength that 95% of them stay below at their strongest rate anywhere in the range, so that looking at every rate at once does not by itself produce levels. Presence is the share of windows in which the level stands above what 95% of null windows reach: near 1 for a steady level, near 0.05 for one that is not there. A level must beat chance and be present in at least 10% of the windows.
 
 Below 20 per minute a window holds too few cycles, and a level is a peak of the autocorrelation of the signal smoothed to 0.5 Hz, since a steady beat correlates with itself at every multiple of its period and those multiples are the beat again. Its strength is the correlation, and chance is what 95% of signals with the same smoothness and random phases reach, and at least 0.25. A passage that comes three times rarely beats chance on its own, so a slow lag that coincides with a slow level of the sound is listed too, marked as not significant.
 
@@ -141,8 +141,13 @@ C, mean_r = mg.envelope_agreement([env_cam1, env_cam2, env_cam3, env_cam4, env_c
 
 ![xcorr_lag: the motion envelope slides against the audio envelope while the correlation-vs-lag curve fills in; the peak marks the lag that aligns the two](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/alignment_xcorr.gif)
 
-## Reference
+## See also
 
 - [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the documentation site: the task-reference summary of these functions
 - [`_motiontempo`](https://fourms.github.io/MGT-python/musicalgestures/_motiontempo/) and [`_levels`](https://fourms.github.io/MGT-python/musicalgestures/_levels/): motion tempo and levels
 - [`_peaks`](https://fourms.github.io/MGT-python/musicalgestures/_peaks/), [`_pulse`](https://fourms.github.io/MGT-python/musicalgestures/_pulse/) and [`_alignment`](https://fourms.github.io/MGT-python/musicalgestures/_alignment/) API reference
+
+## References
+
+- Burger, B., London, J., Thompson, M. R., & Toiviainen, P. (2018). Synchronization to metrical levels in music depends on low-frequency spectral components and tempo. *Psychological Research*, 82(6), 1195–1211. https://doi.org/10.1007/s00426-017-0894-2
+- Müller, M. (2015). *Fundamentals of Music Processing*. Springer International Publishing. https://doi.org/10.1007/978-3-319-21945-5
