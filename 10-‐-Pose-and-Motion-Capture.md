@@ -5,11 +5,12 @@ capture measures the same thing with reflective markers and specialised cameras,
 more precisely. This page covers both: drawing skeletons and their trajectories, and
 reading the numbers behind them.
 
-Three sources of pose and motion-capture data feed the downstream signal analysis on the other Sound–Movement Analysis Toolkit pages: rendered skeleton video and plots via `MgVideo.pose()` and friends, markerless landmark trajectories via `_posetools`, and marker-based motion capture I/O via `_mocap`. The rendering methods return `MgVideo`, `MgFigure` or `MgImage` objects for visualisation. `_posetools` and `_mocap` hand back plain numpy trajectory arrays instead.
+Skeleton video and plots come from `MgVideo.pose()` and its relatives, plain numpy
+trajectories from `extract_pose_landmarks()`, and marker-based recordings from the mocap
+readers. The trajectories feed the measures in
+[Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit).
 
 One distinction runs through the whole chapter. What pose estimation returns is position: where each landmark sits in the image, frame by frame. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme; the [posture segmentation section](#segmenting-postures-_postures) below puts it to work.
-
----
 
 ## Installing a pose backend
 
@@ -19,32 +20,13 @@ The default pose backend (MediaPipe) is an optional dependency:
 pip install musicalgestures[pose]
 ```
 
-This pulls in `mediapipe>=0.10`. Without it, `MgVideo.pose()` still works—it falls back to the always-available OpenPose `body_25` backend (Caffe weights, ~200 MB, auto-downloaded on first use)—but the array-level `extract_pose_landmarks()` requires MediaPipe and raises `ImportError` if it is missing.
+This pulls in `mediapipe>=0.10`, which works with either of MediaPipe's API families and
+downloads its model (8–28 MB, by `model_complexity`) on first use. `extract_pose_landmarks()`
+needs MediaPipe. `MgVideo.pose()` without MediaPipe falls back to the OpenPose `body_25`
+backend, which needs OpenCV 4; [Pose estimation](https://fourms.github.io/MGT-python/installation/#pose-estimation) on the documentation site says which
+backends run on which OpenCV.
 
-> **Backend availability depends on your OpenCV.** The OpenPose backends
-> (`body_25`, `coco`, `mpi`) are Caffe models, and OpenCV removed its Caffe
-> importer in 5.0: on OpenCV 5 they cannot run at all, and `pose()` raises a
-> `MgDependencyError` saying so rather than failing deep in the run. MediaPipe
-> is unaffected: it carries its own weights and never touches `cv2.dnn`. If you
-> need the OpenPose skeletons, `pip install 'opencv-python<5'`. See
-> [Installation](0-‐-Installation).
->
-> **MediaPipe has two API families, and both are supported.** The legacy
-> Solutions API (`mp.solutions.pose.Pose`) is present in wheels up to roughly
-> `mediapipe==0.10.14`. The newer Tasks API (`PoseLandmarker`,
-> `mp.tasks.vision`) is the only option in newer `0.10.x` wheels, which dropped
-> `mp.solutions` entirely. `extract_pose_landmarks()` detects at runtime which
-> family is available and uses whichever is present, so it works across the
-> whole `mediapipe>=0.10` range without pinning a version.
-> `MgVideo.pose(model='mediapipe')` always uses the Tasks API. With the Tasks
-> API, the pose-landmarker model is a `.task` file (8–28 MB depending on
-> `model_complexity`: lite/full/heavy) downloaded on first use and cached in
-> `musicalgestures/models/`, shared by `MgVideo.pose()` and
-> `extract_pose_landmarks()` alike, with no repeat download.
-
-Which backend to choose is usually simple. MediaPipe is fast on plain CPU, tracks one person, and returns 33 landmarks with depth and visibility estimates. The OpenPose variants are slower but handle multiple people in frame. If MediaPipe is not installed and the default `model='mediapipe'` is requested, `pose()` prints a notice and transparently falls back to the OpenPose `body_25` backend.
-
----
+Which backend to choose is usually simple. MediaPipe is fast on plain CPU, tracks one person, and returns 33 landmarks with depth and visibility estimates. The OpenPose variants are slower but handle multiple people in frame.
 
 ## Pose rendering (`MgVideo.pose()`)
 
@@ -54,13 +36,13 @@ Which backend to choose is usually simple. MediaPipe is fast on plain CPU, track
 > at high confidence. Do not use landmark visibility to decide how much of a
 > body the camera can see; it does not answer that question.
 
-All pose-rendering methods are called on an `MgVideo` object and return a result you can display or chain into further methods (for the complete `MgVideo` method index see [Video Analysis](4-‐-Video‐based-Processes)).
+The rendering methods are called on an `MgVideo`; [Pose Tracking](https://fourms.github.io/MGT-python/user-guide/pose-tracking/)
+on the documentation site lists their parameters.
 
-- `pose()`: skeleton estimation; MediaPipe (default; fast on plain CPU, 33 landmarks) or OpenPose (multi-person); optional per-marker motion trails (`marker_history`) (returns `MgVideo`)
-- `pose_waterfall()`: 3D spatio-temporal waterfall of pose markers in `(x, time, y)` space; `style='trajectories'` (default, continuous per-marker paths), `'markers'`, `'skeleton'`, or `'both'` (markers/skeleton at sampled time slices); `axes=False` for a clean render, `crop=True` to tighten to the data and trim whitespace; a pose-based counterpart to `silhouette_waterfall()` (returns `MgFigure`)
-- `pose_segments()`: circular (polar rose) motion plots + circular statistics (mean angle, resultant length R, circular std, range of motion, mean angular speed) for each body segment (the bone between two joints); saves a stats CSV. Reuses cached pose keypoints from a prior `pose()` call, otherwise runs `pose()` first (returns `MgFigure`)
-- `pose_center()`: centre the pose data on its global centroid (a 2D port of the MoCap Toolbox `mccenter`) (returns `MgFigure`)
-- `pose_distance()`: per-marker cumulative distance travelled plus the average across markers (a 2D port of the MoCap Toolbox `mccumdist`) (returns `MgFigure`)
+- `pose()`: the skeleton video, from MediaPipe (one person, 33 landmarks) or OpenPose (several people), with optional motion trails (`marker_history`).
+- `pose_waterfall()`: the markers in `(x, time, y)` space, as continuous paths (`style='trajectories'`) or sampled skeletons, the pose counterpart to `silhouette_waterfall()`.
+- `pose_segments()`: a polar rose and circular statistics (mean angle, resultant length, range of motion) for each body segment, the bone between two joints.
+- `pose_center()` and `pose_distance()`: the pose centred on its global centroid, and each marker's cumulative distance, 2D ports of the MoCap Toolbox's `mccenter` and `mccumdist`.
 
 ![Pose waterfall (trajectories)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_waterfall_trajectories.png)
 
@@ -95,12 +77,9 @@ mv.pose(marker_history=10)                       # fading motion trail per marke
 mv.pose(data_format=['csv', 'c3d'])              # also write a .c3d mocap file
 ```
 
-The parameters worth knowing beyond `style`:
-
-- `model`: `'mediapipe'` (default, 33 landmarks with depth and visibility) or an OpenPose variant (`'body_25'`, `'coco'`, `'mpi'`).
-- `device`: `'cpu'` or `'gpu'`. For MediaPipe this selects the inference delegate, and GPU falls back to CPU automatically when unavailable. For OpenPose, GPU needs a CUDA-enabled OpenCV build.
-- `threshold`: normalised confidence below which a keypoint is discarded and substituted with `(0, 0)`. Defaults to `0.1`.
-- `save_average_pose` / `save_trajectories`: also render an average-pose image (markers coloured by normalised quantity of motion, labelled with dominant frequency) and a marker-trajectories image, each with a companion stats CSV. Both default to `True`.
+`model` picks the backend, `device='gpu'` the inference delegate (falling back to the CPU),
+and `threshold` the confidence below which a keypoint is discarded. An average-pose image and a
+marker-trajectories image, each with a stats CSV, are saved by default.
 
 Inference is the expensive part, and it only runs once. With `use_cache=True` (the default), a second `pose()` call with the same `model` and `threshold` reuses the already-computed keypoints, so trying a different `style`, `overlay` or `background` is near-instant:
 
@@ -109,11 +88,9 @@ mv.pose(style='markers')      # runs inference, caches keypoints
 mv.pose(style='skeleton')     # reuses cache: near-instant, no re-inference
 ```
 
----
-
 ## Landmark-trajectory extraction (`_posetools`)
 
-The array-level counterpart to the rendering-oriented `MgVideo.pose()` pipeline above: use this module for plain numpy trajectories to feed into QoM/alignment/event-detection, rather than a rendered skeleton video. `extract_pose_landmarks()` decodes the video through an FFmpeg raw-video pipe (optionally resampled and resized first), runs MediaPipe Pose per frame, and returns tidy numpy trajectories, with no video output involved.
+For numbers rather than a rendered video, `extract_pose_landmarks()` decodes the video through an FFmpeg raw-video pipe (optionally resampled and resized first), runs MediaPipe Pose per frame, and returns tidy numpy trajectories, with no video output involved.
 
 ```python
 from musicalgestures import extract_pose_landmarks
@@ -136,17 +113,15 @@ traj['names']            # the 33 MediaPipe landmark names, row order of the lan
 
 ![extract_pose_landmarks on dancer.avi: MediaPipe landmark dots overlaid on each frame (wrists highlighted), with the wrist-speed signal from limb_speed_from_landmarks growing below](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_landmarks.gif)
 
-**NaN/dropout semantics:** on any frame where MediaPipe does not detect a pose, the corresponding row of `traj['landmarks']` (and `traj['world']`, if requested) is filled with `NaN` across all 33 landmarks and 3 channels, rather than zeros or a dropped row. Every frame index still has a timestamp in `traj['time']`, so downstream signals stay aligned in time even across dropouts. The derived-signal helpers below are NaN-aware and propagate these gaps rather than silently treating them as valid zero-motion samples.
+A frame where MediaPipe finds no pose is a row of `NaN` in `traj['landmarks']` (and `traj['world']`), never zeros or a dropped row, so every frame keeps its timestamp in `traj['time']`. The derived-signal functions below carry these gaps through rather than reading them as stillness.
 
-**Detection-rate reporting:** with `verbose=True` (the default), each call prints a one-line summary, e.g.:
+With `verbose=True` (the default), each call prints a one-line summary:
 
 ```
 strike.mp4: 900 frames at 30 fps (640x360), pose detected in 97% of frames.
 ```
 
-`traj['detection_rate']` carries the same number for programmatic use, for example flagging low-quality takes before running further analysis.
-
-Only `extract_pose_landmarks()` needs MediaPipe, and it is imported lazily: importing `musicalgestures` and using the numpy-only derived-signal helpers below works even without MediaPipe installed.
+`traj['detection_rate']` holds the same number, for flagging poor takes before further analysis. Only `extract_pose_landmarks()` needs MediaPipe; the numpy-only functions below work without it.
 
 One small helper belongs here too. `midpoint(a, b)` is the element-wise midpoint of two landmark trajectories, typically the shoulder midpoint (landmarks 11/12) as an upper-torso proxy point. NaNs propagate: the midpoint is NaN wherever either input is NaN.
 
@@ -203,8 +178,6 @@ impacts['accel']       # the full merged acceleration-magnitude signal, for plot
 ```
 
 Each candidate point (e.g. the two wrist landmarks) is double-differentiated to acceleration by central differences, merged by element-wise maximum across points, and peak-picked with a relative threshold (`rel_thresh` × the signal's max) and a minimum inter-impact interval (`min_interval_s`). Double-differentiation is noisy and also responds to the backswing—not only the collision—so treat the results as *candidate* impacts and validate against another modality where possible, for example audio onsets or the mocap comparison below. For whole-image visual impact detection from video with no landmarks at all, use `MgVideo.impacts()` instead.
-
----
 
 ## Pose timeline (`MgVideo.pose_timeline()`)
 
@@ -292,8 +265,8 @@ that does not exist is an error rather than a missing line.
 ## The tip of an instrument (`track_rod_tip()`)
 
 A pose model finds the hand that holds a bow, a stick or a trombone slide, not the thing
-itself, and the hand keypoint jitters. On a trombone recording the jitter within one held
-note was about the distance between two slide positions. `track_rod_tip()` finds the far
+itself, and the hand keypoint jitters, by as much as the distance between two slide
+positions within one held note. `track_rod_tip()` finds the far
 end of a thin rigid part in the pixels instead, in three steps:
 
 1. a rolling median of frames sampled around each frame removes the static scene (a
@@ -365,7 +338,7 @@ has four functions, from the closest to the loosest link to the sound:
 The categories overlap, and a function is an interpretation. The toolbox turns per-frame
 labels into spans and shares (`function_spans`, `function_summary`); the rules that decide
 the labels from the sound and the motion depend on the instrument and are written, with
-their limits, by the analysis that uses them. `takecompare` has rules for the trombone.
+their limits, by the analysis that uses them.
 
 ## Segmenting postures (`_postures`)
 
@@ -399,9 +372,9 @@ Each `Posture` carries `start`, `end`, `duration`, a body-normalised `configurat
 
 These three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported here, so their signatures and return values are documented once, at <https://fourms.github.io/micromotion/>. New code should import from `micromotion` directly.
 
-- `read_qtm_tsv()`: robust reader for Qualisys Track Manager (QTM) TSV exports: locates the `MARKER_NAMES` header, autodetects the numeric data block, converts exact-zero XYZ gap-fills to `NaN`, falls back from UTF-8 to latin-1. Returns `(marker_names, data, fs)` with `data` of shape `(T, M, 3)`.
-- `compare_modality_envelopes()`: resample two precomputed motion envelopes onto a common one-second grid and correlate them, for example to validate a video-pose QoM envelope against a mocap QoM envelope. Returns `{"r", "n"}`.
-- `dominant_frequency()`: dominant Welch spectral peak of a signal within a band, for example a body-part speed or vertical-position signal. This one is not re-exported at the top level, because it would shadow `musicalgestures.dominant_frequency` from `_analysis`, which takes a different signature. Call it as `musicalgestures._mocap.dominant_frequency(...)` or from `micromotion.mocap`.
+- `read_qtm_tsv()` reads a Qualisys Track Manager TSV export as `(marker_names, data, fs)`, with gap-fill zeros as `NaN`.
+- `compare_modality_envelopes()` correlates two motion envelopes on a one-second grid, for example video pose against mocap.
+- `dominant_frequency()` gives the dominant spectral peak in a band. It is not re-exported at the top level, where `musicalgestures.dominant_frequency` is a different function; call it from `micromotion.mocap`.
 
 ### Worked example: validating video pose against mocap
 
@@ -432,14 +405,13 @@ print(f"video vs. mocap agreement: r={result['r']:.2f} over {result['n']} s")
 
 ## Provenance
 
-The pose-rendering `MgVideo` methods (`pose()`, `pose_waterfall()`, `pose_segments()`) are core toolbox features, not tied to a specific study; `pose_center()` and `pose_distance()` are 2D ports of the MoCap Toolbox's `mccenter`/`mccumdist`.
-
-The mocap I/O and `_posetools` come from the *still standing* and Westney-comparisons studies (Jensenius). `read_qtm_tsv()` is a single robust QTM loader for the formats those studies used, and `compare_modality_envelopes()` is the MediaPipe-versus-mocap validation from the *still standing* study; both live in micromotion. `_posetools` covers the studies' landmark extraction plus the cymbal-comparison study's markerless striking-wrist speed and kinematic impact detection. That last pair follows the paper's method description, and its numeric defaults are that study's provisional values for 120 Hz mocap hand data, to be tuned per dataset.
+`pose_center()` and `pose_distance()` are 2D ports of the MoCap Toolbox's `mccenter` and
+`mccumdist`. The numeric defaults of `limb_speed_from_landmarks()` and `impact_events()` are
+provisional values for 120 Hz hand data; tune them per dataset.
 
 ## Reference
 
-- [Pose Tracking](https://fourms.github.io/MGT-python/user-guide/pose-tracking/) on the docs site: the task-oriented summary of this chapter
+- [Pose Tracking](https://fourms.github.io/MGT-python/user-guide/pose-tracking/) on the documentation site: parameters and returns for everything in this chapter
 - [`_posetools` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posetools/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_posetools.py)
 - [`_postures` API reference](https://fourms.github.io/MGT-python/musicalgestures/_postures/): posture segmentation, key postures, template matching
 - [micromotion documentation](https://fourms.github.io/micromotion/): the reference for the mocap I/O functions
-- [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/) on the docs site: full `MgVideo` reference, including `pose()` and related rendering methods
