@@ -25,7 +25,7 @@ Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerome
 - `pose_qom()`: `group_qom()` tuned for 2-D MediaPipe pose landmarks in px/s, with a band that avoids landmark jitter. For extracting the landmarks themselves see [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
 - `body_scale()`: median torso length, the shoulder-to-hip midpoint distance, as a body-size scale for framing-invariant comparisons.
 - `normalized_qom()`: pose QoM divided by `body_scale()`, in body-lengths per second, so it is invariant to camera framing and zoom.
-- `grid_qom()`: spatial-grid QoM from a stack of grayscale frames: thresholded inter-frame difference averaged per grid cell. Returns per-cell time series plus a mean-motion heatmap, for audience-region motion mapping.
+- `grid_qom()`: spatial-grid QoM from a stack of greyscale frames: thresholded inter-frame difference averaged per grid cell. Returns per-cell time series plus a mean-motion heatmap, for audience-region motion mapping.
 - `envelope()`: Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion and audio envelopes on a common scale.
 - `bin_series()`: mean of consecutive, non-overlapping bins, for example a per-second QoM envelope from a per-frame speed series.
 
@@ -65,7 +65,7 @@ env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 
 ## Motiongram data (`_motionanalysis`)
 
-`motiongram_data(frames, orientation='vertical', frame_diff=True, normalize=True)` computes a motiongram as a plain numpy array from a stack of grayscale frames, and is implemented in MGT itself. `orientation='vertical'` collapses each frame to its per-row mean, giving image row against time, which suits an up-and-down path such as a mallet's approach and rebound. `orientation='horizontal'` collapses each frame to its per-column mean instead, giving image column against time for side-to-side motion. It is the numpy-level counterpart of the rendered motiongrams on [Video-based Processes](4-‐-Video‐based-Processes). Use it when you want the motiongram as data rather than as an image, for example to feed `grid_qom()` or a peak-picker.
+`motiongram_data(frames, orientation='vertical', frame_diff=True, normalize=True)` computes a motiongram as a plain numpy array from a stack of greyscale frames, and is implemented in MGT itself. `orientation='vertical'` collapses each frame to its per-row mean, giving image row against time, which suits an up-and-down path such as a mallet's approach and rebound. `orientation='horizontal'` collapses each frame to its per-column mean instead, giving image column against time for side-to-side motion. It is the numpy-level counterpart of the rendered motiongrams on [Video-based Processes](4-‐-Video‐based-Processes). Use it when you want the motiongram as data rather than as an image, for example to feed `grid_qom()` or a peak-picker.
 
 ![motiongram_data of dancer.avi building up over time, first with orientation='horizontal' (image column vs time), then the 'vertical' variant (image row vs time)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_orientation.gif)
 

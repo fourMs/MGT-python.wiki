@@ -4,7 +4,7 @@ cropping and trimming you would do to a photograph before framing it, applied on
 the video is loaded, so that every analysis afterwards sees only the material that
 matters.
 
-All preprocessing is applied at load time via `MgVideo` constructor arguments. Steps execute in this order: trim → skip → fix → rotate → contrast/brightness → crop → grayscale.
+All preprocessing is applied at load time via `MgVideo` constructor arguments. Steps execute in this order: trim → skip → fix → rotate → contrast/brightness → crop → greyscale.
 
 ```python
 import musicalgestures as mg
@@ -23,7 +23,7 @@ mv = mg.MgVideo('/path/to/video.avi', starttime=5, endtime=15, skip=3,
 | `rotate` | `0` | Rotation angle in degrees |
 | `contrast`, `brightness` | `0`, `0` | Percentage adjustment, −100 to 100 |
 | `crop` | `'None'` | `'auto'` (motion-based) or `'manual'` (draw rectangle) |
-| `color` | `True` | `False` for grayscale mode |
+| `color` | `True` | `False` for greyscale mode |
 | `keep_all` | `False` | Keep intermediate files from each step |
 
 A few of these deserve a closer look.
@@ -57,9 +57,9 @@ Both are percentages in the range −100 to 100, and 0 leaves the video unchange
 
 `crop='auto'` detects the region of motion and crops to it, which is often all you need. `crop='manual'` opens a window where you draw the crop rectangle yourself, then press `c` to confirm or `r` to reset and draw again.
 
-### Grayscale
+### Greyscale
 
-`color=False` converts the video to grayscale and keeps all subsequent processes in grayscale mode, which can reduce processing time.
+`color=False` converts the video to greyscale and keeps all subsequent processes in greyscale mode, which can reduce processing time.
 
 ### Keeping intermediate files
 

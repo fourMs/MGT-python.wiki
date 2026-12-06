@@ -41,7 +41,7 @@ t_epoch = mgf.absolute_times()          # epoch seconds per sample
 
 Times are naive local time on both sides, which is consistent as long as all devices lived in one timezone.
 
-## Device synchronization
+## Device synchronisation
 
 Device clocks are always slightly wrong (a real five-device session showed offsets of −5 s, +2 s, and 0 s). Measure the offset between two recordings of the same scene by envelope cross-correlation:
 
