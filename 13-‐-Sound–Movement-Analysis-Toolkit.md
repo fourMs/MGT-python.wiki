@@ -17,7 +17,7 @@ signatures, defaults and return values are documented once, at <https://fourms.g
 
 ## Quantity of motion (`micromotion.qom`, re-exported as `musicalgestures._qom`)
 
-Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerometer data. The default band is `micromotion.BAND` (0.2–5 Hz).
+Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerometer data. The default band is `micromotion.BAND` (0.2–5 Hz). The video-based quantity of motion of the EyesWeb library is described in Camurri et al. (2004); micromotion measured with motion capture in people standing still is studied in Jensenius et al. (2014), Jensenius et al. (2017) and González Sánchez et al. (2018).
 
 - `band_limited_qom()`: band-limited QoM from a position trajectory: band-pass filter, then per-frame speed. Switches to a decimate-and-SOS regime for very low bands, such as 0.1–0.5 Hz postural sway, where a direct high-order band-pass is fragile. Returns `(speed, fs_out)`.
 - `accel_to_speed()`: integrated speed from a 3-axis accelerometer, high-pass, integrate, then high-pass again to kill drift.
@@ -46,7 +46,7 @@ What that costs, measured on a standstill competition with 56 entrants ranked on
 
 Any of `accel_to_speed()`, `band_limited_qom()`, subtracting the mean, or working in the velocity domain avoids this, and none of them is more work than taking an average. Where the units of a file are unknown, `micromotion.identify_acceleration_unit()` reads them off the same gravity constant.
 
-Two checks apply beyond accelerometers. A sensor's constant offset survives every average, so check that a score's range is physically possible before asking whether it is interesting. And a measure that separates devices better than it separates people measures the devices.
+Two checks apply beyond accelerometers. A sensor's constant offset survives every average, so check that a score's range is physically possible before asking whether it is interesting. And a measure that separates devices better than it separates people measures the devices. Riaz et al. (2023) compare inertial sensors on the same micromotion.
 
 ### Quick example
 
@@ -82,6 +82,8 @@ Scipy-only audio feature extraction for sound–movement analysis, and the one t
 - `t60_backward_decay(y, sr, window=0.02, spans=((-5, -35), (-5, -25)), rerise_db=6.0)`: T60-style reverberation time by an ISO-3382-inspired level-span regression on the RMS envelope, with no Schroeder backward integration. Returns `(t60, span)`.
 - `attack_spectral_centroid(y, sr, attack=0.12, nperseg=2048, hop=512, window=0.02)`: energy-weighted mean spectral centroid over the first `attack` seconds after the RMS-envelope peak, which discriminates strike placement and damping.
 
+The numeric defaults of `rms_envelope()`, `energy_onsets()`, `t60_backward_decay()` and `attack_spectral_centroid()` are provisional, to be tuned per dataset.
+
 ### Quick example
 
 ```python
@@ -101,10 +103,10 @@ Posturography (sway) and physiology features on plain arrays, a centre-of-pressu
 
 ### Posturography (`micromotion.balance`)
 
-Three families of measures on a 2-D sway path, or a 1-D projection of one:
+Three families of measures on a 2-D sway path, or a 1-D projection of one. The SDA, DFA and sample-entropy implementations are checked against synthetic signals with known answers in the test suite.
 
-- Sway amount and geometry: `cop_sway_metrics()` computes path length and rate, 95% confidence-ellipse area, ML/AP ranges, SDs and their ratios, and mean sway frequency per axis. `confidence_ellipse_area()` and `convex_hull_area()` give standalone area measures.
-- Control dynamics and complexity: `stabilogram_diffusion()` is the Collins-De Luca SDA, returning short- and long-term Hurst exponents plus a crossover time. `dfa()` is the detrended-fluctuation-analysis exponent, `sample_entropy()` measures regularity and predictability, `spectral_edges()` gives the median and 95% spectral-edge frequency, `sway_texture()` gives frozen fraction and burst rate, and `principal_axis_projection()` is the 1-D PCA reduction that feeds the rest.
+- Sway amount and geometry: `cop_sway_metrics()` computes path length and rate, 95% confidence-ellipse area, ML/AP ranges, SDs and their ratios, and mean sway frequency per axis, the time-domain measures reviewed by Prieto et al. (1993). `confidence_ellipse_area()` and `convex_hull_area()` give standalone area measures.
+- Control dynamics and complexity: `stabilogram_diffusion()` is the Collins-De Luca SDA, returning short- and long-term Hurst exponents plus a crossover time. `dfa()` is the detrended-fluctuation-analysis exponent (applied to head sway in standstill by González Sánchez et al., 2020), `sample_entropy()` measures regularity and predictability, `spectral_edges()` gives the median and 95% spectral-edge frequency, `sway_texture()` gives frozen fraction and burst rate, and `principal_axis_projection()` is the 1-D PCA reduction that feeds the rest.
 - Direction and extent: `sway_orientation()` gives the principal sway-axis angle and anisotropy, `axial_rayleigh()` is a Rayleigh test for a shared preferred sway axis across sessions, and `spatial_extent()` gives dispersion radius, confidence-ellipsoid volume and drift ratio.
 
 ![cop_sway_metrics on a synthetic centre-of-pressure path: the sway trajectory draws itself, then the 95% confidence ellipse, principal sway axis and summary metrics appear](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/posturography.gif)
@@ -133,13 +135,18 @@ fractions = mg.spectral_band_fractions(
     chest_qom, fs=25.0, bands={"cardiac": (0.9, 1.3), "resp": (0.12, 0.5)})
 ```
 
-## Reference
-
-The numeric defaults of `rms_envelope()`, `energy_onsets()`, `t60_backward_decay()` and
-`attack_spectral_centroid()` are provisional, to be tuned per dataset. The SDA, DFA and
-sample-entropy implementations are checked against synthetic signals with known answers in the
-test suite.
+## See also
 
 - [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the documentation site: the task-reference summary of these functions
 - [micromotion documentation](https://fourms.github.io/micromotion/) · [wiki](https://github.com/fourMs/micromotion/wiki): the reference for the QoM, posturography and physiology functions
 - [`_audiofeatures`](https://fourms.github.io/MGT-python/musicalgestures/_audiofeatures/) and [`_motionanalysis`](https://fourms.github.io/MGT-python/musicalgestures/_motionanalysis/) API reference
+
+## References
+
+- Camurri, A., Mazzarino, B., & Volpe, G. (2004). Analysis of Expressive Gesture: The EyesWeb Expressive Gesture Processing Library. In *Gesture-based Communication in Human-Computer Interaction, LNAI 2915* (pp. 460–467). Berlin Heidelberg: Springer-Verlag. http://link.springer.com/chapter/10.1007/978-3-540-24598-8_42
+- González Sánchez, V., Zelechowska, A., & Jensenius, A. R. (2018). Correspondences Between Music and Involuntary Human Micromotion During Standstill. *Frontiers in Psychology*, 9(1382). https://doi.org/10.3389/fpsyg.2018.01382
+- González Sánchez, V., Żelechowska, A., & Jensenius, A. R. (2020). Analysis of the Movement-Inducing Effects of Music through the Fractality of Head Sway during Standstill. *Journal of Motor Behavior*, 52(6), 734–749. https://doi.org/10.1080/00222895.2019.1689909
+- Jensenius, A. R., Bjerkestrand, K. A. V., & Johnson, V. (2014). How still is still? Exploring human standstill for artistic applications. *International Journal of Arts and Technology*, 7(2/3), 207–222. https://doi.org/10.1504/IJART.2014.060943
+- Jensenius, A. R., Zelechowska, A., & Gonzalez-Sanchez, V. E. (2017). The Musical Influence on People's Micromotion when Standing Still in Groups. *Proceedings of the Sound and Music Computing Conference*, 195–200. http://urn.nb.no/URN:NBN:no-58796
+- Prieto, T. E., Myklebust, J. B., & Myklebust, B. M. (1993). Characterization and modeling of postural steadiness in the elderly: a review. *IEEE Transactions on Rehabilitation Engineering*, 1(1), 26–34. https://doi.org/10.1109/86.242405
+- Riaz, M., Upham, F., Burnim, K., Bishop, L., & Jensenius, A. R. (2023). Comparing inertial motion sensors for capturing human micromotion. *Proceedings of the sound and music computing conference 2023*. https://doi.org/10.5281/zenodo.8316051
