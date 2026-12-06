@@ -50,7 +50,7 @@ phrases = segment_actions(qom, fps, threshold=0.15, min_duration=3.0,
 h = Hierarchy(levels={'motion': phrases, 'speech': speech, 'laughter': laughs})
 ```
 
-`range_percentiles=(50., 99.)` measures the range from the median up rather than from the 1st percentile. The threshold is a fraction of *motion above rest*, so the bottom of the range has to be rest, and the quietest one per cent usually is not, because sensor noise and anything moving in shot put a floor under everything.
+`range_percentiles=(50., 99.)` measures the range from the median up rather than from the 1st percentile. The threshold is a fraction of *motion above rest*, so the bottom of the range has to be rest, and the quietest 1% usually is not, because sensor noise and anything moving in shot put a floor under everything.
 
 ## 4. Export for a person
 

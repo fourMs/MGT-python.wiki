@@ -18,7 +18,7 @@ chapters assume no earlier programming experience.
 4. Read the course chapters in order, starting with [Video Basics](1-‐-Video-Basics).
 
 If a term is new (motiongram, videogram, quantity of motion, pose estimation),
-[Concepts](https://fourms.github.io/MGT-python/concepts/#words-you-will-meet) on the docs
+[Concepts](https://fourms.github.io/MGT-python/concepts/#terms) on the docs
 site explains it in a few lines, and the
 [Gallery](https://fourms.github.io/MGT-python/gallery/) shows a picture of each.
 
@@ -101,4 +101,4 @@ The design of the toolbox is described in Laczkó and Jensenius (2021):
 
 ## Reuse and boundaries
 
-The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
+The documentation site lists the parts of this toolbox that work on their own, under [Reusable parts](https://fourms.github.io/MGT-python/#reusable-parts), and states [what the toolbox does not do](https://fourms.github.io/MGT-python/#what-it-does-not-do), with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
