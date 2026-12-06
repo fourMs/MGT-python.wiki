@@ -123,7 +123,7 @@ player_page('page/index.html', [dict(
 ### A coherent display
 
 `coherent_figure()` stacks the views a musician wants to read together on one time axis: a
-constant-Q pitch view over the instrument's range with the pitch line and the written notes as
+constant-Q (Brown, 1991) pitch view over the instrument's range with the pitch line and the written notes as
 boxes (a slip is a line outside its box), intonation per note with the ±20 cent band, tempo
 relative to another recording from their alignment (`relative_tempo()`, which returns nothing
 for two recordings that are not the same music), loudness relative to the recording's own
@@ -207,6 +207,10 @@ normalisation recovers.
 - **A self-similarity matrix you have not tested.** `structure_map` always produces a plausible picture; check it against something you already know before believing it. Its docstring carries the numbers from when it did not work.
 - **An offset between two rooms that hear each other.** That is a clock offset *plus* a network latency, and the two separate: the correlation has two peaks, whose midpoint is the offset and whose separation is the round trip.
 
-## Reference
+## See also
 
 The functions of this chapter are in the [API reference](https://fourms.github.io/MGT-python/MODULES/) under `_tracks`, `_voice`, `_laughter`, `_actions`, `_hierarchy`, `_annotate`, `_views`, `_zoomview`, `_playerpage`, `_coherent` and `_trim`.
+
+## References
+
+- Brown, J. C. (1991). Calculation of a constant Q spectral transform. *The Journal of the Acoustical Society of America*, 89(1), 425–434. https://doi.org/10.1121/1.400476

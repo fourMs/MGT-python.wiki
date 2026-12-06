@@ -88,7 +88,7 @@ Three algorithms are available via `chroma_type`:
 
 | `chroma_type` | Algorithm | Best for |
 |---|---|---|
-| `'cqt'` (default) | Constant-Q Transform | Music with low-frequency content |
+| `'cqt'` (default) | Constant-Q Transform (Brown, 1991) | Music with low-frequency content |
 | `'stft'` | Short-Time Fourier Transform | Fast computation |
 | `'cens'` | Chroma Energy Normalised Statistics | Robustness to timbre and dynamics |
 
@@ -239,6 +239,7 @@ Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns 
 
 ## References
 
+- Brown, J. C. (1991). Calculation of a constant Q spectral transform. *The Journal of the Acoustical Society of America*, 89(1), 425–434. https://doi.org/10.1121/1.400476
 - Fitzgerald, D. (2010). Harmonic/Percussive Separation Using Median Filtering. *Proceedings of the International Conference on Digital Audio Effects*, 7.
 - Foote, J. T., & Cooper, M. L. (2003). Media segmentation using self-similarity decomposition. *Proceedings of SPIE*, 5021, 167–175. http://www.fxpal.com/publications/FXPAL-PR-03-186.pdf
 - McFee, B., Raffel, C., Liang, D., Ellis, D., McVicar, M., Battenberg, E., & Nieto, O. (2015). librosa: Audio and Music Signal Analysis in Python. *Proceedings of the International Python in Science Conference*, 18–24. https://doi.org/10.25080/Majora-7b98e3ed-003
