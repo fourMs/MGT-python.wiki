@@ -178,6 +178,10 @@ the better mask where figure and ground are close in brightness. It masks only w
 detector finds. A small dark figure against a dark background is often not detected
 at all, and the segmenter then falls back to the plate and says so.
 
+![Multishot of the bundled dancer example, frames chosen by spatial separation](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_multishot.png)
+
+![Multishot of the bundled dancer example, evenly sampled](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/stroboscope.png)
+
 ## See also
 
 - [`_filter`](https://fourms.github.io/MGT-python/musicalgestures/_filter/) and [`_motionvideo`](https://fourms.github.io/MGT-python/musicalgestures/_motionvideo/) on the documentation site: exact filter semantics and defaults

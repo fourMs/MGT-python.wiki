@@ -75,6 +75,8 @@ Two numbers elsewhere are not levels. `beat_statistics(source='motion')` reports
 
 `_pulse` builds on `pick_peaks()` to segment a stream of stroke onsets into rhythmic cycles and fit an accelerando model. It suits any cyclic, accelerating onset sequence, such as a ritual drum pattern of double strokes that speeds up.
 
+![Strokes, cycle intervals and a fitted accelerando](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pulse_accelerando.png)
+
 ### Available functions
 
 - `pick_peaks(x, fs=1.0, smooth=3, rel_threshold=0.5, min_interval=0.3, rel_prominence=0.2, threshold=None, prominence=None)`: an adaptive peak-picker with optional moving-average smoothing, a relative/absolute amplitude threshold, a minimum inter-peak interval, and an optional prominence gate. Returns integer sample indices.

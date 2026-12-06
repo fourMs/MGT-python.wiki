@@ -81,6 +81,12 @@ zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h,
 
 `zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. The picture shows a notice when the zoom goes past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock. `video=` takes named (rows, time) arrays, such as a videogram and a motiongram, with a switch when there is more than one. `player=` puts the recording itself above the strips, referenced by relative name so the page still needs no server. Click the timeline to seek, and a playhead crosses all the bands. For any single video, `MgVideo.zoompage()` builds the whole page in one call, extraction and all.
 
+![Tier map: where in a recording there is anything to look at](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/tier_map.png)
+
+![Filmstrip of a stretch of a recording](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/filmstrip.png)
+
+![Concordance: every instance of one category side by side](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/concordance.png)
+
 ### A player page for the person in the recording
 
 The zoomable page is for an analyst. `player_page()` is for the musician or dancer who
@@ -198,6 +204,8 @@ F = soundscape_features('session.mp4')     # a video is a valid input
 so they join a motion series. Run it before comparing two recordings. On one corpus, two rooms
 recording the same event differed by 17–22 dB in the octave where speech lives, which no level
 normalisation recovers.
+
+![The room plate and where people moved](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/room_and_restless.png)
 
 ## What to distrust
 

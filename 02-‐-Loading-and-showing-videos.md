@@ -71,6 +71,8 @@ mv.info('frame')                    # renders a plot of I/P/B frame distribution
 mv.info('frame', autoshow=False)    # returns the dataframe without plotting
 ```
 
+![Size of each frame in a compressed video, by frame type (I, P and B), as info('frame') draws it](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/ipb.png)
+
 ## Key properties
 
 ```python

@@ -68,6 +68,8 @@ my_list += mv.audio.descriptors()             # append a single item
 combined = my_list + mg.MgList(spectrogram)   # concatenate two MgLists
 ```
 
+![The stacked, time-aligned figure MgList builds](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/mglist_stack.png)
+
 ## Results are also kept on the object
 
 A method returns its result and also stores it on the video, under a name that

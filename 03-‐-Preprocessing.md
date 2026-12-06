@@ -25,6 +25,8 @@ mv = mg.MgVideo('/path/to/video.avi', starttime=5, endtime=15, skip=3,
 | `color` | `True` | `False` for greyscale mode |
 | `keep_all` | `False` | Keep intermediate files from each step |
 
+![The same frame as recorded and after the preprocessing chain](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/preprocessing_before_after.png)
+
 ### Trimming and skipping
 
 `starttime` and `endtime`, both in seconds, cut the video down to the part under study before anything else happens. `skip` thins the frames that remain: `skip=2` keeps every 3rd frame, which shortens processing time at the cost of temporal detail.
@@ -80,6 +82,8 @@ dec  = mv.resample(skip=2)        # discard 2 frames for every one kept
 - `skip`: integer frame decimation (also speeds up), matching the loader's `skip` parameter
 
 When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`. `target_name` and `overwrite` work as described in [File Naming](08-‐-Output-File-Names).
+
+![The same recording's motiongram before and after resample(skip=2)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/resample_comparison.png)
 
 ## Reference
 

@@ -208,6 +208,8 @@ r = mg.typical_frame("performance.mp4", 60, 900, width=640, n_frames=200, hwacce
 img = mg.draw_typical(r)            # RGB
 ```
 
+![Average image of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/average.png)
+
 ## Amplifying the invisible
 
 `eulerian()` amplifies subtle changes that are normally invisible, after Eulerian Video Magnification (Wu et al., 2012). `mode='color'` amplifies tiny colour changes such as pulse or breathing, using a Gaussian pyramid and an ideal FFT temporal band-pass. `mode='motion'` amplifies small movements, using a Laplacian pyramid and a streaming IIR band-pass. Both passes run in low memory. Set the temporal band in Hz with `freq_low` and `freq_high`, and the gain with `amplification`.
