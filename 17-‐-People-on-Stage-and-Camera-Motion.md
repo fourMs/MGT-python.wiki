@@ -109,13 +109,14 @@ A 36 GB 1080p50 recording decodes on the GPU when the ffmpeg input options are p
   no longer separates them.
 - `camera_motion` was tuned on a tripod-mounted PTZ camera. A handheld camera is "moving"
   almost all the time, which is correct but leaves few framings to count in.
-- `extract_tracks` writes both kinds now: `motiongram_v.u1` (means of the motion frame) and
-  `videogram_v.u1` (means of the picture); before the fix of #383 the motion means were stored under
-  the videogram name, and `read_columns` warns when the old name is used on such a folder.
+- A folder written by an older release may hold the motion means under the videogram name;
+  `read_columns` warns when it meets one.
 
 All of this is used together in [avsegmenter](https://github.com/fourMs/avsegmenter), which turns a
 concert or lecture recording into parts, pieces, speaker turns and a web player with an advanced
 research view, plus EBUCore / IIIF / PREMIS / METS metadata for deposit.
 
-Next: [Working with ambiscape](14-‐-Working-with-ambiscape) for what the audio side of the
-same recording gives, and `musiscape` for cutting a concert into pieces.
+## Reference
+
+- [People on Stage and Camera Motion](https://fourms.github.io/MGT-python/user-guide/people-and-camera/) on the documentation site: every call with its parameters
+- [Working with ambiscape](14-‐-Working-with-ambiscape): what the audio side of the same recording gives
