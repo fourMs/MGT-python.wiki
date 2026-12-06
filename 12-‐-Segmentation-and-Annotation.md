@@ -89,6 +89,8 @@ zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h,
 
 ![Concordance: every instance of one category side by side](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/concordance.png)
 
+![The zoomable page for the dancer, with the video, its videogram, the waveform and the quantity of motion](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_zoom_page.png)
+
 ### A player page for the person in the recording
 
 The zoomable page is for an analyst. `player_page()` is for the musician or dancer who
@@ -127,6 +129,8 @@ player_page('page/index.html', [dict(
     annotations=[dict(start=42.0, end=43.0, kind='listen', text='Listen to this note.')])])
 ```
 
+![A player page for the dancer, with keypoints on the video, a vertical motiongram, wrist speed and held postures](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_player_page.png)
+
 ### A coherent display
 
 `coherent_figure()` stacks the views a musician wants to read together on one time axis. The rows are a
@@ -147,6 +151,8 @@ coherent_figure(rows, 60, 120, target_name='piece.png')
 ```
 
 The row kinds and their keys are listed on [`_coherent`](https://fourms.github.io/MGT-python/musicalgestures/_coherent/).
+
+![The dancer's music as a constant-Q spectrum and relative loudness, above a vertical motiongram and the heights of the wrists, on one time axis](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_coherent.png)
 
 ### Trimming to the performance
 

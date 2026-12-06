@@ -166,6 +166,8 @@ Frames whose landmark confidence falls below `conf_gate` are masked to NaN befor
 
 The function does not pick peaks on the returned signal. The general adaptive peak-picker `pick_peaks` (`_peaks` module, covered on the [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit) page) is a good default.
 
+![The dancer's wrist speed, and the candidate impacts found at peaks of wrist acceleration](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_limb_speed_impacts.png)
+
 ### Impact events
 
 `impact_events(pos_by_point, fps, rel_thresh=0.12, min_interval_s=0.10)` finds candidate impacts from acceleration peaks:
@@ -305,6 +307,8 @@ A marker is a keypoint name, an index, the mean of a group of keypoints, or an e
 track on the same frames, such as the tip of an instrument from `track_rod_tip()`. A name
 that does not exist raises an error and does not leave a missing line.
 
+![Paths of the dancer's wrists and ankles from 25 to 40 s over the empty room, coloured by time, with their positions over time](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_keypoint_trajectories.png)
+
 ## The tip of an instrument (`track_rod_tip()`)
 
 A pose model finds the hand that holds a bow, a stick or a trombone slide, not the thing
@@ -344,6 +348,8 @@ of the point from the body's centre in the image becomes its hue (`hue_key()` dr
 MediaPipe's world landmarks are centred on the hips, so the hips stay grey in both, and their
 depth is an estimate from one camera, not a measurement.
 
+![Mocapgrams of 13 of the dancer's keypoints, one row each, in the rgb and the depth variant, with the hue key](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_pose_mocapgram.png)
+
 ## Height and speed of body parts (`marker_heights()`, `marker_velocity()`)
 
 How high does a player hold the hands, and how fast does the slide hand move? `marker_heights()`
@@ -353,6 +359,8 @@ gives each chosen part's height above the hips in torso lengths, with up as up, 
 frame) get their own visibility gate, and a hidden stretch stays a gap. Pass `frame=(width, height)` as
 well. A pose model places points it cannot see, such as feet below the frame, with a fair
 confidence, and the frame bounds turn those points into gaps.
+
+![Height above the hips and speed of the dancer's hands, head and knees, in torso lengths](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_marker_heights.png)
 
 ## Sway modes (`pose_modes()`)
 
@@ -365,6 +373,8 @@ time series and a dominant period. Two descriptors help to name a mode.
 when they move against each other, as in a rotation. Two controls keep camera shake from being
 read as sway, the still reference's share of each mode and the same analysis on a stretch
 where nobody plays.
+
+![The dancer's first three sway modes as arrows on the median posture, and how far into each mode the body is over time](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_pose_modes.png)
 
 ## Action functions (`function_spans()`)
 
@@ -384,6 +394,8 @@ labels into spans and shares (`function_spans`, `function_summary`). The rules t
 the labels from the sound and the motion depend on the instrument. The analysis that uses them
 writes them, with their limits.
 
+![Spans in which the dancer's arms and legs move faster than their 60th percentile, labelled sound-accompanying](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_function_spans.png)
+
 ## Segmenting postures (`_postures`)
 
 A dancer who walks across the stage in a held T-shape is holding one posture the whole way. The position changes, and the configuration does not. The `_postures` module cuts landmark trajectories into such held configurations, and it keeps segmentation apart from recognition. A posture is a span where the body's configuration holds still. A pose, a posture that means something, is only ever proposed as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) carries the full position/posture/pose scheme.
@@ -394,6 +406,8 @@ A dancer who walks across the stage in a held T-shape is holding one posture the
 - `match_postures(postures, template, name)`: labels the postures whose configuration sits within `radius` of a template configuration, so a pose is defined by showing one. Postures that do not match stay as they were.
 
 The normalisation underneath, `normalise_poses()`, is detector-agnostic. It recognises the skeleton topology by landmark count, so MediaPipe's 33 landmarks, YOLO's COCO-17 and the OpenPose skeletons all work unchanged, and an unknown skeleton can pass its own `anchors`.
+
+![The dancer's one recurring held posture and the two times it was held, over the heights of the wrists](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_postures.png)
 
 ### Quick example
 

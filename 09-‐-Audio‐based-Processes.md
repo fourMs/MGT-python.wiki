@@ -124,6 +124,8 @@ hpss_fig = audio.hpss(residual=True)
 hpss_fig.show()
 ```
 
+![Harmonic and percussive parts of the pianist's audio, as two mel spectrograms](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/audio_hpss.png)
+
 ## Tempogram
 
 A tempogram estimates tempo by analysing onset strength over time using FFT, giving a view of rhythmic periodicity (Müller, 2015). Where a spectrogram shows what the sound is made of, a tempogram shows when things happen and how regularly.
@@ -196,6 +198,8 @@ spectrossm.show()
 ```
 
 SSMs can also be computed on visual features from `MgVideo`; see [Video‐based Processes](04-‐-Video‐based-Processes).
+
+![Tempogram of the pianist's audio and its self-similarity matrix, in which the passages near 10 s and 27 s resemble each other](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/audio_ssm.png)
 
 ## Audio descriptors
 

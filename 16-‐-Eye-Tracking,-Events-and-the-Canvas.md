@@ -56,6 +56,8 @@ correlation had separated. `cross_recurrence()` is the envelope-level companion.
 rate, determinism and diagonal profile are checked against circular-shift surrogates, so that two
 smooth series are not mistaken for a coordinated pair.
 
+![Two synthetic event streams, their median distance to the nearest reference against random references, and their cross-correlation by lag](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/event_alignment.png)
+
 ## The painting as a time series
 
 The other tools follow the performer, and `painting()` follows the work. From a fixed crop of

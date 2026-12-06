@@ -63,6 +63,8 @@ minute of video. Check the number of objects it reports against the people prese
 dark room with stage lights, a detector misses some people or boxes one person twice, and
 `boxes` then sets the prompts by hand.
 
+![The dancer's mask on five frames, the motion inside the mask and in the whole frame, and the number of people counted on stage](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_people_masks.png)
+
 ## Camera cuts and pan/tilt/zoom
 
 ```python
@@ -90,6 +92,8 @@ was exact for a solo pianist, a guitar-and-bass duo and a five-piece band, where
 percentile had counted the audience in the band's wide shot as two more performers. A
 17-voice choir came out as 7, since singers occlude each other and no rule about
 boxes fixes that. Report this limitation together with the number.
+
+![A clip of the dancer cut to the pianist, with the features matched between frames and the cut detected at 4 s](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/camera_cuts.png)
 
 ## Lecture halls
 

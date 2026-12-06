@@ -130,6 +130,8 @@ floor = mg.motion_vector_floor("session.mp4")        # pixels of displacement
 Both return a dict with `threshold`, `refused`, `reason` and `foreground_kept`. The last
 is how much of the moving part the gate would leave standing, which is the cost of accepting it.
 
+![Frame differences where the room is empty and where the dancer is, the gate measured from the empty room, and one frame difference before and after the gate](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_noise_floor.png)
+
 ### It is allowed to say no
 
 A detector with no way to decline will invent an answer. Otsu's method splits pure noise and
