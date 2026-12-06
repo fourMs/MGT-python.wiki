@@ -8,7 +8,7 @@ When working with the `motion` method, there is an option to [filter](https://fo
 
 The [threshold filter](https://en.wikipedia.org/wiki/Thresholding_(image_processing)) "removes" pixels (i.e. turns them to black) if their luminosity is under a defined threshold. In MGT-python the `threshold` parameter works in a normalised space: 0 to 1 for 0% and 100% respectively, where 100% means white.
 
-Finding the right threshold value is crucial for accurate motion extraction. A few examples follow.
+Finding the right threshold value is crucial for accurate motion extraction. How the threshold and other video features change the look of a motiongram is evaluated in Jensenius (2012). A few examples follow.
 
 > **The examples below are about the picture. What the threshold costs a
 > *measurement* is a different question, and it has now been measured.** On 345
@@ -171,7 +171,7 @@ Even sampling is what makes two bodies land in the same place, and a mean averag
 background keeps a faint ghost of everyone who crossed, which is what a median plate exists
 to remove. That is why the defaults are what they are. But even spacing answers a real
 question, and it is the one the time tint belongs to: how a body looked at regular instants,
-the Muybridge reading, against where it went.
+the Muybridge reading (Muybridge, 1955), against where it went.
 
 Both assume a performer who moves through space. On a seated musician they return moving limbs
 stacked in one place, because a static torso becomes part of the background and separation
@@ -182,6 +182,11 @@ the better mask where figure and ground are close in brightness. It masks only w
 detector finds, though: a small dark figure against a dark background is often not detected
 at all, and then it falls back to the plate and says so.
 
-## Reference
+## See also
 
 - [`_filter`](https://fourms.github.io/MGT-python/musicalgestures/_filter/) and [`_motionvideo`](https://fourms.github.io/MGT-python/musicalgestures/_motionvideo/) on the documentation site: exact filter semantics and defaults
+
+## References
+
+- Jensenius, A. R. (2012). Evaluating How Different Video Features Influence the Visual Quality of Resultant Motiongrams. *Proceedings of the Sound and Music Computing Conference*, 467–472. http://urn.nb.no/URN:NBN:no-31294
+- Muybridge, E. J. (1955). *The Human Figure in Motion*. New York: Dover Publications.
