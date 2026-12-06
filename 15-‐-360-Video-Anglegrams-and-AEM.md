@@ -2,7 +2,7 @@
 
 ## Loading 360 video
 
-`Mg360Video` detects the projection when you do not name it: spherical metadata (GoPro MAX exports, Insta360 Studio, Garmin, RICOH app), the `.360` extension, or a 2:1 frame all resolve automatically.
+`Mg360Video` detects the projection when you do not name it: spherical metadata (GoPro MAX exports, Insta360 Studio, Garmin, RICOH app), the `.360` extension, or a 2:1 frame all resolve automatically. How the cameras' video formats differ is measured in Guo et al. (2024).
 
 ```python
 import musicalgestures as mg
@@ -63,3 +63,7 @@ front.pose()
 - API reference: [_anglegram](https://fourms.github.io/MGT-python/musicalgestures/_anglegram/) and [_360video](https://fourms.github.io/MGT-python/musicalgestures/_360video/)
 - [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/) on the docs site: task snippets for the 360 methods alongside all other video analysis
 - [Guo's ambiviz](https://github.com/fisheggg/ambiviz): the audio-side AEM/anglegram origin
+
+## References
+
+- Guo, J., Riaz, M., & Jensenius, A. R. (2024). Comparing Four 360-Degree Cameras for Spatial Video Recording and Analysis. *Proceedings of the 21st Sound and Music Computing Conference*, 309–315. https://doi.org/10.5281/zenodo.14339096

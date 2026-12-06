@@ -124,5 +124,10 @@ The Belfort (Bruges) session, 2026-07-24. Five devices, 36.5 minutes: iPhone vid
 - [ambiscape wiki: Field Recording Protocol](https://github.com/fourMs/ambiscape/wiki/Field-Recording-Protocol): how to record so alignment is trivial
 - [Video Analysis](4-‐-Video‐based-Processes): what to run on the flattened 360 video
 - [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): directional motion analysis and audio-energy overlays on the flattened video
-- The two lab papers behind the camera facts: Guo, Riaz & Jensenius (SMC 2024) on the video formats; Riaz, Guo & Jensenius on the spatial audio tracks
+- The two lab papers behind the camera facts: Guo et al. (2024) on the video formats and Riaz et al. (2025) on the spatial audio tracks
 - The papers' recordings are published as a dataset, [10.5281/zenodo.21611765](https://doi.org/10.5281/zenodo.21611765): one original file per camera with measured cross-device timing; the corpus the flattening code was validated against
+
+## References
+
+- Guo, J., Riaz, M., & Jensenius, A. R. (2024). Comparing Four 360-Degree Cameras for Spatial Video Recording and Analysis. *Proceedings of the 21st Sound and Music Computing Conference*, 309–315. https://doi.org/10.5281/zenodo.14339096
+- Riaz, M., Guo, J., & Jensenius, A. R. (2025). Comparing Spatial Audio Recordings from Commercially Available 360-degree Video Cameras. *ArtsIT, Interactivity and Game Creation*, 160–172. https://doi.org/10.1007/978-3-031-97254-6_12
