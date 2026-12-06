@@ -1,11 +1,11 @@
 <img align=right src="https://github.com/fourMs/MGT-python/assets/114316/596fa40b-6814-4fe4-adda-74af6283f28f">
 
-The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualisation techniques such as motion videos, motion history images, and motiongrams; techniques that, in different ways, allow for looking at video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
+The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualisation techniques such as motion videos, motion history images, and motiongrams, which show video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
 
 The toolbox targets music-related body motion (of musicians, dancers, and perceivers) but is equally helpful for other disciplines working with video recordings of humans, such as linguistics, pedagogy, psychology, medicine and sport science.
 
-You use it by writing short Python commands, typically in a Jupyter notebook. No earlier
-programming experience is assumed in the first chapters.
+The toolbox is used by writing short Python commands, typically in a Jupyter notebook. The first
+chapters assume no earlier programming experience.
 
 ## Start here
 
@@ -15,7 +15,7 @@ programming experience is assumed in the first chapters.
 3. Spend five minutes with the two example videos that come with the toolbox, a dancer
    and a pianist: the [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on
    the docs site.
-4. Then read the course below in order, starting with [Video Basics](1-‐-Video-Basics).
+4. Read the course chapters in order, starting with [Video Basics](1-‐-Video-Basics).
 
 If a term is new (motiongram, videogram, quantity of motion, pose estimation),
 [Concepts](https://fourms.github.io/MGT-python/concepts/#words-you-will-meet) on the docs
@@ -26,17 +26,14 @@ The [example scripts](https://github.com/fourMs/MGT-python/blob/master/examples/
 in the repository run end to end, and the [documentation site](https://fourms.github.io/MGT-python/)
 is the reference for every function.
 
-What changed in each release is kept in one place, the [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md), rather than repeated here.
+The [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md) list what changed in each release.
 
 ## The course, chapter by chapter
 
-Each chapter opens with the idea in plain words and then deepens, so a dance student and a
-signal-processing researcher can start at the same page and stop at different depths. The
-chapters read in order, basics first, then looking, then measuring and segmenting, and the
-specialist formats last; later chapters assume the earlier ones. Concepts and quick reference
-live on the
-[documentation site](https://fourms.github.io/MGT-python/); this wiki is where the
-toolbox is taught.
+The chapters go from the basics to looking, then to measuring and segmenting, and end with the
+specialist formats. Later chapters assume the earlier ones. The
+[documentation site](https://fourms.github.io/MGT-python/) holds the concepts and a quick
+reference, and the wiki is the course.
 
 ### Basics
 
@@ -74,12 +71,12 @@ The speed and efficiency of the MGT are made possible by the excellent [FFmpeg](
 
 ## Problems
 
-Please help improve the toolbox by adding bugs and feature requests in the [issues](https://github.com/fourMs/MGT-python/issues) section.
+Report bugs and feature requests in the [issues](https://github.com/fourMs/MGT-python/issues) section.
 
 ## The other fourMs toolboxes
 
-Separate packages with separate release cycles, built to be used together and sharing
-several implementations, so the same measure computed in two of them agrees.
+These are separate packages with separate release cycles. They are built to be used together
+and share several implementations, so the same measure computed in two of them agrees.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|
@@ -94,7 +91,7 @@ several implementations, so the same measure computed in two of them agrees.
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
 version: [10.5281/zenodo.21965729](https://doi.org/10.5281/zenodo.21965729).
 
-Where the exact behaviour matters, name the version you ran as well; the
+Where the exact behaviour matters, also name the version used. The
 version-specific DOIs are listed on the Zenodo record. `CITATION.cff` in the
 repository carries the same information in machine-readable form.
 
@@ -104,4 +101,4 @@ The design of the toolbox is described in Laczkó and Jensenius (2021):
 
 ## Reuse and boundaries
 
-The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. When you combine it with a toolbox outside the fourMs family, convert at the boundary: a pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
+The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.

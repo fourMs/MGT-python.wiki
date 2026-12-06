@@ -1,8 +1,7 @@
-Most recordings contain more than the part you want to study: setup before the dancing,
-talk after it, a camera slightly tilted, a room around the body. Preprocessing is the
-cropping and trimming you would do to a photograph before framing it, applied once when
-the video is loaded, so that every analysis afterwards sees only the material that
-matters.
+Most recordings contain more than the part to be studied: setup before the dancing,
+talk after it, a camera slightly tilted, a room around the body. Preprocessing is like
+the cropping and trimming of a photograph before framing it. It is applied once when the
+video is loaded, so that every analysis afterwards sees only the material that matters.
 
 All preprocessing is applied at load time via `MgVideo` constructor arguments. Steps execute in this order: trim → skip → fix → rotate → contrast/brightness → crop → greyscale.
 
@@ -26,11 +25,9 @@ mv = mg.MgVideo('/path/to/video.avi', starttime=5, endtime=15, skip=3,
 | `color` | `True` | `False` for greyscale mode |
 | `keep_all` | `False` | Keep intermediate files from each step |
 
-A few of these deserve a closer look.
-
 ### Trimming and skipping
 
-`starttime` and `endtime`, both in seconds, cut the video down to the part you want to study before anything else happens. `skip` thins the frames that remain: `skip=2` keeps every 3rd frame, which shortens processing time at the cost of temporal detail.
+`starttime` and `endtime`, both in seconds, cut the video down to the part under study before anything else happens. `skip` thins the frames that remain: `skip=2` keeps every 3rd frame, which shortens processing time at the cost of temporal detail.
 
 ### Fixing a frame count
 
@@ -55,7 +52,7 @@ Both are percentages in the range −100 to 100, and 0 leaves the video unchange
 
 ### Cropping
 
-`crop='auto'` detects the region of motion and crops to it, which is often all you need. `crop='manual'` opens a window where you draw the crop rectangle yourself, then press `c` to confirm or `r` to reset and draw again.
+`crop='auto'` detects the region of motion and crops to it, which is often enough. `crop='manual'` opens a window for drawing the crop rectangle by hand. Press `c` to confirm or `r` to reset and draw again.
 
 ### Greyscale
 
@@ -63,11 +60,11 @@ Both are percentages in the range −100 to 100, and 0 leaves the video unchange
 
 ### Keeping intermediate files
 
-By default only the final preprocessed video is kept. With `keep_all=True` the result of each step is retained, producing files like `video_trim.avi`, `video_trim_skip.avi` and `video_trim_skip_rot.avi`, so you can inspect what each step did.
+By default only the final preprocessed video is kept. With `keep_all=True` the result of each step is retained, producing files like `video_trim.avi`, `video_trim_skip.avi` and `video_trim_skip_rot.avi`. These show what each step did.
 
 ## Resampling (frame rate, speed, frame decimation)
 
-`resample()` is a method on an already-loaded `MgVideo`. It returns a new `MgVideo` and leaves the original untouched, so you can branch off a re-timed copy:
+`resample()` is a method on an already-loaded `MgVideo`. It returns a new `MgVideo` and leaves the original untouched, so a re-timed copy can branch off from it:
 
 ```python
 mv = mg.MgVideo('/path/to/video.avi')
@@ -82,9 +79,7 @@ dec  = mv.resample(skip=2)        # discard 2 frames for every one kept
 - `speed`: playback-speed factor (`>1` faster/shorter, `<1` slower/longer); retimes video + audio in sync
 - `skip`: integer frame decimation (also speeds up), matching the loader's `skip` parameter
 
-When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`; `target_name` and `overwrite` work as they do everywhere else, described on [File Naming](8-‐-Output-File-Names).
-
-The next chapter, [Video-based Processes](4-‐-Video‐based-Processes), turns the preprocessed video into motion videos, motiongrams and other visualisations.
+When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`. `target_name` and `overwrite` work as described in [File Naming](8-‐-Output-File-Names).
 
 ## Reference
 

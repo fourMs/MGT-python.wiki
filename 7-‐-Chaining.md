@@ -1,9 +1,6 @@
 Analyses often come in sequences: trim the video, extract the motion, draw the
-motiongram. Because every method returns the object it produced, a sequence can be
-written as one line, each call feeding the next, like a sentence rather than a list of
-errands.
-
-Every analysis method returns its result object (`MgVideo`, `MgImage`, or `MgFigure`), so calls can be chained directly:
+motiongram. Every analysis method returns its result object (`MgVideo`, `MgImage`, or
+`MgFigure`), so a sequence can be written as one line, with each call feeding the next:
 
 ```python
 import musicalgestures as mg

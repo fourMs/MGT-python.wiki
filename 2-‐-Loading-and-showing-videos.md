@@ -1,7 +1,7 @@
 Working with a recording starts by opening it once and then asking it questions. In
-this toolbox the opened recording is an `MgVideo` object: you make it from a file, and
-every analysis afterwards is a method on it, the way you would open a document once and
-then search, scroll and print from the same window.
+the toolbox, the opened recording is an `MgVideo` object. It is made from a file, and
+every analysis afterwards is a method on it, much as a document is opened once and then
+searched, scrolled and printed from the same window.
 
 ## Loading
 
@@ -24,7 +24,7 @@ In notebook mode, `show()` converts the video to MP4 automatically if the format
 
 ### Showing results by key
 
-After running a process on a video, the result is attached to the source `MgVideo`. The `key` parameter on `show()` displays a previously computed result without keeping a reference to the return value, and each key points at the latest rendering of that result:
+After running a process on a video, the result is attached to the source `MgVideo`. The `key` parameter on `show()` displays a previously computed result without keeping a reference to the return value. Each key points at the latest rendering of that result:
 
 ```python
 mv.motionvideo()
@@ -83,11 +83,9 @@ mv.fps          # frame rate
 mv.color        # True for colour, False for grayscale
 ```
 
-Note that `mv.length` is the frame count, not the duration in seconds. The summary's `duration` field is derived from `mv.length`, so read `mv.duration` when you need time.
+`mv.length` is the frame count, not the duration in seconds. The summary's `duration` field is derived from `mv.length`. For time, read `mv.duration`.
 
-When an analysis asks for a frame rate, hand it `mv.fps` rather than a number typed into the script. Why a typed rate is dangerous is taught in [Video Basics](1-‐-Video-Basics); which functions take a rate, and how to check a file's declared rate against its own contents, is set out under [the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it) on the docs site.
-
-The next chapter, [Preprocessing](3-‐-Preprocessing), covers trimming, cropping and the other adjustments you can make before analysis begins.
+When an analysis asks for a frame rate, pass `mv.fps`, not a number typed into the script. [Video Basics](1-‐-Video-Basics) shows why a typed rate is dangerous. Which functions take a rate, and how to check a file's declared rate against its own contents, is set out under [the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it) on the docs site.
 
 ## Reference
 

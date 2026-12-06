@@ -2,9 +2,9 @@ Sound can be looked at too. A waveform shows how loud the recording is from mome
 moment, which for a dance session mostly means footsteps, breath, music and talk. A
 spectrogram adds what the sound is made of—low rumble at the bottom, hiss and
 consonants at the top—so a drum hit and a spoken word, equally loud, look nothing
-alike. These methods draw sound so it can sit on the same page as the movement.
+alike. These methods draw sound so that it can be shown next to the motion.
 
-Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio` (for audio-only files), and compute their features with librosa (McFee et al., 2015). All methods return an `MgFigure` and save a PNG alongside the source file. Every method also accepts a `title` argument for the figure heading.
+Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio` (for audio-only files), and compute their features with librosa (McFee et al., 2015). All methods return an `MgFigure`, save a PNG alongside the source file, and accept a `title` argument for the figure heading.
 
 ```python
 import musicalgestures as mg
@@ -19,7 +19,7 @@ audio = mg.MgAudio('/path/to/audio.mp3')
 
 ## Waveform
 
-A waveform plots audio amplitude over time. It gives a quick overview of loudness and silence, and it is the natural first look at any recording.
+A waveform plots audio amplitude over time. It gives a quick overview of loudness and silence, and it is usually the first plot to make of a recording.
 
 ```python
 waveform = audio.waveform()
@@ -98,7 +98,7 @@ chroma_stft = audio.chromagram(chroma_type='stft')
 chroma_cens = audio.chromagram(chroma_type='cens')
 ```
 
-You can also control normalisation and colormap:
+The `norm` and `cmap` arguments set the normalisation and colormap:
 
 ```python
 chroma = audio.chromagram(norm=2, cmap='viridis')   # L2 norm, viridis colormap
@@ -134,7 +134,7 @@ tempogram.show()
 ![Tempogram of dance audio](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/tempogram.png)
 *Tempogram: rhythmic periodicity from onset strength over time, with an onset-strength panel above and the estimated tempo in the title.*
 
-By default the figure includes an onset-strength panel above the tempogram. Pass `onset_strength=False` for just the tempogram in a single panel (the same size as the spectrogram/chromagram):
+By default the figure includes an onset-strength panel above the tempogram. Pass `onset_strength=False` to draw the tempogram alone in a single panel (the same size as the spectrogram/chromagram):
 
 ```python
 audio.tempogram(onset_strength=False).show()
@@ -171,7 +171,7 @@ stats.show()
 
 The polar plot shows the mean resultant vector length `R` (concentration of timing) and a Rayleigh-test p-value (`p` small = significantly consistent timing).
 
-On an `MgVideo`, `beat_statistics()` defaults to `source='motion'`: it runs the timing analysis on onsets detected in the quantity of motion. This is the key difference from `video.audio.beat_statistics()`, which always analyses the audio track. Pass `source='audio'` to analyse the audio track from the video instead:
+On an `MgVideo`, `beat_statistics()` defaults to `source='motion'` and runs the timing analysis on onsets detected in the quantity of motion. `video.audio.beat_statistics()` always analyses the audio track. Pass `source='audio'` to analyse the audio track of the video:
 
 ```python
 mv = mg.MgVideo('dance.mp4')
@@ -229,9 +229,9 @@ mv.motionplots(audio_descriptors=True)
 
 ## Sound and motion together
 
-When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They live on `MgVideo` because they need both tracks; [Video-based Processes](4-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
+When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They are methods of `MgVideo` because they need both tracks. [Video-based Processes](4-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
 
-Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns an `MgAudio`).
+`MgVideo.sonomotiongram()` turns a motiongram back into sound and returns an `MgAudio`.
 
 ## See also
 

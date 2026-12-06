@@ -1,16 +1,16 @@
-A pixel measure can say that something moved; a skeleton can say that the left arm
+A pixel measure can say that something moved, and a skeleton can say that the left arm
 did. Pose estimation finds the body's joints in ordinary video—head, shoulders,
-elbows, down to the feet—and tracks where each one goes, and marker-based motion
+elbows, down to the feet—and tracks where they go. Marker-based motion
 capture measures the same thing with reflective markers and specialised cameras, far
-more precisely. This page covers both: drawing skeletons and their trajectories, and
-reading the numbers behind them.
+more precisely. The toolbox draws skeletons and their trajectories from both, and
+returns the numbers behind them.
 
 Skeleton video and plots come from `MgVideo.pose()` and its relatives, plain numpy
 trajectories from `extract_pose_landmarks()`, and marker-based recordings from the mocap
 readers. The trajectories feed the measures in
 [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit).
 
-One distinction runs through the whole chapter. What pose estimation returns is position: where each landmark sits in the image, frame by frame. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme; the [posture segmentation section](#segmenting-postures-_postures) below puts it to work.
+Pose estimation returns position, which is where each landmark sits in the image, frame by frame. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme, and the [posture segmentation section](#segmenting-postures-_postures) puts it to work.
 
 ## Installing a pose backend
 
@@ -23,20 +23,20 @@ pip install musicalgestures[pose]
 This pulls in `mediapipe>=0.10`, which works with either of MediaPipe's API families and
 downloads its model (8–28 MB, by `model_complexity`) on first use. `extract_pose_landmarks()`
 needs MediaPipe. `MgVideo.pose()` without MediaPipe falls back to the OpenPose `body_25`
-backend, which needs OpenCV 4; [Pose estimation](https://fourms.github.io/MGT-python/installation/#pose-estimation) on the documentation site says which
+backend, which needs OpenCV 4. [Pose estimation](https://fourms.github.io/MGT-python/installation/#pose-estimation) on the documentation site says which
 backends run on which OpenCV.
 
-Which backend to choose is usually simple. MediaPipe (Lugaresi et al., 2019) is fast on plain CPU, tracks one person, and returns the 33 landmarks of BlazePose (Bazarevsky et al., 2020) with depth and visibility estimates. The OpenPose variants (Cao et al., 2021) are slower but handle multiple people in frame.
+MediaPipe (Lugaresi et al., 2019) is fast on plain CPU, tracks one person, and returns the 33 landmarks of BlazePose (Bazarevsky et al., 2020) with depth and visibility estimates. The OpenPose variants (Cao et al., 2021) are slower but handle multiple people in frame.
 
 ## Pose rendering (`MgVideo.pose()`)
 
 > **A caution on what MediaPipe reports.** It always emits 33 landmarks, and
 > the visibility column is not a statement about whether a body part is in
 > frame. On a close-up of a hand it will return a full skeleton, legs included,
-> at high confidence. Do not use landmark visibility to decide how much of a
-> body the camera can see; it does not answer that question.
+> at high confidence. Landmark visibility does not tell how much of a body the
+> camera can see.
 
-The rendering methods are called on an `MgVideo`; [Pose Tracking](https://fourms.github.io/MGT-python/user-guide/pose-tracking/)
+The rendering methods are called on an `MgVideo`. [Pose Tracking](https://fourms.github.io/MGT-python/user-guide/pose-tracking/)
 on the documentation site lists their parameters.
 
 - `pose()`: the skeleton video, from MediaPipe (one person, 33 landmarks) or OpenPose (several people), with optional motion trails (`marker_history`).
@@ -67,7 +67,7 @@ mv.pose_distance().show()                               # per-marker cumulative 
 
 ### Styling the render
 
-The skeleton video itself is adjustable, and the summary images are on by default:
+The skeleton video has several styles, and the summary images are on by default:
 
 ```python
 mv.pose(style='markers', overlay=False)          # keypoints only, no video underneath
@@ -81,7 +81,7 @@ mv.pose(data_format=['csv', 'c3d'])              # also write a .c3d mocap file
 and `threshold` the confidence below which a keypoint is discarded. An average-pose image and a
 marker-trajectories image, each with a stats CSV, are saved by default.
 
-Inference is the expensive part, and it only runs once. With `use_cache=True` (the default), a second `pose()` call with the same `model` and `threshold` reuses the already-computed keypoints, so trying a different `style`, `overlay` or `background` is near-instant:
+Inference is the slow part, and it runs once. With `use_cache=True` (the default), a second `pose()` call with the same `model` and `threshold` reuses the already-computed keypoints, so a different `style`, `overlay` or `background` renders near-instantly:
 
 ```python
 mv.pose(style='markers')      # runs inference, caches keypoints
@@ -90,7 +90,7 @@ mv.pose(style='skeleton')     # reuses cache: near-instant, no re-inference
 
 ## Landmark-trajectory extraction (`_posetools`)
 
-For numbers rather than a rendered video, `extract_pose_landmarks()` decodes the video through an FFmpeg raw-video pipe (optionally resampled and resized first), runs MediaPipe Pose per frame, and returns tidy numpy trajectories, with no video output involved.
+For numbers without a rendered video, `extract_pose_landmarks()` decodes the video through an FFmpeg raw-video pipe (optionally resampled and resized first), runs MediaPipe Pose per frame, and returns tidy numpy trajectories, with no video output involved.
 
 ```python
 from musicalgestures import extract_pose_landmarks
@@ -113,17 +113,17 @@ traj['names']            # the 33 MediaPipe landmark names, row order of the lan
 
 ![extract_pose_landmarks on dancer.avi: MediaPipe landmark dots overlaid on each frame (wrists highlighted), with the wrist-speed signal from limb_speed_from_landmarks growing below](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_landmarks.gif)
 
-A frame where MediaPipe finds no pose is a row of `NaN` in `traj['landmarks']` (and `traj['world']`), never zeros or a dropped row, so every frame keeps its timestamp in `traj['time']`. The derived-signal functions below carry these gaps through rather than reading them as stillness.
+A frame where MediaPipe finds no pose is a row of `NaN` in `traj['landmarks']` (and `traj['world']`), never zeros or a dropped row, so all frames keep their timestamps in `traj['time']`. The derived-signal functions carry these gaps through and do not read them as stillness.
 
-With `verbose=True` (the default), each call prints a one-line summary:
+With `verbose=True` (the default), a call prints a one-line summary:
 
 ```
 strike.mp4: 900 frames at 30 fps (640x360), pose detected in 97% of frames.
 ```
 
-`traj['detection_rate']` holds the same number, for flagging poor takes before further analysis. Only `extract_pose_landmarks()` needs MediaPipe; the numpy-only functions below work without it.
+`traj['detection_rate']` holds the same number, for flagging poor takes before further analysis. Only `extract_pose_landmarks()` needs MediaPipe. The numpy-only functions in the next sections work without it.
 
-One small helper belongs here too. `midpoint(a, b)` is the element-wise midpoint of two landmark trajectories, typically the shoulder midpoint (landmarks 11/12) as an upper-torso proxy point. NaNs propagate: the midpoint is NaN wherever either input is NaN.
+`midpoint(a, b)` is the element-wise midpoint of two landmark trajectories, typically the shoulder midpoint (landmarks 11/12) as an upper-torso proxy point. NaNs propagate, so the midpoint is NaN wherever either input is NaN.
 
 ```python
 from musicalgestures import midpoint
@@ -135,7 +135,7 @@ For pose-derived quantity-of-motion metrics (`pose_qom()`, `body_scale()`, `norm
 
 ## Pose-derived signals (limb speed, impacts)
 
-Once you have landmark trajectories—from `extract_pose_landmarks()`, `MgVideo.pose()`'s saved CSV, or any other source such as OpenPose, YOLO-pose (Maji et al., 2022) or motion capture—two numpy-only functions turn them into motion signals and events.
+Two numpy-only functions turn landmark trajectories into motion signals and events. The trajectories can come from `extract_pose_landmarks()`, `MgVideo.pose()`'s saved CSV, or any other source such as OpenPose, YOLO-pose (Maji et al., 2022) or motion capture.
 
 ### Limb speed
 
@@ -158,11 +158,11 @@ Frames whose landmark confidence falls below `conf_gate` are masked to NaN befor
 > decelerates sharply at impact, so the speed peak—and any peak-picker run on
 > this signal—occurs slightly before the contact event that an audio onset or
 > an acceleration peak would register. Account for this bias when comparing
-> event times against other modalities. This is also a single-camera 2D signal:
-> motion towards or away from the lens is foreshortened, so pixel speed is not
+> event times against other data types. This is also a single-camera 2D signal.
+> Motion towards or away from the lens is foreshortened, so pixel speed is not
 > metric speed.
 
-Peak-picking on the returned signal is left to you. The general adaptive peak-picker `pick_peaks` (`_peaks` module, covered on the [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit) page) is a good default.
+The function does not pick peaks on the returned signal. The general adaptive peak-picker `pick_peaks` (`_peaks` module, covered on the [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit) page) is a good default.
 
 ### Impact events
 
@@ -177,27 +177,26 @@ impacts['magnitude']   # merged acceleration magnitude at each impact
 impacts['accel']       # the full merged acceleration-magnitude signal, for plotting
 ```
 
-Each candidate point (e.g. the two wrist landmarks) is double-differentiated to acceleration by central differences, merged by element-wise maximum across points, and peak-picked with a relative threshold (`rel_thresh` × the signal's max) and a minimum inter-impact interval (`min_interval_s`). Double-differentiation is noisy and also responds to the backswing—not only the collision—so treat the results as *candidate* impacts and validate against another modality where possible, for example audio onsets or the mocap comparison below. For whole-image visual impact detection from video with no landmarks at all, use `MgVideo.impacts()` instead.
+The candidate points (e.g. the two wrist landmarks) are double-differentiated to acceleration by central differences, merged by element-wise maximum across points, and peak-picked with a relative threshold (`rel_thresh` × the signal's max) and a minimum inter-impact interval (`min_interval_s`). Double-differentiation is noisy and also responds to the backswing, not only the collision. Treat the results as *candidate* impacts and validate them against another data type where possible, for example audio onsets or the mocap comparison further down. For whole-image visual impact detection from video with no landmarks at all, use `MgVideo.impacts()`.
 
 ## Pose timeline (`MgVideo.pose_timeline()`)
 
-Postures and trajectories over time, flat enough to read at a glance: four views of one
-pose pipeline behind one function.
+`pose_timeline()` draws postures and trajectories over time in a flat figure. One function
+gives four views of one pose pipeline.
 
 - **`view='strip'`**: postures at regular instants, each centred and scaled so two are
   comparable even when the dancer stood at different distances. `trajectories='temporal'`
-  gives every landmark a fading history behind its own posture; `'spatial'` threads head,
+  gives the landmarks a fading history behind their own posture; `'spatial'` threads head,
   pelvis and feet through the postures, and the two are often asked for together.
-- **`view='room'`**: skeletons where they actually stood, with the route drawn over them and
+- **`view='room'`**: skeletons where they stood, with the route drawn over them and
   a dot where each drawn posture stands. The moments are chosen for spatial separation, as in
-  `multishot`, since evenly spaced ones land on top of each other. Worth reaching for only
-  when the dancer travels; on a recording made on one spot the skeletons pile up and `strip`
-  is the view that reads.
+  `multishot`, since evenly spaced ones land on top of each other. The view suits a dancer who
+  travels. On a recording made on one spot the skeletons pile up, and `strip` reads better.
 - **`view='bands'`**: one row per body region carrying its joint angles, so a held
   posture is a flat band, which `posegram` cannot show, since it carries landmark
   *speed* and a held limb has none. Dark is folded and bright extended, and the rows read
   down the body, head, torso, arms, hands, legs, in the order `posegram` uses, so the two can
-  be read row for row. Frames the detector missed stay white: gaps are shown, not
+  be read row for row. Frames the detector missed stay white, so gaps are shown and not
   interpolated.
 
 - **`view='marey'`**: every posture as thin light lines with dots at the joints on black,
@@ -220,19 +219,18 @@ and the white columns are frames the detector missed.*
 *The first 20 seconds as a Marey strip: 500 postures at 3 pixels apart.*
 
 The `marey` view works for a few seconds and for a whole recording. `step` is the shift per
-posture in output pixels, and `every` draws every n-th frame: frame by frame for a short
-phrase, `every=15` for a quarter of an hour at 30 frames a second, which gives about 1,800
+posture in output pixels, and `every` draws every n-th frame. A short phrase can be drawn
+frame by frame. With `every=15`, a quarter of an hour at 30 frames a second gives about 1,800
 postures and a strip 5,400 pixels wide. A strip wider than 32,000 pixels is refused. With
-`held=True` the axis of what the person holds, such as an instrument, is found in every drawn
-frame and drawn in a second colour; `segments` takes your own `(frames, 4)` array of lines
-instead. The view needs pixel landmarks from a fixed camera, and it leaves out a posture the
+`held=True` the axis of what the person holds, such as an instrument, is found in the drawn
+frames and drawn in a second colour. `segments` takes a ready-made `(frames, 4)` array of lines. The view needs pixel landmarks from a fixed camera, and it leaves out a posture the
 detector missed while keeping its place in time. The assumptions behind `held` are listed
 under Silhouette panels on [Video-based Processes](4-‐-Video‐based-Processes).
 
 With `audio=True` the video's own sound is drawn under the strip, mirrored like a waveform
 and on the strip's clock, so a phrase's notes and rests line up with the postures above them.
 `peak_envelope()` gives the level it draws (the largest sample in short windows, so attacks
-survive); pass your own `(times, levels)` to `pose_timeline` to draw another recording, such as
+survive). Passing other `(times, levels)` to `pose_timeline` draws another recording, such as
 an external microphone, in the same lane.
 
 Where `strip` picks a dozen postures and normalises each, `marey` draws them all and
@@ -241,11 +239,10 @@ a step to the side.
 
 ### Reading the trajectories on the strip
 
-The temporal traces are usually the ones you want. The fade is the information: a history
+The temporal traces are usually the most informative. The fade shows the order, while a history
 at constant opacity says a limb was in several places without saying which it reached last.
-The traces also keep density local to each figure, so a busy passage reads as a busy figure
-rather than as a scribble across the whole strip, which is what a single line through a fast
-section becomes.
+The traces also keep density local to each figure, so a busy passage reads as a busy figure.
+A single line through a fast section becomes a scribble across the whole strip.
 
 The spatial lines follow averaged groups in room space. Head, pelvis and feet together carry
 what a body does vertically, and an average of several landmarks is steadier than any one. In
@@ -253,15 +250,15 @@ the strip's body space the pelvis is the origin by construction, since the postu
 centred on it, so following it there would draw a straight line whatever the dancer did.
 
 The spatial lines are smoothed harder than the traces, 45 frames against 9, because they
-carry carriage rather than gesture. That works where the body has a stable carriage:
-standing, walking, slow phrases. In floor work the head and pelvis swing through large arcs
+carry carriage and not gesture. That works where the body has a stable carriage, as in
+standing, walking and slow phrases. In floor work the head and pelvis swing through large arcs
 many times, and a filter wide enough to calm the lines there removes the arcs everywhere. Use
 the temporal traces for fast passages.
 
-The room route, `'path'`, is a schematic and is drawn as one: normalising the postures is
-what removed their translation, so the route cannot be to scale in that space.
+The room route, `'path'`, is a schematic and is drawn as one. Normalising the postures
+removed their translation, so the route cannot be to scale in that space.
 
-The skeletons are black rather than coloured by time, since a ramp across the strip repeats
+The skeletons are black and not coloured by time, since a ramp across the strip repeats
 what the left-to-right order already says and costs contrast at the pale end. The only text
 is the time axis and its unit, `time (s)` with a time base and `time (frames)` without,
 because 175 is a different claim in each. Everything else belongs in the caption of whatever
@@ -272,10 +269,10 @@ the figure goes into.
 The timeline is downstream of the pose detector, which on a dance corpus finds a body in 99
 to 100% of frames, including a dark costume against a black curtain. What it loses is
 individual landmarks, the wrists most often, and a row that needs one is a gap wherever it is
-missing. It assumes a performer who moves: on a seated musician the postures are nearly
+missing. It assumes a performer who moves. On a seated musician the postures are nearly
 identical, and the strip says little that a single frame would not.
 
-The `posegram` mentioned above is the timeline's complement: `MgVideo.posegram()` puts one landmark per row, ordered head to foot, coloured by that landmark's speed, so it answers what a motiongram answers for pixels: what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis instead, so it can be laid directly beside a motiongram. See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
+The `posegram` is the timeline's complement. `MgVideo.posegram()` puts one landmark per row, ordered head to foot and coloured by that landmark's speed. It answers the question a motiongram answers for pixels, such as what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis, so it can be laid directly beside a motiongram. See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
 
 ### Quick example
 
@@ -292,8 +289,8 @@ video.posegram()                                           # landmark speed, hea
 Where did the hands go during a phrase, and in which order? The trajectory render of
 `pose()` draws every marker over the whole video in one colour per marker, so a hand that
 goes out and comes back reads as one line. `keypoint_trajectories()` is for a few chosen
-points: each path is drawn over a still of the scene and coloured by time on one shared
-scale, and beside it each point's horizontal and vertical position over time, relative to
+points. The paths are drawn over a still of the scene and coloured by time on one shared
+scale. Beside it are the point's horizontal and vertical positions over time, relative to
 its median.
 
 ```python
@@ -304,14 +301,14 @@ mv.keypoint_trajectories(markers=['nose', {'hands': ['left_wrist', 'right_wrist'
 
 A marker is a keypoint name, an index, the mean of a group of keypoints, or an extra
 track on the same frames, such as the tip of an instrument from `track_rod_tip()`. A name
-that does not exist is an error rather than a missing line.
+that does not exist raises an error and does not leave a missing line.
 
 ## The tip of an instrument (`track_rod_tip()`)
 
 A pose model finds the hand that holds a bow, a stick or a trombone slide, not the thing
 itself, and the hand keypoint jitters, by as much as the distance between two slide
 positions within one held note. `track_rod_tip()` finds the far
-end of a thin rigid part in the pixels instead, in three steps:
+end of a thin rigid part in the pixels, in three steps:
 
 1. a rolling median of frames sampled around each frame removes the static scene (a
    player who keeps moving disappears from it, and so does what they hold);
@@ -329,19 +326,19 @@ res = track_rod_tip('take.mp4', anchor=mouth_xy, times=pose_t, anchor_size=(1280
 
 It runs at the video's own frame rate (a slide moves between positions in about a tenth
 of a second), and returns the tip and the anchor-to-tip length in pixels per frame. What a
-length means is the caller's calibration: for a trombone, the lengths of notes whose pitch
-fixes the slide position. Two limits: a tip hidden behind something in front of the rod is
-reported where the visible rod ends, which is too short, and the anchor's jitter enters
+length means depends on the caller's calibration. For a trombone, that is the lengths of notes
+whose pitch fixes the slide position. A tip hidden behind something in front of the rod is
+reported where the visible rod ends, which is too short. The anchor's jitter also enters
 the length, so smooth a pose anchor first.
 
 ## Mocapgrams from pose (`pose_mocapgram()`)
 
 A mocapgram (Jensenius et al., 2009) is to motion capture what a motiongram is to video: one row per marker, time along,
 and the marker's place as colour. `pose_mocapgram()` makes one from pose keypoints, through
-micromotion's `mocapgram`: x, y and z as red, green and blue about each keypoint's own centre,
-so grey is a point at rest and a colour is a direction. A second variant suits a single camera,
-which sees the image plane better than depth: depth becomes brightness, and the direction of the
-point from the body's centre in the image becomes its hue (`hue_key()` draws the key).
+micromotion's `mocapgram`. It draws x, y and z as red, green and blue about each keypoint's own
+centre, so grey is a point at rest and a colour is a direction. A second variant suits a single
+camera, which sees the image plane better than depth. Depth becomes brightness, and the direction
+of the point from the body's centre in the image becomes its hue (`hue_key()` draws the key).
 MediaPipe's world landmarks are centred on the hips, so the hips stay grey in both, and their
 depth is an estimate from one camera, not a measurement.
 
@@ -351,20 +348,21 @@ How high does a player hold the hands, and how fast does the slide hand move? `m
 gives each chosen part's height above the hips in torso lengths, with up as up, and
 `marker_velocity()` its speed and left-right velocity in torso lengths per second, band-limited
 0.2 to 5 Hz through micromotion. Parts that are often hidden (the far knee, feet below the
-frame) get their own visibility gate; a hidden stretch stays a gap. Pass `frame=(width, height)` as
-well: a pose model places points it cannot see, such as feet below the frame, with a fair
-confidence, and those points are then gaps rather than motion.
+frame) get their own visibility gate, and a hidden stretch stays a gap. Pass `frame=(width, height)` as
+well. A pose model places points it cannot see, such as feet below the frame, with a fair
+confidence, and the frame bounds turn those points into gaps.
 
 ## Sway modes (`pose_modes()`)
 
 How does a player sway, and does it follow the music? A principal component analysis of
 head, shoulders, hips and a still reference (knees or ankles) separates the shared ways
-the body moves into modes. Each mode has loadings (how much each point moves in it), a
-time series and a dominant period. Two descriptors help to name a mode:
-`horizontal_share` (in a side view, horizontal is forward and back) and `translation`
-(near 1 when all points move the same way, a lean or a step; near 0 when they move against
-each other, a rotation). Two controls keep camera shake from being read as sway: the still
-reference's share of each mode, and the same analysis on a stretch where nobody plays.
+the body moves into modes. A mode has loadings (how much each point moves in it), a
+time series and a dominant period. Two descriptors help to name a mode.
+`horizontal_share` gives the horizontal part, which in a side view is forward and back.
+`translation` is near 1 when all points move the same way, as in a lean or a step, and near 0
+when they move against each other, as in a rotation. Two controls keep camera shake from being
+read as sway, the still reference's share of each mode and the same analysis on a stretch
+where nobody plays.
 
 ## Action functions (`function_spans()`)
 
@@ -380,20 +378,20 @@ has four functions, from the closest to the loosest link to the sound:
 - communicative: meaning or instructions for others (a cue, a nod, a bow).
 
 The categories overlap, and a function is an interpretation. The toolbox turns per-frame
-labels into spans and shares (`function_spans`, `function_summary`); the rules that decide
-the labels from the sound and the motion depend on the instrument and are written, with
-their limits, by the analysis that uses them.
+labels into spans and shares (`function_spans`, `function_summary`). The rules that decide
+the labels from the sound and the motion depend on the instrument. The analysis that uses them
+writes them, with their limits.
 
 ## Segmenting postures (`_postures`)
 
-A dancer who walks across the stage in a held T-shape is holding one posture the whole way: position changes, configuration does not. The `_postures` module cuts landmark trajectories into such held configurations, and it keeps segmentation apart from recognition. A posture is a span where the body's configuration holds still; a pose, a posture that means something, is only ever proposed as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) carries the full position/posture/pose scheme.
+A dancer who walks across the stage in a held T-shape is holding one posture the whole way. The position changes, and the configuration does not. The `_postures` module cuts landmark trajectories into such held configurations, and it keeps segmentation apart from recognition. A posture is a span where the body's configuration holds still. A pose, a posture that means something, is only ever proposed as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) carries the full position/posture/pose scheme.
 
-- `segment_postures(landmarks, fs, stability=0.1, min_duration=1.0, min_gap=0.25)`: cuts `(frames, 33, 3)` trajectories into `Posture` spans. Configurations are pelvis-centred and torso-scaled first, so the judgement is body-relative on both sides, and stationarity is judged on the fastest-moving landmark region. Frames the detector missed are unknown, not held: they never extend a posture. A recording in which the body never stops holds no postures, which is the correct answer for continuous movement, not an error.
+- `segment_postures(landmarks, fs, stability=0.1, min_duration=1.0, min_gap=0.25)`: cuts `(frames, 33, 3)` trajectories into `Posture` spans. Configurations are pelvis-centred and torso-scaled first, so the judgement is body-relative on both sides, and stationarity is judged on the fastest-moving landmark region. Frames the detector missed are unknown, not held, and they never extend a posture. A recording in which the body never stops holds no postures, which is the correct answer for continuous motion.
 - `key_postures(postures, radius=0.2)`: groups recurring postures by configuration distance, without deciding in advance which postures exist. Returns the groups sorted by total time held, longest first.
 - `average_posture(landmarks)`: the per-landmark median configuration of a whole recording, body-normalised.
-- `match_postures(postures, template, name)`: labels every posture whose configuration sits within `radius` of a template configuration; a pose defined by showing one. Postures that do not match stay exactly as they were, because an unlabelled posture is still a posture.
+- `match_postures(postures, template, name)`: labels the postures whose configuration sits within `radius` of a template configuration, so a pose is defined by showing one. Postures that do not match stay as they were.
 
-The normalisation underneath, `normalise_poses()`, is detector-agnostic: it recognises the skeleton topology by landmark count, so MediaPipe's 33 landmarks, YOLO's COCO-17 and the OpenPose skeletons all work unchanged, and an unknown skeleton can pass its own `anchors`.
+The normalisation underneath, `normalise_poses()`, is detector-agnostic. It recognises the skeleton topology by landmark count, so MediaPipe's 33 landmarks, YOLO's COCO-17 and the OpenPose skeletons all work unchanged, and an unknown skeleton can pass its own `anchors`.
 
 ### Quick example
 
@@ -410,7 +408,7 @@ print(f"{len(groups)} recurring postures, "
       f"the most-held one for {groups[0]['total_duration']:.1f} s in total")
 ```
 
-Each `Posture` carries `start`, `end`, `duration`, a body-normalised `configuration`, a `labels` dict for recognisers to write into, and a `features` dict that `describe_postures()` fills with shape numbers (`spread`, `width`, `height`, all in torso lengths). Empty `labels` is the normal state: most postures are never named.
+A `Posture` carries `start`, `end`, `duration`, a body-normalised `configuration`, a `labels` dict for recognisers to write into, and a `features` dict that `describe_postures()` fills with shape numbers (`spread`, `width`, `height`, all in torso lengths). Empty `labels` is the normal state: most postures are never named.
 
 ## Mocap I/O (`micromotion.mocap`, re-exported as `musicalgestures._mocap`)
 
@@ -445,13 +443,13 @@ result = compare_modality_envelopes(speed_video, speed_mocap, fs_video, fs_mocap
 print(f"video vs. mocap agreement: r={result['r']:.2f} over {result['n']} s")
 ```
 
-`compare_modality_envelopes` deliberately takes *precomputed* 1-D envelopes rather than computing quantity of motion itself. It resamples both to a common one-sample-per-second grid, then returns their Pearson correlation (`r`) and the number of overlapping seconds (`n`); `r` is `NaN` if fewer than 3 s overlap or either envelope is constant. Because the per-second binning uses an integer-rounded step, non-integer frame rates (e.g. 29.97 fps) drift slightly over long signals. Treat this as a validation check, not a precise-alignment tool.
+`compare_modality_envelopes` takes *precomputed* 1-D envelopes and does not compute quantity of motion itself. It resamples both to a common one-sample-per-second grid. It then returns their Pearson correlation (`r`) and the number of overlapping seconds (`n`). `r` is `NaN` if fewer than 3 s overlap or either envelope is constant. Because the per-second binning uses an integer-rounded step, non-integer frame rates (e.g. 29.97 fps) drift slightly over long signals. Treat this as a validation check, not a precise-alignment tool.
 
 ## Provenance
 
 `pose_center()` and `pose_distance()` are 2D ports of the MoCap Toolbox's `mccenter` and
 `mccumdist`. The numeric defaults of `limb_speed_from_landmarks()` and `impact_events()` are
-provisional values for 120 Hz hand data; tune them per dataset.
+provisional values for 120 Hz hand data. Tune them per dataset.
 
 ## See also
 

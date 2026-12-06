@@ -1,15 +1,14 @@
 Annotating a recording means writing down what happens and when: this phrase starts
-here, this laugh belongs to that exchange. The tools on this page prepare that work
-—cutting hours into candidate pieces, proposing where speech and laughter are—and
-then read the finished annotations back in, so a person's judgements and the measured
-signals can be analysed together.
+here, this laugh belongs to that exchange. The segmentation tools prepare that work by cutting hours into candidate pieces
+and proposing where speech and laughter are. They then read the finished annotations back
+in, so that a person's judgements and the measured signals can be analysed together.
 
-Hours of video defeat the usual approach: you cannot scrub a two-and-a-half-hour session
-looking for the interesting parts, and a motiongram of one is a thin smear.
+Hours of video defeat the usual approach. Scrubbing through a two-and-a-half-hour session
+to find the interesting parts is impractical, and a motiongram of such a session is a thin smear.
 
 ## 1. Extract once, read many times
 
-`extract_tracks` walks the file once and writes quantity of motion and both motiongram axes (row and column means of the motion frame) into preallocated memory-mapped files, then one more ffmpeg pass writes the true videograms (means of the picture) beside them; `read_columns` builds the pyramid levels it needs on first use, so any time range can then be read at any width without touching the video again. The returned dict (and `tracks.json`) carries `analysis_dir`, the folder everything landed in.
+`extract_tracks` walks the file once and writes quantity of motion and both motiongram axes (row and column means of the motion frame) into preallocated memory-mapped files. One more ffmpeg pass then writes the true videograms (means of the picture) beside them. `read_columns` builds the pyramid levels it needs on first use, so any time range can then be read at any width without touching the video again. The returned dict (and `tracks.json`) carries `analysis_dir`, the folder everything landed in.
 
 ```python
 from musicalgestures._tracks import extract_tracks, build_pyramid, check_tracks
@@ -36,9 +35,9 @@ laughs = laughter_segments(y, sr=32000)       # where laughter probably is
 
 Two cautions.
 
-**Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level; on one recording that cost twenty-eight times the detected speech.
+**Check the channels before making a file mono.** `ffmpeg -ac 1` averages them, which is right for a stereo pair and wrong for two unrelated inputs. Averaging a room microphone with a dead channel halves the level. On one recording that cost twenty-eight times the detected speech.
 
-`laughter_segments` returns proposals, not findings, and its scores sit low: a threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
+`laughter_segments` returns proposals, not findings, and its scores sit low. A threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
 
 ## 3. Cut motion into spans, and build the levels
 
@@ -62,7 +61,7 @@ to_elan(h, 'session.mp4', 'session.eaf', nest=False,
         vocabularies={'quality': ['light', 'heavy', 'sudden', 'sustained']})
 ```
 
-`nest=False` gives independent tiers. Nesting is right for a hierarchy—actions inside phrases inside parts—and wrong for layers that merely coincide: speech is not inside motion. `vocabularies` gives the annotator a drop-down, which is what stops `ENJOYMENT`, `Enjoyment` and `enjoyment` becoming three categories.
+`nest=False` gives independent tiers. Nesting is right for a hierarchy—actions inside phrases inside parts—and wrong for layers that merely coincide, such as speech and motion. `vocabularies` gives the annotator a drop-down, which stops `ENJOYMENT`, `Enjoyment` and `enjoyment` becoming three categories.
 
 ## 5. Look at what is there
 
@@ -78,19 +77,19 @@ zoomable_page('session_analysis', duration_s, 'zoom.html', hierarchy=h,
               video={'videogram': vg, 'motiongram': mg})  # switchable strips
 ```
 
-`concordance` is the one with no equivalent elsewhere in the toolbox: it puts every instance of a category side by side. Coding 183 of something one at a time, hours apart, is how a category drifts.
+`concordance` puts every instance of a category side by side, which no other function in the toolbox does. Coding 183 instances one at a time, hours apart, lets a category drift.
 
-`zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. It says on the picture when you have zoomed past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock; `video=` takes named (rows, time) arrays—a videogram and a motiongram, say—with a switch when there is more than one; and `player=` puts the recording itself above the strips, referenced by relative name so the page still needs no server: click the timeline to seek, and a playhead crosses every band. For any single video, `MgVideo.zoompage()` builds the whole page in one call, extraction and all.
+`zoomable_page` writes a single offline HTML file. Scroll to zoom, drag to pan, `0` to reset. The picture shows a notice when the zoom goes past the data it contains. `audio=` adds a band that switches between waveform and spectrogram on the same clock. `video=` takes named (rows, time) arrays, such as a videogram and a motiongram, with a switch when there is more than one. `player=` puts the recording itself above the strips, referenced by relative name so the page still needs no server. Click the timeline to seek, and a playhead crosses all the bands. For any single video, `MgVideo.zoompage()` builds the whole page in one call, extraction and all.
 
 ### A player page for the person in the recording
 
 The zoomable page is for an analyst. `player_page()` is for the musician or dancer who
-wants to look at their own recording: it plays the video with a cursor over a spectrogram,
+wants to look at their own recording. It plays the video with a cursor over a spectrogram,
 curves such as pitch, and a lane of annotations, and lists the annotations beside the
-video as sentences. Every strip, curve and note can be clicked to go there, sections (the
+video as sentences. A click on a strip, curve or note jumps to its time, sections (the
 pieces of a programme) are buttons, and keypoint tracks are drawn over the video as short
 trails. Two takes can be played side by side (with more takes, two pickers choose the pair),
-and pairs of matching times keep them at the same place in the music when you click or press
+and pairs of matching times keep them at the same place in the music when the viewer clicks or presses
 play.
 
 ```python
@@ -100,16 +99,16 @@ player_page('page/index.html', [dict(label='Take 1', video='take1.mp4', duration
             annotations=[dict(start=42, end=43, kind='listen', text='Listen here.')])])
 ```
 
-For a page meant for a student, the overlay can start off (`trails=False`), the explanation can
-fold away under a title (`description_label=`) so the video is visible on opening (any description
-or take summary longer than `fold_over`, 200 characters by default, is folded closed anyway), and a research
+For a page meant for a student, the overlay can start off (`trails=False`), and the explanation can
+fold away under a title (`description_label=`) so the video is visible on opening. Any description
+or take summary longer than `fold_over`, 200 characters by default, is folded closed anyway. A research
 view can sit behind its own button (a strip with `toggle=`). A motiongram strip with the
-positions of tracked points drawn on it (`overlays`) reads well for a musician: in a side view of
-a trombone the slide end goes down and up as the slide goes out and in.
+positions of tracked points drawn on it (`overlays`) reads well for a musician. In a side view of
+a trombone, the slide end goes down and up as the slide goes out and in.
 
 The page is one HTML file with everything embedded except the video, which it names by a
-relative path (an absolute path is refused); send the folder, not the page. The full example
-below has a section, a spectrogram strip and a pitch curve:
+relative path (an absolute path is refused). Send the folder, not the page alone. This fuller
+example has a section, a spectrogram strip and a pitch curve:
 
 ```python
 player_page('page/index.html', [dict(
@@ -122,7 +121,7 @@ player_page('page/index.html', [dict(
 
 ### A coherent display
 
-`coherent_figure()` stacks the views a musician wants to read together on one time axis: a
+`coherent_figure()` stacks the views a musician wants to read together on one time axis. The rows are a
 constant-Q (Brown, 1991) pitch view over the instrument's range with the pitch line and the written notes as
 boxes (a slip is a line outside its box), intonation per note with the ±20 cent band, tempo
 relative to another recording from their alignment (`relative_tempo()`, which returns nothing
@@ -144,9 +143,9 @@ The row kinds and their keys are listed on [`_coherent`](https://fourms.github.i
 ### Trimming to the performance
 
 `trim_to_performance()` cuts a recording at the start and the end only, which is what a
-request for one unedited take allows: from a lead before the first active span (a played
+request for one unedited take allows. The cut runs from a lead before the first active span (a played
 note) to a tail after the last, never inside speech at either end. A stream copy keeps the
-original quality and starts on the last keyframe before the lead; `precise=True` re-encodes
+original quality and starts on the last keyframe before the lead, while `precise=True` re-encodes
 for an exact start. The cut points are written beside the output as JSON.
 
 ```python
@@ -155,7 +154,7 @@ trim_to_performance('take.mp4', 'take_trimmed.mp4', active=note_spans, avoid=spe
                     lead=2.0, tail=3.0)
 ```
 
-## 6. What in the recording is not the person you are studying
+## 6. What in the recording is not the participant
 
 ```python
 from musicalgestures._plate import room_plate, occupancy_track, restless_regions
@@ -165,16 +164,16 @@ idx, occ = occupancy_track('session.mp4', plate)  # how much of the frame is a p
 mask = restless_regions(stack)                    # pixels that change regardless
 ```
 
-`room_plate` takes the per-pixel median over sampled frames, not the mean: a mean keeps
+`room_plate` takes the per-pixel median over sampled frames. A mean would keep
 a faint ghost of everyone who crossed, and subtracting a ghost leaves holes shaped like
-people. Occupancy then answers what quantity of motion cannot: somebody standing still has
+people. Occupancy then measures what quantity of motion cannot, since somebody standing still has
 no motion and plenty of occupancy.
 
 `restless_regions` marks what changes whether or not anyone is there: a screen showing a
 video call, a window, somebody sitting at a table. On one corpus that was 2.8 to 7.1 per
-cent of all measured motion. Median absolute deviation rather than range, because a screen
-changes in nearly every frame while a dancer occupies a pixel occasionally, and a range marks
-both alike, which would mask the dancer along with the distraction.
+cent of all measured motion. It uses the median absolute deviation, not the range, because a screen
+changes in nearly every frame while a dancer occupies a pixel only occasionally. A range marks
+both alike and would mask the dancer along with the distraction.
 
 ## 7. Bring somebody else's annotations in
 
@@ -186,7 +185,7 @@ theirs = read_elan_csv('their_export.csv')       # keeps which media it describe
 offset, r, agree, tried = align_by_audio(their_env, our_env, fs=20.0)
 ```
 
-`read_elan_csv` keeps the provenance line naming the file the times belong to, because taking the numbers and discarding that is how annotations land silently on the wrong timeline. `align_by_audio` finds where a short recording sits inside a long one, which is what puts them right.
+`read_elan_csv` keeps the provenance line naming the file the times belong to, because annotations separated from that line can land silently on the wrong timeline. `align_by_audio` finds where a short recording sits inside a long one, and that offset puts them right.
 
 ## 8. Describe the room itself
 
@@ -195,17 +194,17 @@ from musicalgestures._soundscape import soundscape_features
 F = soundscape_features('session.mp4')     # a video is a valid input
 ```
 
-Level, spectral centroid, flatness, and ten octave bands at 1 Hz, so they join a motion
-series. Worth doing before comparing two recordings: on one corpus, two rooms recording the
-same event differed by 17–22 dB in the octave where speech lives, which no amount of level
+`soundscape_features` computes level, spectral centroid, flatness, and ten octave bands at 1 Hz,
+so they join a motion series. Run it before comparing two recordings. On one corpus, two rooms
+recording the same event differed by 17–22 dB in the octave where speech lives, which no level
 normalisation recovers.
 
 ## What to distrust
 
 - **File length**, for anything preallocated or still being written.
-- **A threshold that looks reasonable.** Take it from the distribution and say what you took.
-- **A self-similarity matrix you have not tested.** `structure_map` always produces a plausible picture; check it against something you already know before believing it. Its docstring carries the numbers from when it did not work.
-- **An offset between two rooms that hear each other.** That is a clock offset *plus* a network latency, and the two separate: the correlation has two peaks, whose midpoint is the offset and whose separation is the round trip.
+- **A threshold that looks reasonable.** Take it from the distribution and report the value.
+- **An untested self-similarity matrix.** `structure_map` always produces a plausible picture, so check it against a known structure before trusting it. Its docstring carries the numbers from when it did not work.
+- **An offset between two rooms that hear each other.** That is a clock offset *plus* a network latency, and the two separate. The correlation has two peaks, whose midpoint is the offset and whose separation is the round trip.
 
 ## See also
 

@@ -1,7 +1,7 @@
-A concert video answers two questions that no motion measure can: how many people are
-performing, and is the picture moving because they move, or because the camera does?
-Both are read from the video alone, and both are cheap once the recording has been
-walked through once.
+A concert video can answer two questions that no motion measure can. How many people are
+performing? And is the picture moving because the performers move, or because the camera
+does? Both answers come from the video alone, and both are cheap to compute once the
+recording has been processed.
 
 ## Who is on stage
 
@@ -15,7 +15,7 @@ mg.performer_count(det, start_s=378, end_s=668)      # {'estimate': 1, 'median':
 A person detector finds the audience too: heads and shoulders in the lower part of the
 frame, cut off by the bottom edge. Performers stand or sit on a raised stage, so their
 heads are in the upper half of the picture. `on_stage` keeps those boxes and drops the
-rest; that one geometric fact separates the two well enough in an ordinary hall. The
+rest. In an ordinary hall, this one geometric fact separates the two well enough. The
 detections are plain dicts with normalised box coordinates, so they cache as JSON next to
 the recording and any span can be counted later without re-running the detector.
 
@@ -27,7 +27,7 @@ reported beside it so the variation in framing stays visible.
 
 The motion analyses look at the whole frame. With two dancers, or a performer and an
 instrument, they cannot say whose motion they measure. `track_masks` follows each person
-with SAM 2 (Segment Anything Model 2) and gives one mask per person per sample; the motion
+with SAM 2 (Segment Anything Model 2) and gives one mask per person per sample. The motion
 analyses can then be restricted to one of them.
 
 ```python
@@ -39,27 +39,27 @@ m = mg.mask_motion("duo.mp4", track)               # motion inside each mask, 25
 mg.MgVideo("duo.mp4").motion(mask=track, mask_object=1)   # the usual motion outputs, for person 1 alone
 ```
 
-Without boxes, people are detected at 20, 40, 60 and 80 s and the frame with most
-detections prompts SAM 2; give `boxes` (normalised `x1, y1, x2, y2`) to choose the objects
-yourself, an instrument for example. Tracking runs in one-minute chunks, forward and backward
-from the prompt frame, and with `redetect=True` each chunk starts from new detections matched
+Without boxes, people are detected at 20, 40, 60 and 80 s, and the frame with the most
+detections prompts SAM 2. Give `boxes` (normalised `x1, y1, x2, y2`) to choose the objects
+by hand, for example an instrument. Tracking runs in one-minute chunks, forward and backward
+from the prompt frame. With `redetect=True`, each chunk starts from new detections matched
 to the carried masks, which keeps a mask from sliding onto the floor or a foot over a long
 recording. The track is saved beside the video as `<video>_masks.npz` and read back with
 `MaskTrack.load`.
 
 `mask_holding` counts, per person, the samples where the mask is empty (lost), where its
 centre jumps, where it shares half its pixels with another mask (merged, where identities
-can swap) and where its area has drifted far from the prompt box, and gives the longest run
-without any of them. Dancers apart are held for an hour; dancers in contact are not, and the
+can swap) and where its area has drifted far from the prompt box. It also gives the longest
+run without any of them. Dancers apart are held for an hour. Dancers in contact are not, and the
 merged share says how much of the recording that affects. Look at the masks drawn over the
 video as well before trusting a series.
 
 SAM 2 needs PyTorch with CUDA and is installed from its repository, since it is not on PyPI
 under its own name: `pip install huggingface_hub "git+https://github.com/facebookresearch/sam2.git"`.
 Detection needs the `yolo` extra. On a laptop GPU the tracking takes about 20 seconds per
-minute of video. Check the number of objects it reports against the people present: in a
-dark room with stage lights a detector misses some, or boxes one person twice, and `boxes`
-sets the prompts by hand.
+minute of video. Check the number of objects it reports against the people present. In a
+dark room with stage lights, a detector misses some people or boxes one person twice, and
+`boxes` then sets the prompts by hand.
 
 ## Camera cuts and pan/tilt/zoom
 
@@ -73,29 +73,29 @@ mg.camera_state_at(cam, [400.0, 401.0])             # 'still' | 'moving' | 'cut'
 
 Between consecutive frames of the proxy, ORB features and a partial-affine RANSAC fit give
 a translation, a scale change and an inlier count. Consistent geometry with a shift or a
-zoom is a camera move; no consistent geometry together with a large change of the picture
-is a cut; everything else is still. Two things follow:
+zoom is a camera move. No consistent geometry together with a large change of the picture
+is a cut, and everything else is still. Two things follow:
 
 1. **Motion without the camera.** Mask the seconds where the camera moved or cut before
-   summarising quantity of motion, a motiongram or an envelope. Otherwise the biggest
-   "gesture" in a piece is a pan.
+   summarising quantity of motion, a motiongram or an envelope. Otherwise a pan can become
+   the biggest "gesture" in a piece.
 2. **Counting per framing.** `performer_count(det, a, b, camera=cam)` changes the unit to a
    *framing*, a still run of at least ten seconds. Each framing gets the 75th percentile of
-   its counts, and the widest framing is the estimate, the tightest the `low` value.
+   its counts. The widest framing gives the estimate and the tightest gives the `low` value.
 
-On an IMV concert with a moving camera (14 % of the time moving, 25 cuts) the framing rule
+On an IMV concert with a moving camera (14% of the time moving, 25 cuts) the framing rule
 was exact for a solo pianist, a guitar-and-bass duo and a five-piece band, where the plain
 percentile had counted the audience in the band's wide shot as two more performers. A
-seventeen-voice choir came out as seven: singers occlude each other, and no rule about
-boxes fixes that. Say so when you report the number.
+seventeen-voice choir came out as seven, since singers occlude each other and no rule about
+boxes fixes that. Report this limitation together with the number.
 
 ## Lecture halls
 
-A lecture or a defence differs from a concert in two ways. There is no raised stage, so the
-audience filter has nothing to key on: pass `head_below=1.0, cut_head_below=1.0` to switch it
-off. And the widest framings show the hall and the projected slides, whose figures are not the
-speakers, so count the *typical* framing instead of the widest:
-`performer_count(det, a, b, camera=cam, stat="typical")` takes the median over framings. On a
+A lecture or a defence differs from a concert in two ways. First, there is no raised stage, so
+the audience filter has nothing to key on. Pass `head_below=1.0, cut_head_below=1.0` to switch it
+off. Second, the widest framings show the hall and the projected slides, whose figures are not the
+speakers, so count the *typical* framing, not the widest.
+The call `performer_count(det, a, b, camera=cam, stat="typical")` takes the median over framings. On a
 PhD defence this gave 1, 1, 2, 2 for the trial lecture, the introduction and the two opponent
 discussions, where the widest framing had counted the figures in the slides.
 
@@ -109,12 +109,12 @@ A 36 GB 1080p50 recording decodes on the GPU when the ffmpeg input options are p
   no longer separates them.
 - `camera_motion` was tuned on a tripod-mounted PTZ camera. A handheld camera is "moving"
   almost all the time, which is correct but leaves few framings to count in.
-- A folder written by an older release may hold the motion means under the videogram name;
+- A folder written by an older release may hold the motion means under the videogram name.
   `read_columns` warns when it meets one.
 
-All of this is used together in [avsegmenter](https://github.com/fourMs/avsegmenter), which turns a
+[avsegmenter](https://github.com/fourMs/avsegmenter) combines all of these functions. It turns a
 concert or lecture recording into parts, pieces, speaker turns and a web player with an advanced
-research view, plus EBUCore / IIIF / PREMIS / METS metadata for deposit.
+research view, and adds EBUCore / IIIF / PREMIS / METS metadata for deposit.
 
 ## Reference
 

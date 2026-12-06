@@ -1,8 +1,7 @@
 What does installing the toolbox involve? Two things: Python, which runs the analysis,
-and FFmpeg, which reads and writes the video files. If you have never installed a
-Python package before, the short version is one line in a terminal, and everything on
-this page beyond that line is for when something on your machine differs from the
-common case.
+and FFmpeg, which reads and writes the video files. On most machines, the toolbox
+installs with one line in a terminal. The rest of the instructions cover machines that
+differ from the common case.
 
 The toolbox works on Linux, macOS and Windows.
 
@@ -11,61 +10,61 @@ The toolbox works on Linux, macOS and Windows.
 The tutorial notebook runs in Google Colab, in the browser. Open it
 [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb),
 uncomment and run the first code cell (it installs the toolbox and FFmpeg in the Colab
-session), restart the session when Colab asks, and run the cells in order. This is a good
-way to see what the toolbox does before installing it on your own computer.
+session), restart the session when Colab asks, and run the cells in order. The notebook
+shows what the toolbox does before it is installed on a local computer.
 
 ## Installation
 
-1. Python: the toolbox needs Python 3.10 or newer and is tested on 3.10 to 3.14. If you do not know where to start, install [Anaconda](https://www.anaconda.com/download), which gives you Python, Jupyter and many other useful libraries, or the installer from [python.org](https://www.python.org/downloads/).
-2. FFmpeg: the toolbox uses many functions from the multimedia library [FFmpeg](https://ffmpeg.org/download.html). See below for OS-specific install advice.
+1. Python: the toolbox needs Python 3.10 or newer and is tested on 3.10 to 3.14. [Anaconda](https://www.anaconda.com/download) is a common starting point, since it includes Python, Jupyter and many other libraries. The installer from [python.org](https://www.python.org/downloads/) also works.
+2. FFmpeg: the toolbox uses many functions from the multimedia library [FFmpeg](https://ffmpeg.org/download.html). The [OS-specific instructions](#os-specific-installation-instructions) cover each platform.
 3. The toolbox: open a terminal (Terminal on macOS, the Anaconda Prompt or PowerShell on Windows) and type `pip install musicalgestures`. This also pulls in the other Python libraries it needs (e.g. pandas, numpy, librosa).
 4. Check: start Python or IPython and type `import musicalgestures as mg`. If no error appears, the toolbox is installed.
-5. First steps: run the [tutorial notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) in Jupyter, or follow the [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on the docs site. Both use the two example videos that come with the toolbox, so you need no footage of your own.
+5. First steps: run the [tutorial notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb) in Jupyter, or follow the [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on the docs site. Both use the two example videos that come with the toolbox, so no other footage is needed.
 
 ## Download
 
-If you want to download the latest version of the toolbox (which may not yet have been released on PyPi), you can download the latest version from [the repository](https://github.com/fourMs/MGT-python) as a zip file or using git: 
+The latest version of the toolbox, which may not yet be released on PyPI, can be downloaded from [the repository](https://github.com/fourMs/MGT-python) as a zip file or with git:
 
     git clone https://github.com/fourMs/MGT-python.git
 
-Then, you need to install it by typing `pip install . ` from the location of the files. 
+Then install it by typing `pip install .` in the folder with the files.
 
-For standard use, however, the PyPi install option (above) is recommended. 
+For standard use, the PyPI install in the [Installation](#installation) section is recommended.
 
 ## OS-specific installation instructions
 
 ### Linux
 
-You can install FFmpeg with: 
+Install FFmpeg with:
 
 `sudo apt install ffmpeg`
 
-You must also have some GStreamer plugins for working with h264-compressed video files:
+Some GStreamer plugins are also needed for h264-compressed video files:
 
 `sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-ugly`
 
 ### macOS
 
-On macOS, you can install FFmpeg via [Homebrew](https://brew.sh/):
+On macOS, install FFmpeg via [Homebrew](https://brew.sh/):
 
 `brew install ffmpeg`
 
-If there is an error with creating symbolic links during the installation, try fixing it via `brew unlink vde`.
+If creating symbolic links fails during the installation, try `brew unlink vde`.
 
 ### Windows
 
-The shortest route is the Windows package manager: open PowerShell and type `winget install Gyan.FFmpeg`, then open a new terminal so that it finds FFmpeg. To install it by hand instead, you first need to download the [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z) compressed folder. Unzip it, rename it to ffmpeg, and move it to the root of your C: drive. Additionally, you need to run `cmd` as an administrator (press The Windows key+R, type `cmd`, and press Control+Shift+Enter) and set the environment path variable for FFmpeg by running the following command:
+The shortest route is the Windows package manager. Open PowerShell, type `winget install Gyan.FFmpeg`, and then open a new terminal so that it finds FFmpeg. To install it by hand, download the [FFmpeg](https://www.gyan.dev/ffmpeg/builds/ffmpeg-git-full.7z) compressed folder. Unzip it, rename it to ffmpeg, and move it to the root of the C: drive. Then run `cmd` as an administrator (press the Windows key+R, type `cmd`, and press Control+Shift+Enter) and set the environment path variable for FFmpeg with this command:
 
 `setx /m PATH "C:\ffmpeg\bin;%PATH%"`
 
-Restart your computer and verify the installation by running `ffmpeg -version`.
+Restart the computer and verify the installation by running `ffmpeg -version`.
 
 
 ## Pose models
 
 For the default MediaPipe backend, install the optional extra with `pip install "musicalgestures[pose]"` (the quotation marks keep the square brackets from being read by the shell, which zsh on macOS needs). Model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required).
 
-Which pose backends run depends on your OpenCV: on OpenCV 5 only MediaPipe does.
+Which pose backends run depends on the OpenCV version. On OpenCV 5, only MediaPipe does.
 [Pose estimation](https://fourms.github.io/MGT-python/installation/#pose-estimation) on the docs
 site gives the details, and [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) shows what
 the backends return.

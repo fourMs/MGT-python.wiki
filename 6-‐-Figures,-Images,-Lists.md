@@ -1,6 +1,6 @@
-Every analysis hands something back: a picture, a video, or a plot. This page is about
-what those returned things are and how to show, save and combine them, including the
-naming rule that lets you find a result again later on the object you made it from.
+Every analysis hands something back: a picture, a video, or a plot. The returned objects
+can be shown, saved and combined, and each is also stored under a fixed name on the object
+it was made from.
 
 Analysis methods return one of three result types:
 
@@ -10,11 +10,11 @@ Analysis methods return one of three result types:
 
 ## Showing a result
 
-Result objects do not render themselves as the last expression of a notebook cell. Call `show()` to display one, which keeps a single, predictable display and avoids duplicate output. If you need an HTML snippet programmatically, `MgImage` and `MgFigure` provide it via `to_html()`.
+Result objects do not render themselves as the last expression of a notebook cell. Call `show()` to display one, which keeps a single, predictable display and avoids duplicate output. For an HTML snippet in code, `MgImage` and `MgFigure` provide `to_html()`.
 
 ## MgFigure: a plot together with its data
 
-`MgFigure` wraps a Matplotlib figure alongside the data used to draw it, so you can display, inspect and reuse it:
+`MgFigure` wraps a Matplotlib figure alongside the data used to draw it, so that the figure can be displayed, inspected and reused:
 
 ```python
 import musicalgestures as mg
@@ -53,7 +53,7 @@ motiongrams[0].show()   # x-motiongram
 motiongrams[1].show()   # y-motiongram
 ```
 
-You can also build one yourself, and standard list operations work as expected:
+An `MgList` can also be built by hand, and standard list operations work on it:
 
 ```python
 spectrogram = mv.audio.spectrogram()
@@ -88,19 +88,18 @@ looks them up, which is why `mv.show(key='plot')` finds a plot only after
 [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/)
 page.
 
-The naming convention: an attribute says what it holds and ends with its type,
-so a motiongram picture is `motiongram_x_image`, a plot is
-`motion_plot_image`, and the average frame `pixelarray()` computes is stored
-as `frameaverage_image`. A handful of shorter names from earlier releases
-still resolve as deprecated aliases and disappear at 2.0; if a warning names
-one, switch to the name it points at.
+Each attribute name says what it holds and ends with its type. A motiongram
+picture is `motiongram_x_image`, a plot is `motion_plot_image`, and the average
+frame `pixelarray()` computes is stored as `frameaverage_image`. A handful of
+shorter names still resolve as deprecated aliases and disappear at 2.0. If a
+warning names one, switch to the name it points at.
 
 The gram names follow the position axis each gram keeps, which also names the
 motion it shows. The x-motiongram keeps horizontal position, shows sideways
 travel, and is the tall picture with time running downward. The y-motiongram
 keeps vertical position, shows rising and falling, and is the wide picture with
-time running rightward. If you find the pictures easier to name than the axes,
-`show()` also accepts the orientation keys `mgh` and `mgv`.
+time running rightward. `show()` also accepts the orientation keys `mgh` and
+`mgv`, which are named after the pictures.
 
 ## Collecting and stacking results
 
