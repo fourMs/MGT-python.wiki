@@ -22,28 +22,19 @@ If a term is new (motiongram, videogram, quantity of motion, pose estimation),
 site explains it in a few lines, and the
 [Gallery](https://fourms.github.io/MGT-python/gallery/) shows a picture of each.
 
-The wiki reads in order: each chapter opens with the idea in plain words and then
-deepens, so a dance student and a signal-processing researcher can start at the same
-page and stop at different depths. The later chapters assume the earlier ones.
-
-## Related packages
-
-[ambiscape](https://github.com/fourMs/ambiscape) (soundscapes and sound-event tagging), [musiscape](https://github.com/fourMs/musiscape) (music collections and concert segmentation) and [avsegmenter](https://github.com/fourMs/avsegmenter) (whole concert and lecture recordings: segmentation, players, archival metadata) build on this toolbox.
-
-## Other ways in
-
-1. [Quick Start](https://fourms.github.io/MGT-python/quickstart/) on the docs site
-2. [Tutorial notebook](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb), which can also be run [in Colab](https://colab.research.google.com/github/fourMs/MGT-python/blob/master/musicalgestures/MusicalGesturesToolbox.ipynb)
-3. [Example scripts](https://github.com/fourMs/MGT-python/blob/master/examples/README.md) in the repository
-4. [Documentation site](https://fourms.github.io/MGT-python/), the reference
+The [example scripts](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
+in the repository run end to end, and the [documentation site](https://fourms.github.io/MGT-python/)
+is the reference for every function.
 
 What changed in each release is kept in one place, the [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md), rather than repeated here.
 
 ## The course, chapter by chapter
 
-The chapters read in order: basics first, then looking, then measuring and
-segmenting, then annotating, and the special formats last. Later chapters assume the
-earlier ones. Concepts and quick reference live on the
+Each chapter opens with the idea in plain words and then deepens, so a dance student and a
+signal-processing researcher can start at the same page and stop at different depths. The
+chapters read in order, basics first, then looking, then measuring and segmenting, and the
+specialist formats last; later chapters assume the earlier ones. Concepts and quick reference
+live on the
 [documentation site](https://fourms.github.io/MGT-python/); this wiki is where the
 toolbox is taught.
 
@@ -56,7 +47,7 @@ toolbox is taught.
 
 ### Looking
 
-- [Video Analysis](4-‐-Video‐based-Processes): Motion analysis and visualisation
+- [Video Analysis](4-‐-Video‐based-Processes): Pictures of motion: motiongrams, density and recency, silhouettes, chronophotography
 - [Filtering Effects](5-‐-The-Effects-of-Filtering): Understanding filter parameters
 - [Output Management](6-‐-Figures,-Images,-Lists): Working with results
 - [Function Chaining](7-‐-Chaining): Combining multiple operations
@@ -65,8 +56,8 @@ toolbox is taught.
 ### Measuring and segmenting
 
 - [Audio Analysis](9-‐-Audio‐based-Processes): Audio processing functions
-- [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture): `MgVideo.pose()` skeleton rendering; landmark-trajectory extraction; pose-derived limb speed/impacts; QTM mocap I/O
-- [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment): Canonical peak-picker; stroke/cycle segmentation and accelerando fitting; lead/lag estimation, event matching, cross-source agreement
+- [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture): Skeletons from video, landmark trajectories, postures and body parts over time, motion-capture files
+- [Pulse, Cycles and Alignment](11-‐-Pulse,-Cycles-and-Alignment): Motion tempo and its levels in a video; peak-picking; stroke and cycle segmentation; lead and lag between two streams
 - [Segmentation and Annotation](12-‐-Segmentation-and-Annotation): Turning a long recording into material a person can annotate
 
 ### Specialist toolkits and formats
@@ -95,6 +86,7 @@ several implementations, so the same measure computed in two of them agrees.
 | [ambiscape](https://github.com/fourMs/ambiscape) | soundscapes: the sonic ambience of a place | [wiki](https://github.com/fourMs/ambiscape/wiki) |
 | [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | [wiki](https://github.com/fourMs/musiscape/wiki) |
 | [micromotion](https://github.com/fourMs/micromotion) | human micromotion: quantity of motion from markers, accelerometers, belts and force plates | [wiki](https://github.com/fourMs/micromotion/wiki) |
+| [avsegmenter](https://github.com/fourMs/avsegmenter) | whole concert and lecture recordings: segmentation, players, archival metadata | [repository](https://github.com/fourMs/avsegmenter) |
 
 
 ## Citing musicalgestures

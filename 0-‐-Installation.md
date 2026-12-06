@@ -1,7 +1,3 @@
-For complete documentation see [Installation](https://fourms.github.io/MGT-python/installation/) on the docs site.
-
----
-
 What does installing the toolbox involve? Two things: Python, which runs the analysis,
 and FFmpeg, which reads and writes the video files. If you have never installed a
 Python package before, the short version is one line in a terminal, and everything on
@@ -69,9 +65,10 @@ Restart your computer and verify the installation by running `ffmpeg -version`.
 
 For the default MediaPipe backend, install the optional extra with `pip install "musicalgestures[pose]"` (the quotation marks keep the square brackets from being read by the shell, which zsh on macOS needs). Model weights are downloaded automatically on first use via Python's `urllib` (cross-platform, no `wget` or download scripts required).
 
-**On OpenCV 5, MediaPipe is not optional.** OpenCV removed its Caffe importer in 5.0, and the OpenPose backends (`body_25`, `coco`, `mpi`) are Caffe models, so they cannot run there at all. Without MediaPipe installed, `pose()` raises a `MgDependencyError` naming the two ways out: install MediaPipe, or install OpenCV 4 (`pip install 'opencv-python<5'`) if you need the OpenPose skeletons. The two backends are not interchangeable: MediaPipe returns 33 landmarks against BODY_25's 25, so switching changes what the columns mean.
-
-On OpenCV 4 the fallback still works: without MediaPipe, `pose()` uses the OpenPose `body_25` backend, which auto-downloads its weights on first use. See [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) for pose rendering, landmark-trajectory extraction, and motion-capture I/O documentation.
+Which pose backends run depends on your OpenCV: on OpenCV 5 only MediaPipe does.
+[Pose estimation](https://fourms.github.io/MGT-python/installation/#pose-estimation) on the docs
+site gives the details, and [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture) shows what
+the backends return.
 
 ## Optional extras
 
