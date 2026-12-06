@@ -47,7 +47,7 @@ videograms = mv.videograms()    # returns MgList[MgImage, MgImage]
 videograms.show(key='horizontal')
 ```
 
-Two methods build on the motiongram. `sonomotiongram()` turns it back into sound (Jensenius & Godøy, 2013): the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim; Griffin & Jae Lim, 1984). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic motion appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
+Two methods build on the motiongram. `sonomotiongram()` turns it back into sound (Jensenius & Godøy, 2013): the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim; Griffin & Lim, 1984). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic motion appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
 
 ## One image from a whole clip: density and recency
 
@@ -375,7 +375,7 @@ them with `motionvectors()` needs only FFmpeg.
 
 - Bobick, A. F., & Davis, J. W. (2001). The recognition of human movement using temporal templates. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 23(3), 257–267.
 - Braun, M. (1992). *Picturing Time. The work of Etienne-Jules Marey (1830-1904)*. The University of Chicago Press.
-- Griffin, D., & Jae Lim (1984). Signal estimation from modified short-time Fourier transform. *IEEE Transactions on Acoustics, Speech, and Signal Processing*, 32(2), 236–243. https://doi.org/10.1109/TASSP.1984.1164317
+- Griffin, D. W., & Lim, J. S. (1984). Signal estimation from modified short-time Fourier transform. *IEEE Transactions on Acoustics, Speech, and Signal Processing*, 32(2), 236–243. https://doi.org/10.1109/TASSP.1984.1164317
 - Jensenius, A. R. (2006). Using motiongrams in the study of musical gestures. *Proceedings of the International Conference on New Interfaces for Musical Expression*, 499–502. https://www.duo.uio.no/handle/10852/26923
 - Jensenius, A. R. (2013). Some video abstraction techniques for displaying body movement in analysis and performance. *Leonardo*, 46(1), 53–60. https://doi.org/10.1162/LEON_a_00485
 - Jensenius, A. R., & Godøy, R. I. (2013). Sonifying the shape of human body motion using motiongrams. *Empirical Musicology Review*, 8(2), 73–83. http://urn.nb.no/URN:NBN:no-40244
