@@ -1,7 +1,3 @@
-Background concepts rather than API. For the classes and their methods see [Core Classes](https://fourms.github.io/MGT-python/user-guide/core-classes/) on the docs site.
-
----
-
 A video is a stack of photographs shown quickly, usually 25 to 50 of them per second.
 That simple fact is what makes video analysable: if you can compare one photograph
 with the next, you can measure what changed, and what changed is motion. Everything
@@ -96,3 +92,7 @@ Even though a controlled environment may be the best choice from a purely scient
 -   Image quality: It is always best to record at the highest possible spatial (number of pixels), temporal (frames per second), and compression (format and ratio) settings the camera allows for. However, the most important thing is to find a balance between image quality, file size, and processing time.
 
 As mentioned, a video recording can be used as the starting point for qualitative and quantitative analysis. The following pages look at several possibilities, moving from more qualitative visualisation methods to advanced motion capture techniques.
+
+## Reference
+
+- [Core Classes](https://fourms.github.io/MGT-python/user-guide/core-classes/) on the documentation site: the classes and their methods

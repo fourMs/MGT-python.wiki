@@ -1,7 +1,3 @@
-For complete documentation see [Preprocessing](https://fourms.github.io/MGT-python/user-guide/preprocessing/#output-file-names-and-overwriting) on the docs site.
-
----
-
 Every analysis writes files, and after an afternoon of work a folder can hold dozens.
 The naming rules here decide what each file is called and whether a re-run replaces
 the old file or sits beside it. They are worth two minutes before your first long session, and
@@ -19,3 +15,7 @@ import musicalgestures as mg
 mv = mg.MgVideo('/path/to/video.avi')
 mv.history(target_name='/output/my_history.avi', overwrite=False)   # keep every run
 ```
+
+## Reference
+
+- [Output file names and overwriting](https://fourms.github.io/MGT-python/user-guide/preprocessing/#output-file-names-and-overwriting) on the documentation site

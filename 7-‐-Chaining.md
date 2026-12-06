@@ -1,7 +1,3 @@
-For complete documentation see [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/) on the docs site.
-
----
-
 Analyses often come in sequences: trim the video, extract the motion, draw the
 motiongram. Because every method returns the object it produced, a sequence can be
 written as one line, each call feeding the next, like a sentence rather than a list of
@@ -30,3 +26,7 @@ mv.history()
 mv.show(key='motion')
 mv.show(key='history')
 ```
+
+## Reference
+
+- [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/#method-chaining) on the documentation site

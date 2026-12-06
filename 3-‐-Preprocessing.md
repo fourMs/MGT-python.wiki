@@ -1,7 +1,3 @@
-For complete documentation see [Preprocessing](https://fourms.github.io/MGT-python/user-guide/preprocessing/) on the docs site.
-
----
-
 Most recordings contain more than the part you want to study: setup before the dancing,
 talk after it, a camera slightly tilted, a room around the body. Preprocessing is the
 cropping and trimming you would do to a photograph before framing it, applied once when
@@ -89,3 +85,7 @@ dec  = mv.resample(skip=2)        # discard 2 frames for every one kept
 When combined, they are applied in order `skip` → `speed`/`fps`. The output name defaults to the input name + `_resampled`; `target_name` and `overwrite` work as they do everywhere else, described on [File Naming](8-‐-Output-File-Names).
 
 The next chapter, [Video-based Processes](4-‐-Video‐based-Processes), turns the preprocessed video into motion videos, motiongrams and other visualisations.
+
+## Reference
+
+- [Preprocessing](https://fourms.github.io/MGT-python/user-guide/preprocessing/) on the documentation site: the reference for this chapter

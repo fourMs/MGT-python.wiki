@@ -1,7 +1,3 @@
-For complete documentation see [Loading and Showing](https://fourms.github.io/MGT-python/user-guide/loading/) on the docs site.
-
----
-
 Working with a recording starts by opening it once and then asking it questions. In
 this toolbox the opened recording is an `MgVideo` object: you make it from a file, and
 every analysis afterwards is a method on it, the way you would open a document once and
@@ -94,3 +90,7 @@ Note that `mv.length` is the frame count, not the duration in seconds. The summa
 When an analysis asks for a frame rate, hand it `mv.fps` rather than a number typed into the script. Why a typed rate is dangerous is taught in [Video Basics](1-‐-Video-Basics); which functions take a rate, and how to check a file's declared rate against its own contents, is set out under [the frame rate](https://fourms.github.io/MGT-python/user-guide/loading/#the-frame-rate-and-what-it-costs-to-be-wrong-about-it) on the docs site.
 
 The next chapter, [Preprocessing](3-‐-Preprocessing), covers trimming, cropping and the other adjustments you can make before analysis begins.
+
+## Reference
+
+- [Loading and Showing](https://fourms.github.io/MGT-python/user-guide/loading/) on the documentation site: the reference for this chapter

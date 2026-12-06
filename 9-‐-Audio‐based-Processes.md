@@ -1,7 +1,3 @@
-For complete documentation see [Audio Analysis](https://fourms.github.io/MGT-python/user-guide/audio-analysis/) on the docs site.
-
----
-
 Sound can be looked at too. A waveform shows how loud the recording is from moment to
 moment, which for a dance session mostly means footsteps, breath, music and talk. A
 spectrogram adds what the sound is made of—low rumble at the bottom, hiss and
@@ -236,3 +232,7 @@ mv.motionplots(audio_descriptors=True)
 When the audio and the movement come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare the sound with the motion directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They live on `MgVideo` because they need both tracks, and they are covered with example figures in [Video‐based Processes](4-‐-Video‐based-Processes).
 
 Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns an `MgAudio`).
+
+## Reference
+
+- [Audio Analysis](https://fourms.github.io/MGT-python/user-guide/audio-analysis/) on the documentation site: the reference for this chapter

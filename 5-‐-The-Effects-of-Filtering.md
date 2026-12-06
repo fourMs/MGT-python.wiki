@@ -1,7 +1,3 @@
-For exact filter semantics and defaults see [`_filter`](https://fourms.github.io/MGT-python/musicalgestures/_filter/) and [`_motionvideo`](https://fourms.github.io/MGT-python/musicalgestures/_motionvideo/) on the docs site. This page is worked visual examples of what the threshold does.
-
----
-
 A camera never records a perfectly still image: sensor noise makes every pixel flicker
 a little, even of an empty room. A threshold is the rule that says "ignore changes
 smaller than this", so that the flicker does not count as dance. Set it too low and
@@ -185,3 +181,7 @@ has nothing to separate. That is the picture reflecting the recording rather tha
 the better mask where figure and ground are close in brightness. It masks only what the pose
 detector finds, though: a small dark figure against a dark background is often not detected
 at all, and then it falls back to the plate and says so.
+
+## Reference
+
+- [`_filter`](https://fourms.github.io/MGT-python/musicalgestures/_filter/) and [`_motionvideo`](https://fourms.github.io/MGT-python/musicalgestures/_motionvideo/) on the documentation site: exact filter semantics and defaults

@@ -1,7 +1,3 @@
-For complete documentation see [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/) on the docs site.
-
----
-
 Every analysis hands something back: a picture, a video, or a plot. This page is about
 what those returned things are and how to show, save and combine them, including the
 naming rule that lets you find a result again later on the object you made it from.
@@ -140,3 +136,7 @@ mv.audio.spectrogram(title='My Video - Spectrogram')
 Since every method returns its result object, calls such as
 `mv.motionvideo().history().show()` can be strung together into one line,
 described on [Chaining](7-‐-Chaining).
+
+## Reference
+
+- [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/) on the documentation site: the reference for this chapter, with every stored attribute
