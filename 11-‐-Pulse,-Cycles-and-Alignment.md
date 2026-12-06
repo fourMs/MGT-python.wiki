@@ -1,18 +1,64 @@
 Clapping, drumming and stepping all produce a series of moments in time, and rhythm
-lives in the gaps between them. The functions on this page work on exactly that: lists
-of event times and simple curves, finding the pulse, grouping strokes into cycles, and
-measuring whether one stream leads or lags another, movement against sound or one
-performer against the other.
+lives in the gaps between them. This chapter finds the pulse in a video's motion, groups
+strokes into cycles, and measures whether one stream leads or lags another, motion against
+sound or one performer against the other.
 
-Plain numpy/scipy functions for pulse-level analysis of any 1-D signal or event-time array (onset-detection functions, quantity-of-motion curves, accelerometer speed, audio envelopes, ...). No `MgVideo`/`MgAudio` object is required. This page covers two closely related toolkits: peak-picking and cycle analysis (segmenting a stream of onsets into rhythmic cycles) and audio–motion alignment (lead/lag and event-matching between two independently-clocked streams).
+The first section works on an `MgVideo`. The rest are plain numpy/scipy functions for any
+1-D signal or list of event times (onset-detection functions, quantity-of-motion curves,
+accelerometer speed, audio envelopes), with no `MgVideo` or `MgAudio` object required.
 
----
+## Pulse in a video: motion tempo and levels
+
+### The encoder's rhythm
+
+Frame differences of a compressed video carry a rhythm that is not motion. An encoder places a keyframe at a fixed interval, often every 12 frames, and the frame difference jumps there; a frame-rate conversion repeats a frame at a fixed interval, and the difference to a repeated frame is nearly zero. Both are periodic and lie where human tempo is looked for. In the raw quantity of motion of the bundled `dancer.avi` the strongest component is at 125 per minute, which is its keyframe every 12 frames at 25 frames a second, and in that of `pianist.avi` it is at 300 per minute, a near-repeated frame every sixth.
+
+`motiontempo()` therefore removes what repeats on an exact frame lattice before it estimates. It then estimates the tempo in windows of 12 s, because played and danced tempo moves by phrase and one spectrum over a whole recording smears a moving tempo, and it reports a tempo when half of the windows agree with their median to within 8%. Half, because a tempo that fluctuates with its phrases often has a third of its windows off the median, and a recording without a tempo stays below; for a recording of a minute or two, raise `min_share` when a false tempo costs more than a missed one:
+
+```python
+mt = mv.motiontempo()
+mt.data['tempo_bpm']         # the median over the windows; NaN when there is no tempo
+mt.data['tempo_quartiles']   # its spread
+mt.data['tempo_curve']       # the tempo per window, at mt.data['tempo_times']
+mt.data['tempo_share']       # the share of windows that agree
+mt.data['frame_locked']      # the lattices that were removed
+mt.data['reason']            # why there is no tempo, or None
+mv.motiontempo(clean=False)  # the frame differences as they are
+```
+
+![Motion tempo of the bundled pianist example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiontempo.png)
+
+*`motiontempo()` on the bundled `pianist.avi`: the tempo holds near 110 per minute and moves a little with the phrases.*
+
+The pianist comes out at 109 per minute, beside 112 for its sound; the dancer, who moves fluently to sound without a pulse, comes out with no tempo, which is the right answer and not a failure. `tempo_similarity()` uses the same estimate, and `folded()`, `beat_statistics(source='motion')`, `phase_synchrony()` and `dynamics_coupling()` read the same cleaned signal. Cleaning is an analysis step: the quantity of motion that `motion()` writes to its data file is left as measured.
+
+### Several levels at once
+
+Music runs at several temporal levels at the same time, and that is a property of music, not a fault of the measurement. The hands subdivide the beat, beats group into bars and bars into phrases, and a passage may come round again after half a minute. `motiontempo()` reports one of these levels, the one strongest in most windows of the beat range. `motion_levels()` lists all of them, from tens of seconds down to eight per second, and promotes none to the tempo:
+
+```python
+levels = mv.motion_levels()          # compared with the recording's sound by default
+for level in levels['levels']:
+    print(level['rate'], level['period'], level['presence'], level['significant'],
+          level['frame_locked'], level['supported'], level['family'], level['ratio'])
+mv.motion_tempogram().show()         # the picture, with the sound's beneath
+```
+
+Each level has its rate (per minute) and period, its strength against a stated null, its presence (the share of windows in which it stands out), a flag when it falls on the encoder's frame lattice or one of its harmonics, and whether the recording's sound has it too. Levels at 3/2, 2, 3 and 4 times each other form one metrical family. From 20 per minute up the signal is read in the windows `motiontempo()` uses, and the null is signals with the same broad spectrum and random phases; below that, a level is a peak of the autocorrelation, as for `folded(search='slow')`.
+
+![Motion tempogram of the bundled pianist example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pianist_motion_tempogram.png)
+
+*`motion_tempogram()` on the bundled `pianist.avi`: the motion above, the sound beneath, time along and rate up on a logarithmic axis. The beat near 113 per minute (111 in the sound) and levels at twice and three times it, one family.*
+
+The pianist is a recording with several simultaneous levels, and that is what music is like: the beat, and the faster motion of the hands at twice and three times it. The faster levels are weaker in the motion than in the sound, present in 14% and 23% of the windows, and the sound has them above chance. The dancer has no level in the beat range and one slow level, the music's repetition at 21 s, which is plain in the sound and which the motion follows only weakly, below what its own smoothness reaches by chance.
+
+Two numbers elsewhere are not levels. `beat_statistics(source='motion')` reports the rate of its motion onsets, 191.5 per minute on the pianist: a count of the peaks its detector accepts, which signals with the same spectrum and no order exceed (211 to 234). `motiondescriptors()` reports the largest bin of the whole recording's spectrum, 21.0 per minute for the dancer and 13.5 for the pianist: motion has more power the slower it is, and signals with the same broad spectrum and no order put theirs below 30 per minute nearly every time.
 
 ## Peak picking and cycle analysis (`_peaks` / `_pulse`)
 
-`pick_peaks()` is the toolbox's one canonical peak-picker, shared by the pulse and audio-feature event detectors. Suitable parameter values differ by signal type—hand-acceleration impacts, audio energy onsets and wrist-speed peaks each want their own threshold and interval—so tune to the signal at hand rather than relying on the defaults. The docstring records the provisional per-signal-type values used in the source studies.
+`pick_peaks()` is the toolbox's one canonical peak-picker, shared by the pulse and audio-feature event detectors. Suitable parameter values differ by signal type—hand-acceleration impacts, audio energy onsets and wrist-speed peaks each want their own threshold and interval—so tune to the signal at hand rather than relying on the defaults. The docstring lists provisional values per signal type.
 
-`_pulse` builds on `pick_peaks()` to segment a stream of stroke onsets into rhythmic cycles and fit an accelerando model. It was developed for the *ro* ritual's accelerating double-drum-stroke pattern, but applies to any cyclic, accelerating onset sequence.
+`_pulse` builds on `pick_peaks()` to segment a stream of stroke onsets into rhythmic cycles and fit an accelerando model. It suits any cyclic, accelerating onset sequence, such as a ritual drum pattern of double strokes that speeds up.
 
 ### Available functions
 
@@ -44,8 +90,6 @@ onset_times_motion = mg.motion_onsets(qom_curve, fs=30.0)
 ```
 
 ![Pulse segmentation: detected onsets are grouped into numbered stroke cycles, and fit_accelerando fits an exponential accelerando to the per-cycle IOIs](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pulse_segmentation.gif)
-
----
 
 ## Audio–motion alignment (`_alignment`)
 
@@ -80,18 +124,8 @@ C, mean_r = mg.envelope_agreement([env_cam1, env_cam2, env_cam3, env_cam4, env_c
 
 ![xcorr_lag: the motion envelope slides against the audio envelope while the correlation-vs-lag curve fills in; the peak marks the lag that aligns the two](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/alignment_xcorr.gif)
 
-## Provenance
-
-`pick_peaks()` is the shared peak-picking convention of the cymbal-comparison, Westney-comparisons and *ro* studies (Jensenius). The rest of `_pulse`—stroke grouping, cycle tables, the accelerando fit and motion onsets—comes from the *ro* study's analysis of the accelerating ritual's drum-stroke cycles and their coupling to body motion.
-
-`_alignment` gathers the alignment methods of three studies (Jensenius): envelope lag and per-cycle motion-onset delta from the *ro* study (rowing-motion onsets vs. drum cycles); anchor-and-match relative event alignment and offset statistics from the cymbal-comparison study (audio-onset vs. kinematic-impact timing agreement without a common clock); and cross-correlation sync, sliding-window correlation, and N-source envelope agreement from the Westney-comparisons study (cross-view motion-envelope agreement, local motion-loudness correlation).
-
-## API docs
-
-- [`_peaks` API reference](https://fourms.github.io/MGT-python/musicalgestures/_peaks/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_peaks.py)
-- [`_pulse` API reference](https://fourms.github.io/MGT-python/musicalgestures/_pulse/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_pulse.py)
-- [`_alignment` API reference](https://fourms.github.io/MGT-python/musicalgestures/_alignment/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_alignment.py)
-
 ## Reference
 
-For the task-reference summary of these functions see the [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the docs site.
+- [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the documentation site: the task-reference summary of these functions
+- [`_motiontempo`](https://fourms.github.io/MGT-python/musicalgestures/_motiontempo/) and [`_levels`](https://fourms.github.io/MGT-python/musicalgestures/_levels/): motion tempo and levels
+- [`_peaks`](https://fourms.github.io/MGT-python/musicalgestures/_peaks/), [`_pulse`](https://fourms.github.io/MGT-python/musicalgestures/_pulse/) and [`_alignment`](https://fourms.github.io/MGT-python/musicalgestures/_alignment/) API reference
