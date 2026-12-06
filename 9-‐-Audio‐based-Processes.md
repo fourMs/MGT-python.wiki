@@ -4,7 +4,7 @@ spectrogram adds what the sound is made of—low rumble at the bottom, hiss and
 consonants at the top—so a drum hit and a spoken word, equally loud, look nothing
 alike. These methods draw sound so it can sit on the same page as the movement.
 
-Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio` (for audio-only files). All methods return an `MgFigure` and save a PNG alongside the source file. Every method also accepts a `title` argument for the figure heading.
+Audio analysis methods work on both `mv.audio` (from an `MgVideo`) and `MgAudio` (for audio-only files), and compute their features with librosa (McFee et al., 2015). All methods return an `MgFigure` and save a PNG alongside the source file. Every method also accepts a `title` argument for the figure heading.
 
 ```python
 import musicalgestures as mg
@@ -114,7 +114,7 @@ chroma_data = mgf.data['chroma']   # numpy array, shape (12, n_frames)
 
 ## Harmonic Percussive Source Separation (HPSS)
 
-HPSS uses median filtering to separate the harmonic and percussive components of the audio. Separating a drum track from sustained tones makes both easier to read. An optional residual component captures sounds between the two.
+HPSS uses median filtering (Fitzgerald, 2010) to separate the harmonic and percussive components of the audio. Separating a drum track from sustained tones makes both easier to read. An optional residual component captures sounds between the two.
 
 ```python
 hpss_fig = audio.hpss()
@@ -124,7 +124,7 @@ hpss_fig.show()
 
 ## Tempogram
 
-A tempogram estimates tempo by analysing onset strength over time using FFT, giving a view of rhythmic periodicity. Where a spectrogram shows what the sound is made of, a tempogram shows when things happen and how regularly.
+A tempogram estimates tempo by analysing onset strength over time using FFT, giving a view of rhythmic periodicity (Müller, 2015). Where a spectrogram shows what the sound is made of, a tempogram shows when things happen and how regularly.
 
 ```python
 tempogram = audio.tempogram()
@@ -185,7 +185,7 @@ mv.audio.beat_statistics()            # the audio track (always audio)
 
 ## Self-Similarity Matrix (SSM)
 
-Audio SSMs compare feature frames against each other to reveal repeating structure (verse/chorus, loops, etc.). Supported features are `'spectrogram'`, `'chromagram'`, and `'tempogram'`.
+Audio SSMs compare feature frames against each other to reveal repeating structure (verse/chorus, loops, etc.; Foote & Cooper, 2003). Supported features are `'spectrogram'`, `'chromagram'`, and `'tempogram'`.
 
 ```python
 spectrossm = audio.ssm(features='spectrogram')
@@ -233,6 +233,13 @@ When the sound and the motion come from the same performer (e.g. a dancer who is
 
 Related: `MgVideo.sonomotiongram()` turns a motiongram back into sound (returns an `MgAudio`).
 
-## Reference
+## See also
 
 - [Audio Analysis](https://fourms.github.io/MGT-python/user-guide/audio-analysis/) on the documentation site: the reference for this chapter
+
+## References
+
+- Fitzgerald, D. (2010). Harmonic/Percussive Separation Using Median Filtering. *Proceedings of the International Conference on Digital Audio Effects*, 7.
+- Foote, J. T., & Cooper, M. L. (2003). Media segmentation using self-similarity decomposition. *Proceedings of SPIE*, 5021, 167–175. http://www.fxpal.com/publications/FXPAL-PR-03-186.pdf
+- McFee, B., Raffel, C., Liang, D., Ellis, D., McVicar, M., Battenberg, E., & Nieto, O. (2015). librosa: Audio and Music Signal Analysis in Python. *Proceedings of the International Python in Science Conference*, 18–24. https://doi.org/10.25080/Majora-7b98e3ed-003
+- Müller, M. (2015). *Fundamentals of Music Processing*. Springer International Publishing. https://doi.org/10.1007/978-3-319-21945-5
