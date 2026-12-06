@@ -75,7 +75,7 @@ in the documentation.
 
 ## Recording video for analysis
 
-Remember that a video recording meant for analytical purposes is quite different from a video recording shot for documentary or artistic purposes. The latter type of video is usually based on creating an aesthetically pleasing result, which often includes continuous variation in the shots through changes in the lighting, background, zooming, panning, etc. A video recording for analysis is quite the opposite: it is best to record it in a controlled studio or lab setting with as few camera changes as possible. This ensures that it is the *content* of the recording, that is, the human motion, which is in focus, not the motion of the camera or the environment.
+Remember that a video recording meant for analytical purposes is quite different from a video recording shot for documentary or artistic purposes. The latter type of video is usually based on creating an aesthetically pleasing result, which often includes continuous variation in the shots through changes in the lighting, background, zooming, panning, etc. A video recording for analysis is quite the opposite: it is best to record it in a controlled studio or lab setting with as few camera changes as possible. This ensures that it is the *content* of the recording, that is, the human motion, which is in focus, not the motion of the camera or the environment (Jensenius, 2018).
 
 Even though a controlled environment may be the best choice from a purely scientific point of view, it is possible to obtain useful recordings for analytical purposes also out in the field. This, however, requires some planning and attention to detail. Here are a few things to consider:
 
@@ -89,6 +89,10 @@ Even though a controlled environment may be the best choice from a purely scient
 
 As mentioned, a video recording can be used as the starting point for qualitative and quantitative analysis. The following pages look at several possibilities, moving from more qualitative visualisation methods to advanced motion capture techniques.
 
-## Reference
+## See also
 
 - [Core Classes](https://fourms.github.io/MGT-python/user-guide/core-classes/) on the documentation site: the classes and their methods
+
+## References
+
+- Jensenius, A. R. (2018). Methods for studying music-related body motion. In R. Bader (Ed.), *Springer handbook of systematic musicology* (pp. 805–818). Springer Berlin Heidelberg. https://doi.org/10.1007/978-3-662-55004-5_38
