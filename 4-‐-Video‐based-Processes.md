@@ -30,7 +30,7 @@ motiongrams.show(key='vertical')   # select a panel by orientation
 
 ## Motiongrams and videograms
 
-The motiongram collapses each motion frame onto one axis and stacks the result over time. The y-motiongram collapses every frame onto the y-axis and flows left to right, so vertical motion draws waves. The x-motiongram collapses onto the x-axis and stacks top to bottom, so horizontal travel draws a diagonal.
+The motiongram collapses each motion frame onto one axis and stacks the result over time (Jensenius, 2006). The y-motiongram collapses every frame onto the y-axis and flows left to right, so vertical motion draws waves. The x-motiongram collapses onto the x-axis and stacks top to bottom, so horizontal travel draws a diagonal.
 
 ![y-motiongram of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_h.png)
 
@@ -40,14 +40,14 @@ The motiongram collapses each motion frame onto one axis and stacks the result o
 
 *x-motiongram: horizontal motion collapsed onto the x-axis, stacked top to bottom over time.*
 
-Videograms apply the same collapsing to the source frames directly, without first computing frame differences. They show the full scene content over time rather than motion only, so a still body remains a steady band instead of disappearing. Use motiongrams to study motion, and videograms to study what the camera saw.
+Videograms apply the same collapsing to the source frames directly, without first computing frame differences (Jensenius, 2013). They show the full scene content over time rather than motion only, so a still body remains a steady band instead of disappearing. Use motiongrams to study motion, and videograms to study what the camera saw.
 
 ```python
 videograms = mv.videograms()    # returns MgList[MgImage, MgImage]
 videograms.show(key='horizontal')
 ```
 
-Two methods build on the motiongram. `sonomotiongram()` turns it back into sound: the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic motion appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
+Two methods build on the motiongram. `sonomotiongram()` turns it back into sound (Jensenius & Godøy, 2013): the matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic motion appears as stripes parallel to the diagonal; `combine=True` folds both axes of motion into a single matrix.
 
 ## One image from a whole clip: density and recency
 
@@ -55,7 +55,7 @@ Three methods compress a whole recording into a single image, and they look simi
 
 - `average()`—an alias for `blend(component_mode='average')`—is the pixel-wise mean of every frame, a long-exposure of the whole scene.
 - `heatmap()` accumulates the absolute frame-to-frame difference into a colour-mapped image, so hot regions mark where the most change happened. By default the heat is overlaid on a dimmed average frame for spatial context.
-- `motionhistory()` renders a Motion History Image (MHI), where brightness encodes when motion last happened: recent motion is bright and older motion fades.
+- `motionhistory()` renders a Motion History Image (MHI; Bobick & Davis, 2001), where brightness encodes when motion last happened: recent motion is bright and older motion fades.
 
 | Visualisation | Each pixel encodes | Time order |
 |---|---|---|
@@ -93,7 +93,7 @@ The space-time pictures complement each other: `spacetime_volume()` shows the bo
 
 ## Silhouette panels
 
-`silhouette_panels()` shows one person at regular intervals as a row of panels, the layout of Eadweard Muybridge's plates of human and animal locomotion: each panel is one instant, numbered and timed, with the person as a dark silhouette on a paper-coloured ground. All panels share one crop, so a step to the side shows as a change of place.
+`silhouette_panels()` shows one person at regular intervals as a row of panels, the layout of Eadweard Muybridge's plates of human and animal locomotion (Muybridge, 1955): each panel is one instant, numbered and timed, with the person as a dark silhouette on a paper-coloured ground. All panels share one crop, so a step to the side shows as a change of place.
 
 ```python
 mv.silhouette_panels(n_panels=12).show()                         # evenly spread over the recording
@@ -169,7 +169,7 @@ per frame in time order.
 
 <img src="https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_multishot.png" width="420" alt="Multishot chronophotograph of the bundled dancer example">
 
-*`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor, a Marey-style chronophotograph of the arms. A dancer who travels reads as separate figures across the room.*
+*`multishot(n_bodies=6)` on the bundled `dancer.avi`. A dancer who stays on one spot turns the selection loose on the gesture instead of the floor, a Marey-style chronophotograph (Braun, 1992) of the arms. A dancer who travels reads as separate figures across the room.*
 
 With `select="even"`, `colorize=True` and `opacity=0.3`, twenty evenly spaced moments, each
 masked and tinted by time, are laid at low opacity over the average image: posture and the
@@ -211,7 +211,7 @@ img = mg.draw_typical(r)            # RGB
 
 ## Amplifying the invisible
 
-`eulerian()` amplifies subtle changes that are normally invisible, after Wu and colleagues' Eulerian Video Magnification (SIGGRAPH 2012). `mode='color'` amplifies tiny colour changes such as pulse or breathing, using a Gaussian pyramid and an ideal FFT temporal band-pass. `mode='motion'` amplifies small movements, using a Laplacian pyramid and a streaming IIR band-pass. Both passes run in low memory. Set the temporal band in Hz with `freq_low` and `freq_high`, and the gain with `amplification`.
+`eulerian()` amplifies subtle changes that are normally invisible, after Eulerian Video Magnification (Wu et al., 2012). `mode='color'` amplifies tiny colour changes such as pulse or breathing, using a Gaussian pyramid and an ideal FFT temporal band-pass. `mode='motion'` amplifies small movements, using a Laplacian pyramid and a streaming IIR band-pass. Both passes run in low memory. Set the temporal band in Hz with `freq_low` and `freq_high`, and the gain with `amplification`.
 
 ```python
 evm = mv.eulerian(mode='color', freq_low=0.83, freq_high=1.0, amplification=50)
@@ -366,7 +366,17 @@ against 0.72 to 0.89 on P-frames alone.
 Reading vectors as data needs PyAV: `pip install musicalgestures[motionvectors]`. Drawing
 them with `motionvectors()` needs only FFmpeg.
 
-## Reference
+## See also
 
 - [Video Analysis](https://fourms.github.io/MGT-python/user-guide/video-analysis/) on the documentation site: every method with a snippet and what it returns
 - [The Effects of Filtering](5-‐-The-Effects-of-Filtering): what `threshold` and `filtertype` keep and discard
+
+## References
+
+- Bobick, A. F., & Davis, J. W. (2001). The recognition of human movement using temporal templates. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 23(3), 257–267.
+- Braun, M. (1992). *Picturing Time. The work of Etienne-Jules Marey (1830-1904)*. The University of Chicago Press.
+- Jensenius, A. R. (2006). Using motiongrams in the study of musical gestures. *Proceedings of the International Conference on New Interfaces for Musical Expression*, 499–502. https://www.duo.uio.no/handle/10852/26923
+- Jensenius, A. R. (2013). Some video abstraction techniques for displaying body movement in analysis and performance. *Leonardo*, 46(1), 53–60. https://doi.org/10.1162/LEON_a_00485
+- Jensenius, A. R., & Godøy, R. I. (2013). Sonifying the shape of human body motion using motiongrams. *Empirical Musicology Review*, 8(2), 73–83. http://urn.nb.no/URN:NBN:no-40244
+- Muybridge, E. J. (1955). *The Human Figure in Motion*. New York: Dover Publications.
+- Wu, H.-Y., Rubinstein, M., Shih, E., Guttag, J. V., Durand, F., & Freeman, W. T. (2012). Eulerian video magnification for revealing subtle changes in the world. *ACM Trans. Graph.*, 31(4), 65. http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.412.9637&rep=rep1&type=pdf
