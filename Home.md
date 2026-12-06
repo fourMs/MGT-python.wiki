@@ -28,7 +28,7 @@ is the reference for every function.
 
 The [release notes](https://github.com/fourMs/MGT-python/blob/master/docs/releases.md) and the [changelog](https://github.com/fourMs/MGT-python/blob/master/CHANGELOG.md) list what changed in each release.
 
-## The course, chapter by chapter
+## The course
 
 The chapters go from the basics to looking, then to measuring and segmenting, and end with the
 specialist formats. Later chapters assume the earlier ones. The
