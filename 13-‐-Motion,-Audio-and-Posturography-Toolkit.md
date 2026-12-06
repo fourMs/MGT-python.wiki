@@ -4,20 +4,23 @@ columns of numbers over time. The functions here work directly on such numbers�
 much motion, what the audio features are, how a standing body sways—so the same
 analysis serves whatever measurement device produced the data.
 
-Plain numpy/scipy signal-level toolkits for sound–movement–body analysis. No `MgVideo`/`MgAudio` object is required, just numpy arrays: position, pose and accelerometer trajectories, waveforms, sway paths, physiological waveforms. This page covers three toolkits used across the *ro*, *still standing*, Westney-comparisons and cymbal-comparison studies (Jensenius): quantity of motion, audio features, and posturography with physiology, plus a numpy-level motiongram helper. The functions that read motion-capture files into such arrays, `read_qtm_tsv()` and `compare_modality_envelopes()`, are covered on [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
+No `MgVideo` or `MgAudio` object is required, only numpy arrays: position, pose and
+accelerometer trajectories, waveforms, sway paths, physiological waveforms. The chapter covers
+quantity of motion, audio features, and posturography with physiology, plus a numpy-level
+motiongram. Reading motion-capture files into such arrays is covered on
+[Pose and Motion Capture](10-‐-Pose-and-Motion-Capture#mocap-io-micromotionmocap-re-exported-as-musicalgestures_mocap).
 
-Two of the three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported by MGT. Where that is the case this page names the functions and says what they are for; the signatures, defaults and return values are documented once, in micromotion, so the two cannot drift apart.
-
----
+Quantity of motion and posturography live in [micromotion](https://github.com/fourMs/micromotion)
+and are re-exported here, so `import musicalgestures as mg` reaches them; new code should import
+from `micromotion` directly. For those, this chapter says what the functions are for, and their
+signatures, defaults and return values are documented once, at <https://fourms.github.io/micromotion/>.
 
 ## Quantity of motion (`micromotion.qom`, re-exported as `musicalgestures._qom`)
 
-Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerometer data, shared by the *stillstanding* and Westney-comparisons studies. They live in `micromotion` and are re-exported by MGT, so `import musicalgestures as mg` reaches them; new code should import from `micromotion` directly.
-
-Reference documentation, including the band each function uses and what it returns: <https://fourms.github.io/micromotion/>. The default band is `micromotion.BAND` (0.2–5 Hz).
+Quantity-of-motion (QoM) signal cores for position, pose-landmark and accelerometer data. The default band is `micromotion.BAND` (0.2–5 Hz).
 
 - `band_limited_qom()`: band-limited QoM from a position trajectory: band-pass filter, then per-frame speed. Switches to a decimate-and-SOS regime for very low bands, such as 0.1–0.5 Hz postural sway, where a direct high-order band-pass is fragile. Returns `(speed, fs_out)`.
-- `accel_to_speed()`: integrated speed from a 3-axis accelerometer, the *stillstanding* study's "corpus method": high-pass, integrate, then high-pass again to kill drift.
+- `accel_to_speed()`: integrated speed from a 3-axis accelerometer, high-pass, integrate, then high-pass again to kill drift.
 - `group_qom()`: mean band-limited QoM and mean speed envelope over a group of markers or landmarks, for example head, shoulders, arms. Returns `(qom, speed, fs_out)`.
 - `pose_qom()`: `group_qom()` tuned for 2-D MediaPipe pose landmarks in px/s, with a band that avoids landmark jitter. For extracting the landmarks themselves see [Pose and Motion Capture](10-‐-Pose-and-Motion-Capture).
 - `body_scale()`: median torso length, the shoulder-to-hip midpoint distance, as a body-size scale for framing-invariant comparisons.
@@ -43,7 +46,7 @@ What that costs, measured on a standstill competition with 56 entrants ranked on
 
 Any of `accel_to_speed()`, `band_limited_qom()`, subtracting the mean, or working in the velocity domain avoids this, and none of them is more work than taking an average. Where the units of a file are unknown, `micromotion.identify_acceleration_unit()` reads them off the same gravity constant.
 
-Two habits generalise past accelerometers. A sensor's own constant offset survives every average, and no rank statistic will complain about it, so check that a score's range is physically possible before asking whether it is interesting. And where a measure separates devices better than it separates people, it is a measure of the devices.
+Two checks apply beyond accelerometers. A sensor's constant offset survives every average, so check that a score's range is physically possible before asking whether it is interesting. And a measure that separates devices better than it separates people measures the devices.
 
 ### Quick example
 
@@ -60,15 +63,11 @@ sway_speed, fs_out = mg.band_limited_qom(marker_xyz, fs=100.0, lo=0.1, hi=0.5)
 env = mg.bin_series(sway_speed, fs_out, bin_s=1.0)
 ```
 
----
-
 ## Motiongram data (`_motionanalysis`)
 
 `motiongram_data(frames, orientation='vertical', frame_diff=True, normalize=True)` computes a motiongram as a plain numpy array from a stack of grayscale frames, and is implemented in MGT itself. `orientation='vertical'` collapses each frame to its per-row mean, giving image row against time, which suits an up-and-down path such as a mallet's approach and rebound. `orientation='horizontal'` collapses each frame to its per-column mean instead, giving image column against time for side-to-side motion. It is the numpy-level counterpart of the rendered motiongrams on [Video-based Processes](4-‐-Video‐based-Processes). Use it when you want the motiongram as data rather than as an image, for example to feed `grid_qom()` or a peak-picker.
 
 ![motiongram_data of dancer.avi building up over time, first with orientation='horizontal' (image column vs time), then the 'vertical' variant (image row vs time)](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motiongram_orientation.gif)
-
----
 
 ## Audio feature extraction (`_audiofeatures`)
 
@@ -96,11 +95,9 @@ t60, span = mg.t60_backward_decay(y, sr)
 centroid = mg.attack_spectral_centroid(y, sr)
 ```
 
----
-
 ## Posturography and physiology (`micromotion.balance` / `micromotion.physio`)
 
-Posturography (sway) and physiology signal features from the *still standing* study. These operate on plain arrays, a centre-of-pressure or marker path, a respiration waveform, with no study-specific loaders or axis conventions. They live in `micromotion` and are re-exported as `musicalgestures._posture` and `musicalgestures._physio`. Signatures, defaults and return values: <https://fourms.github.io/micromotion/>.
+Posturography (sway) and physiology features on plain arrays, a centre-of-pressure or marker path or a respiration waveform, with no loaders or axis conventions of their own. They are re-exported from micromotion as `musicalgestures._posture` and `musicalgestures._physio`.
 
 ### Posturography (`micromotion.balance`)
 
@@ -136,20 +133,13 @@ fractions = mg.spectral_band_fractions(
     chest_qom, fs=25.0, bands={"cardiac": (0.9, 1.3), "resp": (0.12, 0.5)})
 ```
 
-## Provenance
-
-QoM, from the *stillstanding* and Westney-comparisons studies (Jensenius). `band_limited_qom()` is the shared band-limited QoM core for mocap markers (mm), MediaPipe landmarks (px) and slow postural sway across both studies. `accel_to_speed()` is the *stillstanding* study's chest-accelerometer corpus method. `body_scale()` and `normalized_qom()` come from the Westney-comparisons study's framing-invariant with-and-without-audience comparison of a pianist's motion, and `grid_qom()` from its audience-region motion mapping in a concert hall.
-
-Audio features, from the cymbal-comparison and Westney-comparisons studies (Jensenius). `rms_envelope()`, `energy_onsets()`, `t60_backward_decay()` and `attack_spectral_centroid()` follow the cymbal-comparison paper's method descriptions, and their numeric defaults are provisional, to be tuned per dataset. `spectral_flux()` and `spectral_flux_onsets()` come from the Westney-comparisons study.
-
-Posturography and physiology, from the *still standing* study (Jensenius): micromotion analyses of the international standstill championships and related datasets, covering balance, sway dynamics, sway texture, sway direction and spatial range, plus the Deichman and Equivital respiration and cardiorespiratory-artifact analyses. The from-scratch SDA, DFA and sample-entropy implementations are validated against known-answer synthetic signals in the test suite.
-
-## API docs
-
-- [micromotion documentation](https://fourms.github.io/micromotion/) · [wiki](https://github.com/fourMs/micromotion/wiki): the reference for the QoM, posturography and physiology functions
-- [`_audiofeatures` API reference](https://fourms.github.io/MGT-python/musicalgestures/_audiofeatures/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_audiofeatures.py)
-- [`_motionanalysis` API reference](https://fourms.github.io/MGT-python/musicalgestures/_motionanalysis/) · [source](https://github.com/fourMs/MGT-python/blob/master/musicalgestures/_motionanalysis.py)
-
 ## Reference
 
-For the task-reference summary of these functions see the [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the docs site.
+The numeric defaults of `rms_envelope()`, `energy_onsets()`, `t60_backward_decay()` and
+`attack_spectral_centroid()` are provisional, to be tuned per dataset. The SDA, DFA and
+sample-entropy implementations are checked against synthetic signals with known answers in the
+test suite.
+
+- [Sound–Movement Analysis Toolkit](https://fourms.github.io/MGT-python/user-guide/sound-movement-toolkit/) on the documentation site: the task-reference summary of these functions
+- [micromotion documentation](https://fourms.github.io/micromotion/) · [wiki](https://github.com/fourMs/micromotion/wiki): the reference for the QoM, posturography and physiology functions
+- [`_audiofeatures`](https://fourms.github.io/MGT-python/musicalgestures/_audiofeatures/) and [`_motionanalysis`](https://fourms.github.io/MGT-python/musicalgestures/_motionanalysis/) API reference
