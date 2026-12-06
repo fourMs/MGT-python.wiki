@@ -62,7 +62,7 @@ toolbox is taught.
 
 ### Specialist toolkits and formats
 
-- [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit): Functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
+- [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit): Functions that work on columns of numbers rather than video: quantity of motion from position, pose or accelerometer data; audio onsets, decay and brightness; postural sway, complexity and respiration rate
 - [Working with ambiscape](14-‐-Working-with-ambiscape): Joint audio–video sessions: shared clock, device sync, 360-camera workflow
 - [360 Video Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): Directional motion analysis of 360 video, audio-energy overlays, per-direction views
 - [Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas): A wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series

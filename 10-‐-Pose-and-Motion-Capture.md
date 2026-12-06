@@ -8,7 +8,7 @@ reading the numbers behind them.
 Skeleton video and plots come from `MgVideo.pose()` and its relatives, plain numpy
 trajectories from `extract_pose_landmarks()`, and marker-based recordings from the mocap
 readers. The trajectories feed the measures in
-[Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit).
+[Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit).
 
 One distinction runs through the whole chapter. What pose estimation returns is position: where each landmark sits in the image, frame by frame. A posture is a configuration the body holds for a while, and a pose is a posture that carries meaning, which the toolbox only ever proposes as a label. The [Concepts page](https://fourms.github.io/MGT-python/concepts/) on the docs site lays out the full scheme; the [posture segmentation section](#segmenting-postures-_postures) below puts it to work.
 
@@ -131,7 +131,7 @@ from musicalgestures import midpoint
 shoulders = midpoint(traj['landmarks'][:, 11, :2], traj['landmarks'][:, 12, :2])  # (F, 2)
 ```
 
-For pose-derived quantity-of-motion metrics (`pose_qom()`, `body_scale()`, `normalized_qom()`), see the Quantity of motion section of the [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) page.
+For pose-derived quantity-of-motion metrics (`pose_qom()`, `body_scale()`, `normalized_qom()`), see the Quantity of motion section of the [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit) page.
 
 ## Pose-derived signals (limb speed, impacts)
 
@@ -162,7 +162,7 @@ Frames whose landmark confidence falls below `conf_gate` are masked to NaN befor
 > motion towards or away from the lens is foreshortened, so pixel speed is not
 > metric speed.
 
-Peak-picking on the returned signal is left to you. The general adaptive peak-picker `pick_peaks` (`_peaks` module, covered on the [Motion, Audio and Posturography Toolkit](13-‐-Motion,-Audio-and-Posturography-Toolkit) page) is a good default.
+Peak-picking on the returned signal is left to you. The general adaptive peak-picker `pick_peaks` (`_peaks` module, covered on the [Sound–Movement Analysis Toolkit](13-‐-Sound–Movement-Analysis-Toolkit) page) is a good default.
 
 ### Impact events
 
