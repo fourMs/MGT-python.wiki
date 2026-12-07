@@ -166,7 +166,7 @@ Available `.data` keys: `tempo`, `beat_times`, `ibi` (inter-beat intervals), `be
 
 ## Beat statistics
 
-`beat_statistics()` fits an ideal isochronous grid to the detected beats and visualises how each beat deviates from it, in a polar phase histogram plus a millisecond-deviation time series. This shows whether a performer rushes, drags, or keeps steady time. It requires at least four detected beats.
+`beat_statistics()` measures each detected beat against a local grid, predicted by a straight line through the four beats on either side of it, and shows the result as a polar phase histogram and a time series of deviations in milliseconds. A slow change of tempo therefore does not count as timing deviation: what remains is whether single beats come early or late against where their neighbours lead one to expect them. It requires at least four detected beats.
 
 ```python
 stats = audio.beat_statistics()
@@ -186,6 +186,8 @@ mv.audio.beat_statistics()            # the audio track (always audio)
 ```
 
 `source='motion'` returns an `MgFigure` whose `.data` holds the motion tempo, beat times, regularity, and phase deviations, the same fields as the audio version.
+
+![Beat statistics of the pianist example: beat phase and each beat's deviation from a local grid](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/audio_beat_statistics.png)
 
 ## Self-Similarity Matrix (SSM)
 
