@@ -39,7 +39,7 @@ A video file is a series of matrices with numbers:
 
 ![A video file is just a collection of numbers](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/digital-video.png)
 
-Each pixel is stored in a standard video file with a number between 0 and 255, where 0 means black and 255 means white. Colour files have four planes, while greyscale images only need one plane.
+Each pixel is stored in a standard video file as a number between 0 and 255 in each plane. A greyscale image needs only one plane, where 0 means black and 255 means white. A colour image has three planes, one each for red, green and blue, and four when an alpha (transparency) plane is added, as in the figure.
 
 
 ## The frame rate is a number in the file, not a fact about time
