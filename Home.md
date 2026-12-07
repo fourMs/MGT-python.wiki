@@ -19,7 +19,7 @@ chapters assume no earlier programming experience.
 
 If a term is new (motiongram, videogram, quantity of motion, landmark, `MgFigure`),
 [Concepts](https://fourms.github.io/MGT-python/concepts/#terms) on the docs
-site explains it in a few lines, and the
+site explains it in a few lines ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names) says which motiongram is which), and the
 [Gallery](https://fourms.github.io/MGT-python/gallery/) shows a picture of each.
 
 The [example scripts](https://github.com/fourMs/MGT-python/blob/master/examples/README.md)
@@ -47,9 +47,7 @@ reference, and the wiki is the course.
 
 - [04 Video-based Processes](04-‐-Video‐based-Processes): pictures of motion: motion videos, motiongrams, videograms, density and recency, silhouettes, chronophotography
 - [05 The Effects of Filtering](05-‐-The-Effects-of-Filtering): what the motion threshold keeps and removes
-- [06 Figures, Images, Lists](06-‐-Figures,-Images,-Lists): the result objects `MgFigure`, `MgImage` and `MgList`, and how to show, save and stack them
-- [07 Chaining](07-‐-Chaining): writing several analysis steps as one line
-- [08 Output File Names](08-‐-Output-File-Names): where results are written and what they are called
+- [06 Figures, Images, Lists](06-‐-Figures,-Images,-Lists): the result objects `MgFigure`, `MgImage` and `MgList`, and how to show, save and stack them; [chaining](06-‐-Figures,-Images,-Lists#chaining) several analysis steps into one line; [output file names](06-‐-Figures,-Images,-Lists#output-file-names), where results are written and what they are called
 
 ### Measuring and segmenting
 
@@ -65,6 +63,7 @@ reference, and the wiki is the course.
 - [15 360 Video: Anglegrams and AEM](15-‐-360-Video-Anglegrams-and-AEM): directional motion analysis of 360 video, audio-energy overlays, per-direction views
 - [16 Eye Tracking, Events and the Canvas](16-‐-Eye-Tracking,-Events-and-the-Canvas): a wearer's eye tracker on the video's clock, events tested against events, and a painting measured as a time series
 - [17 People on Stage and Camera Motion](17-‐-People-on-Stage-and-Camera-Motion): counting who is performing in a concert video, and separating camera pans, zooms and cuts from the performers' motion
+- [18 Surveying a Lot of Material](18-‐-Surveying-a-Lot-of-Material): a first look at hours of video from the motion vectors the codec stored, the motionscape, and which files carry usable vectors
 
 ## Backend
 

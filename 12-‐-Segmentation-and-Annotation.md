@@ -6,11 +6,11 @@ in, so that a person's judgements and the measured signals can be analysed toget
 Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) for quantity of motion, motiongrams and videograms, and [09 Audio-based Processes](09-‐-Audio‐based-Processes).
 
 Hours of video defeat the usual approach. Scrubbing through a two-and-a-half-hour session
-to find the interesting parts is impractical, and a motiongram of such a session is a thin smear.
+to find the interesting parts is impractical, and a motiongram ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)) of such a session is a thin smear.
 
 ## 1. Extract once, read many times
 
-`extract_tracks` walks the file once and writes quantity of motion and both motiongram axes (row and column means of the motion frame) into preallocated memory-mapped files. One more ffmpeg pass then writes the true videograms (means of the picture) beside them. `read_columns` builds the pyramid levels it needs on first use, so any time range can then be read at any width without touching the video again. The returned dict (and `tracks.json`) carries `analysis_dir`, the folder everything landed in.
+`extract_tracks` walks the file once and writes quantity of motion and both motiongrams (the row means of the motion frame for the y-motiongram, the column means for the x-motiongram) into preallocated memory-mapped files. One more ffmpeg pass then writes the true videograms (means of the picture) beside them. `read_columns` builds the pyramid levels it needs on first use, so any time range can then be read at any width without touching the video again. The returned dict (and `tracks.json`) carries `analysis_dir`, the folder everything landed in.
 
 ```python
 from musicalgestures._tracks import extract_tracks, build_pyramid, check_tracks
@@ -129,7 +129,7 @@ player_page('page/index.html', [dict(
     annotations=[dict(start=42.0, end=43.0, kind='listen', text='Listen to this note.')])])
 ```
 
-![A player page for the dancer, with keypoints on the video, a vertical motiongram, wrist speed and held postures](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_player_page.png)
+![A player page for the dancer, with keypoints on the video, a y-motiongram, wrist speed and held postures](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_player_page.png)
 
 ### A coherent display
 
@@ -152,7 +152,7 @@ coherent_figure(rows, 60, 120, target_name='piece.png')
 
 The row kinds and their keys are listed on [`_coherent`](https://fourms.github.io/MGT-python/musicalgestures/_coherent/).
 
-![The dancer's music as a constant-Q spectrum and relative loudness, above a vertical motiongram and the heights of the wrists, on one time axis](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_coherent.png)
+![The dancer's music as a constant-Q spectrum and relative loudness, above a y-motiongram and the heights of the wrists, on one time axis](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_coherent.png)
 
 ### Trimming to the performance
 

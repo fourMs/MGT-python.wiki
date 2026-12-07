@@ -39,7 +39,7 @@ mv.motionvideo(threshold=0.15)
 mv.show(key='motion')       # shows the newly rendered motion video
 ```
 
-The results themselves (motion video, motiongram, videogram, optical flow) are made by the methods of [04 Video-based Processes](04-‐-Video‐based-Processes), and the terms are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms). Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys select by direction of motion: `'horizontal'` shows the horizontal-motion motiongram or videogram, and `'vertical'` the vertical one. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
+The results themselves (motion video, motiongram, videogram, optical flow) are made by the methods of [04 Video-based Processes](04-‐-Video‐based-Processes), and the terms are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms). Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys name the direction time runs in the picture: `'horizontal'` shows the y-motiongram (or the videogram drawn the same way), and `'vertical'` the x-motiongram; [Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names) on the documentation site compares the two. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
 
 ## Getting video metadata
 

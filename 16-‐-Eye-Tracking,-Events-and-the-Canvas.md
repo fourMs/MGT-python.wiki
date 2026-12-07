@@ -24,7 +24,7 @@ v.eyetracking_timeline()  # gaze velocity, fixation and blink rates, pupil, head
 The frame table has one row per frame (gaze position and angular velocity, event flags with the
 export's ids, pupil size, head rotation and orientation) and sits beside `motion()`'s table
 without further work. A *gazegram* is a histogram of gaze position per second drawn with time
-across. It is the gaze counterpart of a motiongram, and the two side by side show looking and
+across. It is the gaze counterpart of a motiongram, drawn in the same x and y orientations ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)), and the two side by side show looking and
 moving on the same width.
 
 `head_turns()` gives the spans where the head is turned away from what the wearer has been facing.

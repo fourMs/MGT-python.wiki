@@ -276,7 +276,7 @@ individual landmarks, the wrists most often, and a row that needs one is a gap w
 missing. It assumes a performer who moves. On a seated musician the postures are nearly
 identical, and the strip says little that a single frame would not.
 
-The `posegram` is the timeline's complement. `MgVideo.posegram()` puts one landmark per row, ordered head to foot and coloured by that landmark's speed. It answers the question a motiongram answers for pixels, such as what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis, so it can be laid directly beside a motiongram. See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
+The `posegram` is the timeline's complement. `MgVideo.posegram()` puts one landmark per row, ordered head to foot and coloured by that landmark's speed. It answers the question a motiongram answers for pixels, such as what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis and time across, so it can be laid directly beside a y-motiongram, or, with `axis='horizontal'`, beside an x-motiongram turned on its side ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)). See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
 
 ### Quick example
 
@@ -428,10 +428,10 @@ A `Posture` carries `start`, `end`, `duration`, a body-normalised `configuration
 
 ## Mocap I/O (`micromotion.mocap`, re-exported as `musicalgestures._mocap`)
 
-These three live in [micromotion](https://github.com/fourMs/micromotion) and are re-exported here, so their signatures and return values are documented once, at <https://fourms.github.io/micromotion/>. New code should import from `micromotion` directly.
+These three come from [micromotion](https://github.com/fourMs/micromotion), where their implementations are documented, at <https://fourms.github.io/micromotion/>. `read_qtm_tsv()` is re-exported as it is, and `compare_envelopes()` calls micromotion's `compare_modality_envelopes()`.
 
 - `read_qtm_tsv()` reads a Qualisys Track Manager TSV export as `(marker_names, data, fs)`, with gap-fill zeros as `NaN`.
-- `compare_modality_envelopes()` correlates two motion envelopes on a one-second grid, for example video pose against mocap.
+- `compare_envelopes()` correlates two motion envelopes on a one-second grid, for example video pose against mocap. `compare_modality_envelopes()` is a deprecated name for it, removed in 2.0.
 - `dominant_frequency()` gives the dominant spectral peak in a band. It is not re-exported at the top level, where `musicalgestures.dominant_frequency` is a different function; call it from `micromotion.mocap`.
 
 ### Worked example: validating video pose against mocap
@@ -441,7 +441,7 @@ When both a video and a synchronised motion-capture recording exist, the two can
 ```python
 from musicalgestures import (
     extract_pose_landmarks, pose_qom,
-    read_qtm_tsv, group_qom, compare_modality_envelopes,
+    read_qtm_tsv, group_qom, compare_envelopes,
 )
 
 # 1. Video-derived pose envelope
@@ -455,11 +455,11 @@ i = marker_names.index('RWrist')
 speed_mocap, fs_mocap_out = group_qom(mocap_data[:, [i], :], fs_mocap)[1:]
 
 # 3. Compare the two envelopes
-result = compare_modality_envelopes(speed_video, speed_mocap, fs_video, fs_mocap_out)
+result = compare_envelopes(speed_video, speed_mocap, fs_video, fs_mocap_out)
 print(f"video vs. mocap agreement: r={result['r']:.2f} over {result['n']} s")
 ```
 
-`compare_modality_envelopes` takes *precomputed* 1-D envelopes and does not compute quantity of motion itself. It resamples both to a common one-sample-per-second grid. It then returns their Pearson correlation (`r`) and the number of overlapping seconds (`n`). `r` is `NaN` if fewer than 3 s overlap or either envelope is constant. Because the per-second binning uses an integer-rounded step, non-integer frame rates (e.g. 29.97 fps) drift slightly over long signals. Treat this as a validation check, not a precise-alignment tool.
+`compare_envelopes` takes *precomputed* 1-D envelopes and does not compute quantity of motion itself. It resamples both to a common one-sample-per-second grid. It then returns their Pearson correlation (`r`) and the number of overlapping seconds (`n`). `r` is `NaN` if fewer than 3 s overlap or either envelope is constant. Because the per-second binning uses an integer-rounded step, non-integer frame rates (e.g. 29.97 fps) drift slightly over long signals. Treat this as a validation check, not a precise-alignment tool.
 
 ## Provenance
 

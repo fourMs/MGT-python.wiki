@@ -98,12 +98,13 @@ frame `pixelarray()` computes is stored as `frameaverage_image`. A handful of
 shorter names still resolve as deprecated aliases and disappear at 2.0. If a
 warning names one, switch to the name it points at.
 
-The gram names follow the position axis each gram keeps, which also names the
-motion it shows. The x-motiongram keeps horizontal position, shows sideways
-travel, and is the tall picture with time running downward. The y-motiongram
-keeps vertical position, shows rising and falling, and is the wide picture with
-time running rightward. `show()` also accepts the orientation keys `mgh` and
-`mgv`, which are named after the pictures.
+The gram names follow the position axis each gram keeps. The x-motiongram keeps
+horizontal position, shows sideways travel, and has time running downward. The
+y-motiongram keeps vertical position, shows up-and-down motion, and has time running
+to the right. `show()` also accepts the keys `'horizontal'` and `'vertical'` and
+their aliases `mgh` and `mgv`, which are named after the direction time runs in the
+picture, so `'horizontal'` shows the y-motiongram. [Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names) on the documentation site
+puts the names, shapes, file suffixes and keys in one table.
 
 ## Collecting and stacking results
 
@@ -136,10 +137,52 @@ mv.motionplots(title='My Video - Motion')
 mv.audio.spectrogram(title='My Video - Spectrogram')
 ```
 
-Since every method returns its result object, calls such as
-`mv.motionvideo().history().show()` can be strung together into one line,
-described on [Chaining](07-‐-Chaining).
+## Chaining
+
+Analyses often come in sequences: trim the video, extract the motion, draw the
+motiongram. Every analysis method returns its result object (`MgVideo`, `MgImage`, or
+`MgFigure`), so a sequence can be written as one line, with each call feeding the next:
+
+```python
+import musicalgestures as mg
+
+mv = mg.MgVideo('/path/to/video.avi', skip=4, crop='auto')
+
+mv.motion().show()
+mv.motionvideo().history().show()
+mv.motionvideo().blend(component_mode='average').show()
+
+mg.MgVideo('/path/to/video.avi', skip=4, crop='auto').motion().history().average().show()
+```
+
+The basic non-chained workflow is equivalent and sometimes clearer:
+
+```python
+mv = mg.MgVideo('/path/to/video.avi', starttime=5, endtime=15, skip=3)
+mv.motion()
+mv.history()
+mv.show(key='motion')
+mv.show(key='history')
+```
+
+## Output file names
+
+Every analysis writes files, and after an afternoon of work a folder can hold dozens.
+Two parameters, accepted by every analysis method, decide what each file is called and
+whether a re-run replaces the old file or sits beside it:
+
+- `target_name`: the output file path. If `None` (default), a suffix is appended to the source filename in the same directory. For example, `history` on `dance.avi` gives `dance_history.avi`.
+
+- `overwrite`: if `True` (default), an existing file is replaced in place, so re-running a method overwrites the previous result. With `overwrite=False`, the name is silently incremented and every run is kept: `dance_history.avi` → `dance_history_0.avi` → `dance_history_1.avi`.
+
+```python
+import musicalgestures as mg
+
+mv = mg.MgVideo('/path/to/video.avi')
+mv.history(target_name='/output/my_history.avi', overwrite=False)   # keep every run
+```
 
 ## Reference
 
 - [Working with Results](https://fourms.github.io/MGT-python/user-guide/results/) on the documentation site: the reference for this chapter, with every stored attribute
+- [Method chaining](https://fourms.github.io/MGT-python/user-guide/results/#method-chaining) and [Output file names and overwriting](https://fourms.github.io/MGT-python/user-guide/preprocessing/#output-file-names-and-overwriting) on the documentation site

@@ -9,7 +9,7 @@ Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes) and [0
 
 | Question | Toolbox |
 |---|---|
-| How did people/objects move? (QoM, motiongrams, pose, optical flow) | MGT |
+| How did people/objects move? (QoM, [motiongrams](https://fourms.github.io/MGT-python/concepts/#motiongram-names), pose, optical flow) | MGT |
 | How does the place sound? (Leq, events, diffuseness, Schafer/Schaeffer) | ambiscape |
 | Stitch/flatten 360 video (Insta360, GoPro MAX, Theta S, Garmin RAW) | MGT |
 | Ingest camera audio, pick the ambisonic track, spatial audio analysis | ambiscape |

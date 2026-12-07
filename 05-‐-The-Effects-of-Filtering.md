@@ -4,7 +4,7 @@ smaller than this", so that the flicker does not count as dance. A threshold set
 the noise into the measurements. A threshold set too high removes quiet motion along with the
 noise.
 
-Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes), in particular the motion video and the motiongram.
+Prerequisites: [04 Video-based Processes](04-‐-Video‐based-Processes), in particular the motion video and the motiongram. [Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names) on the documentation site says which motiongram is which.
 
 When working with the `motion` method, there is an option to [filter](https://fourms.github.io/MGT-python/musicalgestures/_filter/#musicalgestures._filter.filter_frame) the video frames _after_ calculating the absolute difference between subsequent frames. The method itself is listed on [Video Analysis](04-‐-Video‐based-Processes).
 
@@ -49,10 +49,13 @@ source = musicalgestures.MgVideo('/path/to/source/video.avi', starttime=5, endti
 motiongrams = source.motiongrams(threshold=0.0)
 ```
 
+The clip is 5 s long, 125 frames, fewer than the video is wide, so here the x-motiongram is
+the wide picture and the y-motiongram the tall one.
+
 |![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_nofilter_mgx.png)|
 |:-:|
 |![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_nofilter_mgy.png)|
-|*Vertical (upper) and horizontal (lower) motiongrams, no threshold filter*|
+|*x-motiongram (upper) and y-motiongram (lower), no threshold filter*|
 
 ## Example 2 | `threshold=0.02`
 
@@ -61,7 +64,7 @@ A small threshold (0.02 here) removes most of the noise.
 |![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter02_mgx.png)|
 |:-:|
 |![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter02_mgy.png)|
-|*Vertical (upper) and horizontal (lower) motiongrams, 2% threshold filter*|
+|*x-motiongram (upper) and y-motiongram (lower), 2% threshold filter*|
 
 ## Example 3 | `threshold=0.1`
 
@@ -70,7 +73,7 @@ A moderate threshold such as 0.1 works well for many types of video. (The `MgVid
 |![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter10_mgx.png)|
 |:-:|
 |![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter10_mgy.png)|
-|*Vertical (upper) and horizontal (lower) motiongrams, 10% threshold filter*|
+|*x-motiongram (upper) and y-motiongram (lower), 10% threshold filter*|
 
 ## Example 4 | `threshold=0.5`
 
@@ -80,7 +83,7 @@ A high value such as 0.5 removes much of the content, but may help with very noi
 |![x-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter50_mgx.png)|
 |:-:|
 |![y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/filtering_filter50_mgy.png)|
-|*Vertical (upper) and horizontal (lower) motiongrams, 50% threshold filter*|
+|*x-motiongram (upper) and y-motiongram (lower), 50% threshold filter*|
 
 The default value (0.05) often works, but testing a few thresholds on the material at hand may give a better result.
 

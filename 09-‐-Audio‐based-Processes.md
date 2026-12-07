@@ -237,7 +237,7 @@ mv.motionplots(audio_descriptors=True)
 
 When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They are methods of `MgVideo` because they need both tracks. [Video-based Processes](04-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
 
-`MgVideo.sonomotiongram()` turns a motiongram back into sound and returns an `MgAudio`.
+`MgVideo.sonomotiongram()` turns a motiongram back into sound and returns an `MgAudio`: the y-motiongram by default (`sonogram='vertical'`), the x-motiongram with `sonogram='horizontal'` ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)).
 
 ## See also
 
