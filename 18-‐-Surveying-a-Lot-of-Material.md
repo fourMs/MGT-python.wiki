@@ -74,6 +74,8 @@ compared against the frame difference of the same file (r on P-frames):
 | HEVC, VP9 | – | none exported |
 | MJPEG | – | none (intra-only) |
 
+The values of r depend on the recording, its motion and the encoder settings, and the order of the two codecs can change between clips, as the figure below shows for the short `dancer.avi`. Which codecs carry vectors does not change.
+
 ![The dancer's quantity of motion from frame differencing against the motion-vector magnitude for the same dance in five codecs, with a correlation for the two codecs that carry vectors](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_motionvector_codecs.png)
 
 *The bundled dancer.avi re-encoded in each codec. H.264 and MPEG-4 Part 2 carry vectors, and HEVC, VP9 and MJPEG return none. The correlations belong to this one short clip.*
