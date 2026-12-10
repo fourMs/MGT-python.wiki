@@ -475,6 +475,12 @@ The kinds are `blink`, `gaze down`, `smile`, `head down`, `head up`, `head left`
 
 *`face_expressions()` and `face_events()` on a crop around the head of `pianist.avi`. The scores are NaN, shown as gaps, wherever the pianist looks down and no face is found.*
 
+A face that is small in the frame and moves about can still be read by cropping around the head in every frame, with the position taken from the pose, and enlarging the crop before the face landmarker sees it. The head angles can then be checked against the same angles estimated from the pose (the nose against the ears), which do not depend on the face model.
+
+![The dancer's face, from a crop that follows the nose and is enlarged four times: the smile, brow_raise and eye_closure composites, the head pitch and yaw from the face model drawn solid and the same angles from the pose drawn dotted, and the face events underneath](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_face_dancer.png)
+
+*`face_events()` on `dancer.avi`, with the crop following the head. The head movements are found and the two estimates of pitch and yaw follow each other; at this size no blinks are found.*
+
 ### Levels of description
 
 The terms used for body data form two ladders, one over time and one at an instant, and each rung adds expression and subjectivity:
