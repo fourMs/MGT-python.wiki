@@ -426,6 +426,26 @@ print(f"{len(groups)} recurring postures, "
 
 A `Posture` carries `start`, `end`, `duration`, a body-normalised `configuration`, a `labels` dict for recognisers to write into, and a `features` dict that `describe_postures()` fills with shape numbers (`spread`, `width`, `height`, all in torso lengths). Empty `labels` is the normal state: most postures are never named.
 
+## Facial expression (`face_expressions()`)
+
+The face carries much of what a performer shows: concentration, effort, enjoyment, a breath before a phrase. `face_expressions()` runs MediaPipe's face landmarker over a video and returns one row per frame with 52 blendshape scores between 0 and 1, the head's yaw, pitch and roll, and a few composites. A blendshape is one facial action measured against the model's neutral face, after Apple's ARKit set: `mouthSmileLeft` is the left corner of the mouth pulled up, `browInnerUp` the inner brows raised, `eyeBlinkRight` the right eyelid closed. The composites average related blendshapes and keep the 0 to 1 scale: `smile`, `brow_raise`, `brow_lower`, `eye_closure`, `eye_squint`, `jaw_open`, `mouth_press`, `lip_pucker`, `mouth_frown` and `cheek_puff`.
+
+These are facial actions, not emotions. A raised brow may be surprise, effort or a habit of the player, and that reading belongs to the researcher, who has the video, the music and the performer's own account. The model's range also differs between faces and cameras, so thresholds are best taken from the recording itself, for instance its top 5%, rather than fixed in advance. Where the face is turned away the row is NaN rather than zero, so that a pianist looking down at the keys does not appear as a stretch without expression.
+
+```python
+import musicalgestures as mg
+from musicalgestures._hierarchy import Hierarchy
+
+face = mg.face_expressions("closeup.mp4", out="face.csv")
+closed = mg.face_segments(face, "eye_closure", threshold=face.eye_closure.quantile(0.95))
+mg.timeseries_to_elan(face, "closeup.mp4", "elan/session",
+                      ["smile", "brow_raise", "eye_closure", "jaw_open", "head_yaw"],
+                      hierarchy=Hierarchy(levels={"eyes closed": closed, "notes": []}),
+                      extra_media=["wide.mp4"])
+```
+
+`timeseries_to_elan()` writes three files: the `.eaf` with the videos and one tier per level, a CSV of the curves, and ELAN's time-series configuration, which shows the curves in a Time Series Viewer under the video. The spans are proposals to check against the video; the empty `notes` tier is for the annotator. Everything runs on the machine. Expression data of an identifiable person is personal data and is stored and shared as such.
+
 ## Mocap I/O (`micromotion.mocap`, re-exported as `musicalgestures._mocap`)
 
 These three come from [micromotion](https://github.com/fourMs/micromotion), where their implementations are documented, at <https://fourms.github.io/micromotion/>. `read_qtm_tsv()` is re-exported as it is, and `compare_envelopes()` calls micromotion's `compare_modality_envelopes()`.
