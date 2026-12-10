@@ -31,6 +31,14 @@ motiongrams.show(key='vertical')   # the x-motiongram, named by its picture
 
 `motion()` renders the motion video and, on the way, the two motiongrams, a motion plot and per-frame data such as the quantity of motion (QoM), one number per frame saying how much changed. All three terms are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms).
 
+![A frame of dancer.avi beside the same frame of its motion video, in which only what changed since the previous frame remains](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motion_side_by_side.gif)
+
+*`motion()` on `dancer.avi`: the video (left) and the motion video (right).*
+
+![Motion plots of dancer.avi: centroid and area of motion as paths, the distribution of the quantity of motion, and the quantity of motion over time in seconds](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_motion_plots.png)
+
+*The plot `motion()` and `motionplots()` draw for `dancer.avi`.*
+
 ## Motiongrams and videograms
 
 The motiongram averages each motion frame along one image axis and stacks the results over time (Jensenius, 2006). It is named by the position it keeps, as [Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names) on the documentation site sets out. The y-motiongram keeps vertical position and runs time to the right, so up-and-down motion draws waves. The x-motiongram keeps horizontal position and runs time downward, so sideways travel draws a slant.
@@ -50,7 +58,17 @@ videograms = mv.videograms()    # returns MgList[MgImage, MgImage]
 videograms.show(key='horizontal')
 ```
 
+![Horizontal videogram of dancer.avi: time runs left to right, and the whole scene stays in view, so the background remains as colour bands and the arm movements draw arches over it](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/videogram_h.png)
+
 Two methods build on the motiongram. `sonomotiongram()` turns it back into sound (Jensenius & Godøy, 2013). The matrix is treated as a magnitude spectrogram—spatial position becomes frequency, motion intensity becomes amplitude—and resynthesised to audio with an inverse STFT (Griffin–Lim; Griffin & Lim, 1984). It returns an `MgAudio`, so the result can be played or analysed like any other audio. `ssm()` compares each column of a motiongram or videogram against all the others, so periodic motion appears as stripes parallel to the diagonal. `combine=True` folds both axes of motion into a single matrix.
+
+![Top: y-motiongram of the first part of dancer.avi. Bottom: spectrogram of the sound made from it, in which the arches of the arms reappear as rising and falling bands of frequency](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_sonomotiongram_dancer.png)
+
+*`sonomotiongram()`: the picture on top is read as a spectrogram, and the sound it describes is shown below.*
+
+![Self-similarity matrix of the motiongrams of dancer.avi: the motiongram above, and below it a square in which each point compares two moments, dark where they look alike](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_ssm.png)
+
+*`ssm()` on `dancer.avi`. The diagonal is each moment compared with itself, and dark blocks off the diagonal are passages that resemble each other.*
 
 ## One image from a whole clip: density and recency
 
@@ -59,6 +77,10 @@ Three methods compress a whole recording into a single image. They look similar,
 - `average()` is the pixel-wise mean of all frames, a long exposure of the whole scene. It is an alias for `blend(component_mode='average')`.
 - `heatmap()` accumulates the absolute frame-to-frame difference into a colour-mapped image, so hot regions mark where the most change happened. By default the heat is overlaid on a dimmed average frame for spatial context.
 - `motionhistory()` renders a Motion History Image (MHI; Bobick & Davis, 2001), where brightness encodes when motion last happened. Recent motion is bright and older motion fades.
+
+![Three blends of dancer.avi: the average of all frames, the lightest value of each pixel, and the average of the motion video](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_blend.png)
+
+*`blend()` with `component_mode='average'` and `'lighten'`, and the same average taken from the motion video.*
 
 | Visualisation | Each pixel encodes | Time order |
 |---|---|---|
@@ -79,6 +101,8 @@ Consider a dancer crossing the frame from left to right. `heatmap()` draws a uni
 
 `history()` produces a video, not a single image, in which each frame carries a trail of the last `history_length` frames. Applied to a motion video, as in `mv.motionvideo().history()`, it emphasises the motion traces.
 
+![Motion history video of dancer.avi: the motion video with a fading trail of the preceding frames behind each moving part](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/history.gif)
+
 ## Cleaner silhouettes
 
 `silhouette_waterfall()` and `spacetime_volume()` extract silhouettes with MediaPipe selfie segmentation when it is available, and otherwise by background subtraction against the average frame, which works best for static-camera recordings. Control the extraction with `method='auto'`, `'mediapipe'` or `'bgsub'`. The two methods share the cleanup settings. Raise `threshold` to reject background noise, tune the morphological `kernel_size`, and set `keep_largest=True` to keep only the person's blob.
@@ -91,6 +115,10 @@ mv.silhouette_waterfall(axes=False).show()   # clean render, no axes or labels
 ![Silhouette waterfall of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/silhouette_waterfall.png)
 
 *Silhouette waterfall: the silhouette profile cascading along a time axis in 3D.*
+
+![Space-time volume of dancer.avi: the silhouette as a cloud of points in x, y and time, coloured from early to late](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_spacetime_volume.png)
+
+*`spacetime_volume()` on `dancer.avi`: time runs along the depth axis.*
 
 The space-time pictures complement each other. `spacetime_volume()` shows the body moving through space over time, the waterfall shows spatial occupancy flowing over time, and the MHI compresses the recency of motion into one frame. `multishot()` segments differently, with its own note on [The Effects of Filtering](05-‐-The-Effects-of-Filtering).
 
@@ -189,6 +217,10 @@ mg.contact_sheet(['take.mp4'] * 20, at=list(times), columns=4,
                  labels=[f'{t:.0f} s' for t in times])
 ```
 
+![Contact sheet of one frame at each of three times from dancer.avi and pianist.avi, each tile labelled with file name and time](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_contact_sheet.png)
+
+*`contact_sheet()` on the two example videos, with `columns=2` and a label for each tile.*
+
 ## The typical frame and the use of space
 
 `typical_frame(video, start, end)` samples 200 frames evenly over a stretch and returns the
@@ -211,6 +243,10 @@ import musicalgestures as mg
 r = mg.typical_frame("performance.mp4", 60, 900, width=640, n_frames=200, hwaccel="cuda")
 img = mg.draw_typical(r)            # RGB
 ```
+
+![Typical frame of dancer.avi with the occupancy of the body as yellow contours, motion outside the body as cyan contours and the whole reach as a white outline](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_typical_frame.png)
+
+*`draw_typical()` on the bundled `dancer.avi`.*
 
 ![Average image of the bundled dancer example](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/average.png)
 
@@ -243,6 +279,8 @@ mv.structure_comparison().show()    # audio and video self-similarity
 mv.motion_audio_coupling().show()   # which body parts follow the sound
 mv.dynamics_coupling().show()       # loudness against quantity of motion
 ```
+
+[Chapter 09](09-‐-Audio‐based-Processes#sound-and-motion-together) shows the output of each on the example videos.
 
 ## Long recordings
 

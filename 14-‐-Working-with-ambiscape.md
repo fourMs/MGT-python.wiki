@@ -52,6 +52,10 @@ res = align_recordings("insta360_00.insv", "voicerecorder.m4a")
 # {'lag_s': 17.125, 'peak': 0.68}   # positive = second file starts later
 ```
 
+![Audio envelopes of two recordings before and after the lag found by align_recordings](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_align_recordings.png)
+
+*align_recordings on the bundled pianist.avi and a second file made from its sound, trimmed to start later, quieter and low-passed, so that the true offset is known.*
+
 `peak` below ~0.3 means the alignment is unreliable (too little shared audio). Feed the measured offsets to ambiscape's per-take calibration, `calibration.json` in the session folder:
 
 ```json
@@ -85,6 +89,10 @@ audio_df = pd.DataFrame({"t": aud.absolute_times(),
 joint = pd.merge_asof(motion_df.sort_values("t"), audio_df.sort_values("t"),
                       on="t", tolerance=0.5)
 ```
+
+![Motion and audio level of the pianist recording on one wall clock, and the joined rows as a scatter](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_joint_clock.png)
+
+*The merge of the chapter on the bundled pianist.avi, with the start time taken from a filename stamp. Quantity of motion per second and audio level share one wall clock, and the merge joins them row by row.*
 
 To combine the summaries, fold the motion medians and IQRs into the same `summary.json` that ambiscape writes, using the `mot_` prefix. It mirrors ambiscape's `vis_` prefix for visual features:
 

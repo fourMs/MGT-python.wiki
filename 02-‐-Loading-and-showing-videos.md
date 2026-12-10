@@ -39,6 +39,8 @@ mv.motionvideo(threshold=0.15)
 mv.show(key='motion')       # shows the newly rendered motion video
 ```
 
+![Dense optical flow of dancer.avi, as mv.show(key='dense') plays it: hue gives the direction of motion and brightness its speed](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/flow_dense.gif)
+
 The results themselves (motion video, motiongram, videogram, optical flow) are made by the methods of [04 Video-based Processes](04-‐-Video‐based-Processes), and the terms are defined on [Concepts](https://fourms.github.io/MGT-python/concepts/#terms). Common keys include `'motion'`, `'history'`, `'ssm'`, `'plot'`, `'sparse'`, `'dense'` and `'pose'`. The orientation keys name the direction time runs in the picture: `'horizontal'` shows the y-motiongram (or the videogram drawn the same way), and `'vertical'` the x-motiongram; [Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names) on the documentation site compares the two. The full key table is on the [reference page](https://fourms.github.io/MGT-python/user-guide/loading/).
 
 ## Getting video metadata
@@ -86,6 +88,10 @@ mv.duration     # duration in seconds
 mv.fps          # frame rate
 mv.color        # True for colour, False for grayscale
 ```
+
+![A frame of dancer.avi and of pianist.avi, each with the frame size, frame count, frame rate and duration that the properties report](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_loading_info.png)
+
+*The two example videos with the values `mv.width`, `mv.height`, `mv.length`, `mv.fps` and `mv.duration` return for them.*
 
 `mv.length` is the frame count, not the duration in seconds. The summary's `duration` field is derived from `mv.length`. For time, read `mv.duration`.
 

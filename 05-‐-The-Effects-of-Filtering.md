@@ -97,6 +97,10 @@ The default value (0.05) often works, but testing a few thresholds on the materi
 
 The median and erosion kernels are set with `kernel_size`. See [`_filter`](https://fourms.github.io/MGT-python/musicalgestures/_filter/) for the exact semantics.
 
+![One frame difference of dancer.avi and the result of the three filter types at the same threshold: Regular keeps grey levels, Binary gives white regions, Blob erodes small specks](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_filtertypes.png)
+
+*The same frame difference passed through `filter_frame()` with `filtertype='Regular'`, `'Binary'` and `'Blob'`.*
+
 ## What `threshold` actually gates
 
 `threshold` gates the frame difference. A pixel whose change since the previous frame is

@@ -237,9 +237,33 @@ mv.motionplots(audio_descriptors=True)
 
 ## Sound and motion together
 
-When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They are methods of `MgVideo` because they need both tracks. [Video-based Processes](04-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure.
+When the sound and the motion come from the same performer (e.g. a dancer who is also the sound source), several `MgVideo` methods compare them directly: `tempo_similarity()`, `phase_synchrony()`, `structure_comparison()`, `motion_audio_coupling()`, and `dynamics_coupling()`. They are methods of `MgVideo` because they need both tracks. [Video-based Processes](04-‐-Video‐based-Processes#sound-and-motion-together) shows the calls, and [Audio–Video Analysis](https://fourms.github.io/MGT-python/user-guide/audio-video/) on the documentation site explains each one with a figure. The pictures below show what each returns.
+
+![Audio–motion tempo similarity of the pianist: the audio onset strength and the quantity of motion over time, and their cross-correlation by lag](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/tempo_similarity.png)
+
+*`tempo_similarity()`: the two envelopes with their tempi, and the cross-correlation that gives the lag of best agreement.*
+
+![Phase synchrony of the dancer: the band-passed audio and motion signals, and a polar histogram of their phase difference](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/phase_synchrony.png)
+
+*`phase_synchrony()`: the two band-passed signals, and how their phase difference is distributed.*
+
+![Structure comparison of the dancer: the self-similarity matrix of the audio, that of the motion, and the absolute difference between them](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/structure_comparison.png)
+
+*`structure_comparison()`: the audio and the motion each as a self-similarity matrix, and where the two differ.*
+
+![Per-body-part coupling of the dancer to the music: a body map coloured by correlation, and the markers ranked by it](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/body_audio_coupling.png)
+
+*`motion_audio_coupling()`: how strongly each body marker's speed follows the audio onsets.*
+
+![Audio loudness against quantity of motion for the dancer: both over time, and as a scatter plot](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dynamics_coupling.png)
+
+*`dynamics_coupling()`: loudness and quantity of motion over time, and plotted against each other.*
 
 `MgVideo.sonomotiongram()` turns a motiongram back into sound and returns an `MgAudio`: the y-motiongram by default (`sonogram='vertical'`), the x-motiongram with `sonogram='horizontal'` ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)).
+
+![The dancer's y-motiongram above the spectrogram of its sonomotiongram, where the vertical position of motion becomes frequency](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_sonomotiongram.png)
+
+*The motiongram and the spectrogram of the sound made from it, on the same time axis.*
 
 ## See also
 

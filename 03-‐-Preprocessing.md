@@ -29,9 +29,17 @@ mv = mg.MgVideo('/path/to/video.avi', starttime=5, endtime=15, skip=3,
 
 ![The same frame as recorded and after the preprocessing chain](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/preprocessing_before_after.png)
 
+![One frame of dancer.avi as recorded and after rotate, contrast and brightness, crop='auto' and color=False, each applied on its own, with the resulting frame size](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_preprocessing_steps.png)
+
+*Each argument on its own, on the same frame of `dancer.avi`.*
+
 ### Trimming and skipping
 
 `starttime` and `endtime`, both in seconds, cut the video down to the part under study before anything else happens. `skip` thins the frames that remain: `skip=2` keeps every 3rd frame, which shortens processing time at the cost of temporal detail.
+
+![Frames kept from a two-second stretch of dancer.avi as recorded, after starttime and endtime, after skip=3 and after frames=100, with the frame count each leaves](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_trim_skip.png)
+
+*Blue ticks mark the source frames that remain. Trimming keeps every frame of the chosen range, `skip` keeps a regular fraction, and `frames` spreads a fixed count evenly over the whole recording.*
 
 ### Fixing a frame count
 

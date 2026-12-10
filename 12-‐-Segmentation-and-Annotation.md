@@ -23,6 +23,10 @@ check_tracks('session_analysis')
 
 **Always call `check_tracks` rather than looking at file sizes.** The files are preallocated, so their length is what the run *intended*, not what it achieved. A run killed halfway leaves a full-length file of mostly zeros.
 
+![The pianist example after one pass: quantity of motion, the videogram and the y-motiongram of the whole recording, and the same motiongram for a range read from the pyramid](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_extract_tracks.png)
+
+*The output of extract_tracks on the bundled pianist.avi, with check_tracks in the title. The lower strip is a range read back at a finer width from the same files.*
+
 ## 2. Find where things are
 
 ```python
@@ -41,6 +45,10 @@ Two cautions.
 
 `laughter_segments` returns proposals, not findings, and its scores sit low. A threshold of 0.6 can return nothing at all from a recording full of laughing. Take the threshold from the distribution and keep the score track.
 
+![A synthetic score track with a fixed threshold that finds no spans and a percentile threshold that finds several](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_score_threshold.png)
+
+*A synthetic score track, since neither example holds speech or laughter. A fixed threshold above every score returns nothing, while one taken from the distribution returns the highest stretches.*
+
 ## 3. Cut motion into spans, and build the levels
 
 ```python
@@ -54,6 +62,14 @@ h = Hierarchy(levels={'motion': phrases, 'speech': speech, 'laughter': laughs})
 
 `range_percentiles=(50., 99.)` measures the range from the median up rather than from the 1st percentile. The threshold is a fraction of *motion above rest*, so the bottom of the range has to be rest, and the quietest 1% usually is not, because sensor noise and anything moving in shot put a floor under everything.
 
+![The dancer's y-motiongram above the quantity of motion with two threshold levels, and below them the spans segment_actions returns for three settings](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_segment_actions.png)
+
+*segment_actions on the bundled dancer.avi. The same threshold fraction gives different spans when the range starts at the lowest percentile or at the median, and a longer minimum duration merges the short spans into phrases.*
+
+![Timeline of a whole session with its sections shaded over the videogram, the quantity of motion, the audio and the speech](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/timeline_shaded.png)
+
+*The coarsest level of a hierarchy drawn over a whole recording session, as sections shaded behind the signals they cut.*
+
 ## 4. Export for a person
 
 ```python
@@ -64,6 +80,10 @@ to_elan(h, 'session.mp4', 'session.eaf', nest=False,
 ```
 
 `nest=False` gives independent tiers. Nesting is right for a hierarchy—actions inside phrases inside parts—and wrong for layers that merely coincide, such as speech and motion. `vocabularies` gives the annotator a drop-down, which stops `ENJOYMENT`, `Enjoyment` and `enjoyment` becoming three categories.
+
+![Three tiers of an ELAN file drawn as lanes below a y-motiongram of the pianist, next to the tier structure and the first annotation of the file as written](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_elan_export.png)
+
+*The tiers of an exported .eaf, read back from the file and drawn as lanes below the motiongram of the bundled pianist.avi. The phrase and action tiers come from the quantity of motion at two scales and the note tier from the sound. On the right, the tier structure with nest=False and nest=True, and the first annotation of the phrase tier.*
 
 ## 5. Look at what is there
 
@@ -168,6 +188,10 @@ trim_to_performance('take.mp4', 'take_trimmed.mp4', active=note_spans, avoid=spe
                     lead=2.0, tail=3.0)
 ```
 
+![The pianist's waveform with the active spans shaded and the two cut points of trim_to_performance marked](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_trim_to_performance.png)
+
+*The cut points trim_to_performance proposes for pianist.avi from its motion phrases, with a lead before the first span and a tail after the last.*
+
 ## 6. What in the recording is not the participant
 
 ```python
@@ -183,11 +207,17 @@ a faint ghost of everyone who crossed, and subtracting a ghost leaves holes shap
 people. Occupancy then measures what quantity of motion cannot, since somebody standing still has
 no motion and plenty of occupancy.
 
+![The dancer: a frame, the room plate, their difference, and the share of the frame occupied by a person over time](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_room_plate.png)
+
+*room_plate and occupancy_track on the bundled dancer.avi. The plate holds the room with the dancer mostly removed, and occupancy follows how much of the frame the body fills.*
+
 `restless_regions` marks what changes whether or not anyone is there: a screen showing a
 video call, a window, somebody sitting at a table. On one corpus that was 2.8 to 7.1 per
 cent of all measured motion. It uses the median absolute deviation, not the range, because a screen
 changes in nearly every frame while a dancer occupies a pixel only occasionally. A range marks
 both alike and would mask the dancer along with the distraction.
+
+![The room plate and where people moved](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/room_and_restless.png)
 
 ## 7. Bring somebody else's annotations in
 
@@ -201,6 +231,10 @@ offset, r, agree, tried = align_by_audio(their_env, our_env, fs=20.0)
 
 `read_elan_csv` keeps the provenance line naming the file the times belong to, because annotations separated from that line can land silently on the wrong timeline. `align_by_audio` finds where a short recording sits inside a long one, and that offset puts them right.
 
+![The envelope of a long recording and of a shorter, quieter and noisier recording placed at the offset align_by_audio finds](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_align_by_audio.png)
+
+*align_by_audio locating a cut of pianist.avi inside the whole recording. The cut is a synthetic second device, a quieter copy with noise added, so that the true offset is known.*
+
 ## 8. Describe the room itself
 
 ```python
@@ -213,7 +247,9 @@ so they join a motion series. Run it before comparing two recordings. On one cor
 recording the same event differed by 17–22 dB in the octave where speech lives, which no level
 normalisation recovers.
 
-![The room plate and where people moved](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/room_and_restless.png)
+![Level, spectral centroid, flatness and octave bands of the pianist recording at 1 Hz, above the quantity of motion per second](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_soundscape_features.png)
+
+*soundscape_features on the bundled pianist.avi: the audio series at 1 Hz, with the quantity of motion per second on the same clock below.*
 
 ## What to distrust
 
@@ -221,6 +257,10 @@ normalisation recovers.
 - **A threshold that looks reasonable.** Take it from the distribution and report the value.
 - **An untested self-similarity matrix.** `structure_map` always produces a plausible picture, so check it against a known structure before trusting it. Its docstring carries the numbers from when it did not work.
 - **An offset between two rooms that hear each other.** That is a clock offset *plus* a network latency, and the two separate. The correlation has two peaks, whose midpoint is the offset and whose separation is the round trip.
+
+![A self-similarity matrix of a whole session with its section boundaries drawn](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/structure_map.png)
+
+*structure_map on a whole session. The matrix looks structured whether or not the structure is real, which is why it needs a check against a known structure.*
 
 ## See also
 

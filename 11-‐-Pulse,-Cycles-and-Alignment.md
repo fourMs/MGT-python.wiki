@@ -59,6 +59,10 @@ Each level has its rate (per minute) and period, its strength against a stated n
 
 The pianist has a beat at 113 per minute, present in 55% of the windows (111 in the sound), and levels at twice (212) and three times (324) the beat from the faster motion of the hands. These faster levels are weaker in the motion than in the sound. They are present in 14% and 23% of the windows and below chance in the motion alone, but above chance in the sound (212 and 346), so they are listed as supported, and all three form one family. Nothing comes round a second time. The dancer has no level in the beat range. Its music comes three times, at 21.3 s, plain in its loudness (correlation 0.96 against a chance level of 0.41). The motion's strongest repetition lies at the same period, 21.4 s, but at 0.28, below the 0.42 that its own length and smoothness reach by chance. No level of either is on a frame lattice.
 
+![Motion tempogram of the bundled dancer example: the motion above and the sound beneath, rate per minute against time](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_motion_tempogram.png)
+
+*`motion_tempogram()` on the bundled `dancer.avi`: no level in the beat range, and the long repetition that the motion and the sound share.*
+
 A sharp burst of motion once per beat has components at two and three times the beat as well, so the faster members of a family are either a subdivision or the shape of the beat's gesture. Whether each level stands out window by window tells them apart where they come and go on their own. In the pianist, the levels at twice and three times the beat stand out together in the windows centred from 38 to 50 s, where the beat level does not, a passage of faster figures in the hands.
 
 #### How the levels are found
@@ -108,6 +112,10 @@ idx = mg.pick_peaks(qom_curve, fs=30.0, rel_threshold=0.4, min_interval=0.2)
 onset_times_motion = mg.motion_onsets(qom_curve, fs=30.0)
 ```
 
+![pick_peaks marks the larger peaks of the dancer's quantity of motion, and motion_onsets marks the steepest rises](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_peaks_onsets.png)
+
+*The two ways of finding events in a quantity-of-motion curve, on the dancer's smoothed motion.*
+
 ![Pulse segmentation: detected onsets are grouped into numbered stroke cycles, and fit_accelerando fits an exponential accelerando to the per-cycle IOIs](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pulse_segmentation.gif)
 
 ## Audio–motion alignment (`_alignment`)
@@ -140,6 +148,10 @@ stats = mg.offset_stats(offsets)
 # Cross-view agreement of five camera angles' motion envelopes
 C, mean_r = mg.envelope_agreement([env_cam1, env_cam2, env_cam3, env_cam4, env_cam5], fs=25.0)
 ```
+
+![The dancer's audio onset strength and quantity of motion with their lag, the offsets between matched audio and motion onsets, the correlation in sliding windows, and the agreement between the motion of four image quadrants](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_alignment_measures.png)
+
+*The alignment measures on the dancer: `xcorr_lag()` on the two envelopes, `anchor_and_match()` and `offset_stats()` on their onsets, `sliding_correlation()` over time, and `envelope_agreement()` on the quantity of motion in the four quadrants of the image.*
 
 ![xcorr_lag: the motion envelope slides against the audio envelope while the correlation-vs-lag curve fills in; the peak marks the lag that aligns the two](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/alignment_xcorr.gif)
 

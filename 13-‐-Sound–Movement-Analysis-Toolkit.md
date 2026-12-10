@@ -28,6 +28,10 @@ The quantity-of-motion (QoM) functions work on position, pose-landmark and accel
 - `envelope()`: Savitzky-Golay-smoothed, optionally z-scored envelope, for comparing motion and audio envelopes on a common scale.
 - `bin_series()`: mean of consecutive, non-overlapping bins, for example a per-second QoM envelope from a per-frame speed series.
 
+![The dancer's right wrist as raw position and band-limited speed, group speed envelopes for head, arms and legs, pose and normalised speed, and the smoothed and per-second envelopes](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_qom_functions.png)
+
+*The quantity-of-motion functions on MediaPipe landmarks of the bundled dancer.avi, from a single wrist to a per-second envelope.*
+
 ![grid_qom on dancer.avi: per-cell quantity of motion on a 6×4 grid, overlaid on the video as a heatmap that follows the dancer's motion](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/grid_qom.gif)
 
 ### The trap: averaging the raw acceleration magnitude
@@ -44,6 +48,10 @@ A standstill competition with 56 entrants, ranked on the mean of the raw norm fr
 - Rescoring on motion moves 40 of the 56 by more than 10 places, the largest by 53, and shares nobody with the original podium.
 
 Any of `accel_to_speed()`, `band_limited_qom()`, subtracting the mean, or working in the velocity domain avoids this, and none of them is more work than taking an average. Where the units of a file are unknown, `micromotion.identify_acceleration_unit()` reads them off the same gravity constant.
+
+![Synthetic devices recording the same still body: the mean raw norm differs between devices and falls below 1 g for some, while the mean speed from accel_to_speed is the same](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_accel_trap.png)
+
+*A synthetic demonstration, with one identical micromotion and a different constant offset on each device.*
 
 Two checks apply beyond accelerometers. A sensor's constant offset survives every average, so check that a score's range is physically possible before asking whether it is interesting. A measure that separates devices better than it separates people is a measure of the devices. Riaz et al. (2023) compare inertial sensors on the same micromotion.
 
@@ -96,6 +104,14 @@ t60, span = mg.t60_backward_decay(y, sr)
 centroid = mg.attack_spectral_centroid(y, sr)
 ```
 
+![A stretch of the pianist's waveform with the RMS envelope and energy onsets, and the spectral flux with its onsets](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_audio_onsets.png)
+
+*energy_onsets and spectral_flux_onsets on a stretch of the bundled pianist.avi. The two detectors place most onsets together and differ on the repeated notes.*
+
+![Two synthetic strikes with the same decay but different brightness, with the reverberation time and attack centroid returned for each](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_strike_features.png)
+
+*t60_backward_decay and attack_spectral_centroid on two synthetic strikes with a known decay time.*
+
 ## Posturography and physiology (`micromotion.balance` / `micromotion.physio`)
 
 These functions compute posturography (sway) and physiology features on plain arrays, such as a centre-of-pressure or marker path or a respiration waveform. They have no loaders or axis conventions of their own and are re-exported from micromotion as `musicalgestures._posture` and `musicalgestures._physio`.
@@ -110,10 +126,18 @@ Three families of measures on a 2-D sway path, or a 1-D projection of one. The S
 
 ![cop_sway_metrics on a synthetic centre-of-pressure path: the sway trajectory draws itself, then the 95% confidence ellipse, principal sway axis and summary metrics appear](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/posturography.gif)
 
+![A synthetic sway path with its principal axis, the mean square displacement curve with its two exponents, and the sway spectrum with its spectral edges](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_sway_measures.png)
+
+*sway_orientation, stabilogram_diffusion, spectral_edges, dfa and sample_entropy on a synthetic centre-of-pressure path.*
+
 ### Physiology (`micromotion.physio`)
 
 - `respiration_rate()`: windowed breathing rate in breaths per minute, via band-pass plus a per-window Welch spectral peak. Returns `{"rate_bpm", "times_s", "median_bpm"}`.
 - `spectral_band_fractions()`: fraction of a signal's Welch power in each caller-supplied named band, relative to a total band. This is the generic cardiorespiratory QoM-artefact diagnostic, with no built-in dependence on a particular sensor.
+
+![A synthetic breathing waveform, the breathing rate estimated in windows against the rate put in, and the power fractions of a chest-motion signal in the respiration and cardiac bands](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_respiration.png)
+
+*respiration_rate and spectral_band_fractions on synthetic signals with a known breathing rate.*
 
 ### Quick example
 

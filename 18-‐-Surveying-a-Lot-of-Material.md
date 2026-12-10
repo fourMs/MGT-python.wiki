@@ -74,6 +74,10 @@ compared against the frame difference of the same file (r on P-frames):
 | HEVC, VP9 | – | none exported |
 | MJPEG | – | none (intra-only) |
 
+![The dancer's quantity of motion from frame differencing against the motion-vector magnitude for the same dance in five codecs, with a correlation for the two codecs that carry vectors](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_motionvector_codecs.png)
+
+*The bundled dancer.avi re-encoded in each codec. H.264 and MPEG-4 Part 2 carry vectors, and HEVC, VP9 and MJPEG return none. The correlations belong to this one short clip.*
+
 | width | r | vector cost | frame-difference cost |
 |---|---|---|---|
 | 320 | 0.73 | 0.12 s | 1.11 s |
@@ -101,6 +105,10 @@ against 0.72 to 0.89 on P-frames alone.
 
 Reading vectors as data requires PyAV (`pip install musicalgestures[motionvectors]`). Drawing
 them with `motionvectors()` needs only FFmpeg.
+
+![The bundled dancer with the motion vectors drawn over the video as a grid of short arrows](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/motionvectors.gif)
+
+*motionvectors on the bundled dancer.avi.*
 
 ## See also
 

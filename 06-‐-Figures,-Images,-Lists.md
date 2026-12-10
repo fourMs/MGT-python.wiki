@@ -31,6 +31,8 @@ print(spectrogram.data.keys()) # dict_keys(['hop_size', 'sr', 'of', 'S', 'length
 print(spectrogram.image)       # MgImage pointing to the saved PNG
 ```
 
+![Spectrogram of the audio of dancer.avi as the MgFigure returned by mv.audio.spectrogram() draws it: time across, frequency up, level as colour](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/spectrogram.png)
+
 `figure_type` identifies what kind of figure it is. `data` holds the raw arrays needed to reconstruct or reuse the figure. `layers` contains any child figures when the `MgFigure` is itself a composition.
 
 ## MgImage: a saved picture
@@ -45,6 +47,8 @@ print(img.of)         # path/to/image  (no extension)
 print(img.fex)        # .png
 ```
 
+![Grid of nine frames of dancer.avi, the still image that grid() returns as an MgImage](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/grid.png)
+
 ## MgList: several results at once
 
 `MgList` is an ordered collection of `MgFigure`, `MgImage` or other `MgList` objects. Methods that produce more than one output return one, so `motiongrams()` and `videograms()` both do:
@@ -54,6 +58,8 @@ motiongrams = mv.motiongrams()
 motiongrams[0].show()   # x-motiongram
 motiongrams[1].show()   # y-motiongram
 ```
+
+![The two items of the MgList that motiongrams() returns for dancer.avi: the x-motiongram, then the y-motiongram](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_motiongram_list.png)
 
 An `MgList` can also be built by hand, and standard list operations work on it:
 
@@ -137,6 +143,8 @@ mv.motionplots(title='My Video - Motion')
 mv.audio.spectrogram(title='My Video - Spectrogram')
 ```
 
+![Motion plots of dancer.avi with the title My Video - Motion set through the title argument](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_motion_plots_title.png)
+
 ## Chaining
 
 Analyses often come in sequences: trim the video, extract the motion, draw the
@@ -154,6 +162,8 @@ mv.motionvideo().blend(component_mode='average').show()
 
 mg.MgVideo('/path/to/video.avi', skip=4, crop='auto').motion().history().average().show()
 ```
+
+![History video of dancer.avi, the result of motionvideo().history(): the motion video with a fading trail of the preceding frames behind each moving part](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/history.gif)
 
 The basic non-chained workflow is equivalent and sometimes clearer:
 

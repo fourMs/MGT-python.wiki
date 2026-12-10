@@ -27,6 +27,14 @@ without further work. A *gazegram* is a histogram of gaze position per second dr
 across. It is the gaze counterpart of a motiongram, drawn in the same x and y orientations ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)), and the two side by side show looking and
 moving on the same width.
 
+![Gazegrams of a synthetic gaze, in the y and x orientations, above the matching motiongrams of the dancer](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_gazegram_motiongram.png)
+
+*gazegram next to the motiongram. There is no eye-tracking data in the examples, so the gaze is synthetic: fixations placed on the fastest-moving part of the dancer, written as a Pupil Cloud export and read by eyetracking.*
+
+![The eyetracking_timeline figure for a synthetic export: gaze velocity, fixation and blink rates, pupil size and head rotation](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_eyetracking_timeline.png)
+
+*eyetracking_timeline on the same synthetic export. Every value is synthetic.*
+
 `head_turns()` gives the spans where the head is turned away from what the wearer has been facing.
 It compares the IMU yaw with a 60 s running median, because an absolute heading means little to a
 wearer whose "straight ahead" is wherever the work is. The spans are not attributed, and the scene
@@ -58,6 +66,10 @@ smooth series are not mistaken for a coordinated pair.
 
 ![Two synthetic event streams, their median distance to the nearest reference against random references, and their cross-correlation by lag](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/event_alignment.png)
 
+![Note onsets from the pianist's sound and motion peaks from the video, with their median distance to the nearest reference against random references, and their cross-correlation by lag](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_events_pianist.png)
+
+*The same two functions on events derived from the bundled pianist.avi: note onsets from the sound as the reference and peaks of the quantity of motion as the events.*
+
 ## The painting as a time series
 
 The other tools follow the performer, and `painting()` follows the work. From a fixed crop of
@@ -73,6 +85,10 @@ canvas.painting(reference_s=5)   # the first 5 s are the initial canvas
 canvas.painting                  # one row per second
 canvas.colourgram_image
 ```
+
+![Three frames of a synthetic canvas video above the colourgram and the painting measures that painting returns for it](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_painting.png)
+
+*painting on a synthetic canvas video in which strokes accumulate, warm hues first and cool hues later. There is no canvas recording in the examples.*
 
 On three takes of the same painter, the palette hardly changed while the amount of structure
 tracked who was leading. Structure was added under a free or a pianist-led take and removed

@@ -67,6 +67,14 @@ mv.pose_center().show()                                # centre pose data on glo
 mv.pose_distance().show()                               # per-marker cumulative distance
 ```
 
+![Pose centre of the dancer: the markers' paths centred on the global centroid, coloured by marker](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_center.png)
+
+*`pose_center()`: every marker's path relative to the body's centroid.*
+
+![Pose distance of the dancer: each marker's cumulative distance over time, and the total per marker ranked](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/pose_distance.png)
+
+*`pose_distance()`: the distance each marker has travelled, over time and in total.*
+
 ### Styling the render
 
 The skeleton video has several styles, and the summary images are on by default:
@@ -278,6 +286,10 @@ identical, and the strip says little that a single frame would not.
 
 The `posegram` is the timeline's complement. `MgVideo.posegram()` puts one landmark per row, ordered head to foot and coloured by that landmark's speed. It answers the question a motiongram answers for pixels, such as what was moving at 04:12. `posegram_spatial()` puts image position on the vertical axis and time across, so it can be laid directly beside a y-motiongram, or, with `axis='horizontal'`, beside an x-motiongram turned on its side ([Motiongram names](https://fourms.github.io/MGT-python/concepts/#motiongram-names)). See the [`_posegram` API reference](https://fourms.github.io/MGT-python/musicalgestures/_posegram/).
 
+![The dancer's posegram: landmark speed with one row per landmark, grouped as head, torso, arms, hands and legs](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/dancer_posegram.png)
+
+*`posegram()` on the bundled `dancer.avi`: the arms and hands carry the motion.*
+
 ### Quick example
 
 ```python
@@ -445,6 +457,23 @@ mg.timeseries_to_elan(face, "closeup.mp4", "elan/session",
 ```
 
 `timeseries_to_elan()` writes three files: the `.eaf` with the videos and one tier per level, a CSV of the curves, and ELAN's time-series configuration, which shows the curves in a Time Series Viewer under the video. The spans are proposals to check against the video; the empty `notes` tier is for the annotator. Everything runs on the machine. Expression data of an identifiable person is personal data and is stored and shared as such.
+
+### Blinks, glances and head movements (`face_events()`)
+
+`face_events()` turns the table from `face_expressions()` into events, each with an onset and an end in seconds, and returns a dict from the kind of event to a list of `Action` objects:
+
+```python
+table = mg.face_expressions("pianist.avi", crop=(310, 30, 200, 160))
+events = mg.face_events(table)
+for a in events["head down"]:
+    print(a.start, a.end)
+```
+
+The kinds are `blink`, `gaze down`, `smile`, `head down`, `head up`, `head left` and `head right`. A blink is a brief closure that opens again. It is found against the blink score's running median over one second, so that a glance down, which lowers the lids for longer, is not counted. Blinks need a close view of the eyes, and a face that is small in the frame gives few or none. A head movement is an excursion of the head's pitch or yaw from its running posture that returns within two seconds. Frames without a face end an event and never start one.
+
+![The pianist's face found in a crop around the head: the smile, brow_raise and eye_closure composites and the head pitch and yaw over time, with grey bands where no face was found, and the face events as spans beneath](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_face_pianist.png)
+
+*`face_expressions()` and `face_events()` on a crop around the head of `pianist.avi`. The scores are NaN, shown as gaps, wherever the pianist looks down and no face is found.*
 
 ### Levels of description
 
