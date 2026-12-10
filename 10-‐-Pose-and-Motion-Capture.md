@@ -505,6 +505,17 @@ table = mg.face_expressions("dancer.avi", follow=pose)
 
 *`face_events()` on `dancer.avi`, with the crop following the head. The head movements are found and the two estimates of pitch and yaw follow each other; at this size no blinks are found.*
 
+### Valence and arousal (`affect=True`)
+
+`face_expressions(..., affect=True)` adds two columns, `valence` and `arousal` (-1 to 1), from HSEmotion's `enet_b0_8_va_mtl` model run on the face the landmarker found. It needs the `affect` extra (`pip install 'musicalgestures[affect]'`); the model is downloaded on first use and runs locally.
+
+```python
+face = mg.face_expressions("closeup.mp4", affect=True)
+face[["time_s", "smile", "valence", "arousal"]]
+```
+
+The two columns differ in kind from everything else in the table. The blendshapes say what moved; valence and arousal are what a model, trained on people's judgements of photographs, would say a viewer reads in the face. They sit on the top rung of the ladder below, and a result built on them is a statement about attribution, not about what the performer felt. On a pianist's close-up, valence followed the smile composite closely, which is the expected behaviour and also the limit: much of what the model calls positive is a smile. The model was trained on AffectNet, whose licence covers non-commercial research. Emotion categories (happiness, surprise and so on) are left out on purpose, since several recognisers run on the same musician agreed little on them.
+
 ### Levels of description
 
 The terms used for body data form two ladders, one over time and one at an instant, and each rung adds expression and subjectivity:
