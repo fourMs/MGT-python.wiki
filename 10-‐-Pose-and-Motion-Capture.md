@@ -446,6 +446,22 @@ mg.timeseries_to_elan(face, "closeup.mp4", "elan/session",
 
 `timeseries_to_elan()` writes three files: the `.eaf` with the videos and one tier per level, a CSV of the curves, and ELAN's time-series configuration, which shows the curves in a Time Series Viewer under the video. The spans are proposals to check against the video; the empty `notes` tier is for the annotator. Everything runs on the machine. Expression data of an identifiable person is personal data and is stored and shared as such.
 
+### Levels of description
+
+The terms used for body data form two ladders, one over time and one at an instant, and each rung adds expression and subjectivity:
+
+| Over time | At an instant | What is described | Who decides |
+|---|---|---|---|
+| motion | position | displacement, and where a point is | the measurement |
+| action | posture | a bounded, goal-directed unit, and the configuration of the body | the measurement, with a segmentation |
+| gesture | pose | a meaningful unit, and a configuration held to express something | an observer |
+
+The face fits the same ladders. Landmarks, head angles and the motion of the face are motion and position. A blendshape score at one frame is a posture of the face; a blink, a glance down or a smile, with an onset and an end, is an action. Naming a smile as friendliness, or a frame as sadness, is the gesture rung: an interpretation, which an emotion classifier makes on behalf of the people who labelled its training photographs.
+
+The rungs differ in how far methods agree. On a recording of a pianist, eleven pose detectors placed the keypoints within a few pixels of one another, and four emotion recognisers agreed closely on when she smiled, since a smile is a clear action. On every other frame their emotion labels agreed little more than chance, and their "surprise" followed her raised brows: a posture read as a gesture. The names in the field skip rungs in the same way. Pose estimation estimates positions, at most a posture; facial action units are measured as configurations; emotion recognition goes from posture to an attributed inner state without passing through action.
+
+Each output of the toolbox is therefore named for its rung. `face_expressions()` returns postures of the face, and `face_segments()` turns them into actions that can be checked against the video. An emotion label or a valence curve from another model belongs on the gesture rung, as what the face looks like to that model, and is read beside the performer's own account rather than in place of it.
+
 ## Mocap I/O (`micromotion.mocap`, re-exported as `musicalgestures._mocap`)
 
 These three come from [micromotion](https://github.com/fourMs/micromotion), where their implementations are documented, at <https://fourms.github.io/micromotion/>. `read_qtm_tsv()` is re-exported as it is, and `compare_envelopes()` calls micromotion's `compare_modality_envelopes()`.
