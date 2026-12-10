@@ -438,6 +438,23 @@ print(f"{len(groups)} recurring postures, "
 
 A `Posture` carries `start`, `end`, `duration`, a body-normalised `configuration`, a `labels` dict for recognisers to write into, and a `features` dict that `describe_postures()` fills with shape numbers (`spread`, `width`, `height`, all in torso lengths). Empty `labels` is the normal state: most postures are never named.
 
+## The shape of the body (`body_shape()`)
+
+`body_shape()` measures the shape of the upper body in every frame: how far the elbows and wrists reach from the middle of the shoulders (`arm_extent`), the height of each hand above its shoulder, the distance between the hands, where the head is against the shoulders, the tilt of the trunk and of the shoulder line, and how unlike the two arms are (`arm_asymmetry`, 0 when one mirrors the other). Lengths are in shoulder widths, the median over the recording, so a near and a far camera give the same values. Only the upper body is used, so a seated musician is measured like a standing one.
+
+```python
+from musicalgestures._posetools import extract_pose_landmarks
+pose = extract_pose_landmarks("dancer.avi", model_complexity=2)
+shape = mg.body_shape(pose)
+facing = shape[shape.shoulder_width > 0.5]      # leave out frames turned away from the camera
+```
+
+![body_shape() on dancer.avi: four frames with the upper-body skeleton, at the widest arms, the narrowest arms, the most asymmetric arms and both hands highest, above curves of arm extent and hand spread, the height of each hand, arm asymmetry, and shoulder and trunk tilt, with grey bands where the dancer is turned away](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/examples/wiki_body_shape.png)
+
+*`body_shape()` on `dancer.avi`. Grey bands mark frames where the shoulder line is foreshortened because the dancer has turned away; there the tilts and the left-right measures are less reliable.*
+
+Where `_effort` describes how a body moves, `body_shape()` describes the postures it moves through. Both stay on the lower rungs of the ladder in [Levels of description](#levels-of-description): an open, raised posture is measured, not read as joy, and a bowed head is not read as sadness.
+
 ## Facial expression (`face_expressions()`)
 
 The face carries much of what a performer shows: concentration, effort, enjoyment, a breath before a phrase. `face_expressions()` runs MediaPipe's face landmarker over a video and returns one row per frame with 52 blendshape scores between 0 and 1, the head's yaw, pitch and roll, and a few composites. A blendshape is one facial action measured against the model's neutral face, after Apple's ARKit set: `mouthSmileLeft` is the left corner of the mouth pulled up, `browInnerUp` the inner brows raised, `eyeBlinkRight` the right eyelid closed. The composites average related blendshapes and keep the 0 to 1 scale: `smile`, `brow_raise`, `brow_lower`, `eye_closure`, `eye_squint`, `jaw_open`, `mouth_press`, `lip_pucker`, `mouth_frown` and `cheek_puff`.
