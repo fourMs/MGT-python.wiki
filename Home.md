@@ -1,3 +1,5 @@
+![Eight MGT visualisations of one dance video: pose skeleton, motion image, multishot, time-coloured composite, motiongram, videogram, slitscan and quantity of motion](https://raw.githubusercontent.com/fourMs/MGT-python/master/docs/images/mgt_readme_collage.png)
+
 <img align=right src="https://github.com/fourMs/MGT-python/assets/114316/596fa40b-6814-4fe4-adda-74af6283f28f">
 
 The [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) is a collection of high-level modules targeted at researchers working with video recordings. It includes visualisation techniques such as motion videos, motion history images, and motiongrams, which show video recordings from different temporal and spatial perspectives. It also includes basic computer vision analysis, such as extracting the quantity and centroid of motion, and using such features in analysis.
